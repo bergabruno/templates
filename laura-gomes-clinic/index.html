@@ -29,15 +29,21 @@ const CLINICA = {
   proposta: true,                    // mostra a faixa de proposta no topo; false quando for publicar
 
   nome: "Laura Gomes Clinic",
-  descricao: "Harmonização orofacial e odontologia",
   frase: "Estar aqui é um ato de autocuidado",
-  instagram: "lauragomesclinic",
+  descricao: "Odontologia · Harmonização orofacial · Tratamentos de pele",
+
+  // Botões do início. Rede vazia não aparece. O Instagram de quem atende vem de "equipe".
+  instagram: "lauragomesclinic",     // só o nome do perfil, sem @
+  tiktok: "",                        // nas outras, o endereço completo: "https://..."
+  facebook: "",
+  youtube: "",
 
   whatsapp: "(11) 99341-5412",       // com DDD
   quemRecebe: "Laura",               // "Olá, Laura!"
+  mensagemInicial: "Vi o site da clínica e gostaria de tirar uma dúvida.", // botão "Falar no WhatsApp"
   telefoneUrgencia: "",
   cidade: "São Paulo",
-  endereco: "",                      // rua, número, bairro, cidade e estado, numa linha só
+  endereco: "",                      // rua, número, bairro, cidade e estado, numa linha só; com ele, "Como chegar" abre o mapa
 
   // Obrigatório em qualquer divulgação (Código de Ética Odontológica, art. 43).
   inscricaoClinica: "",              // inscrição da clínica no CRO
@@ -134,26 +140,34 @@ button{cursor:pointer;touch-action:manipulation}
 .pular:focus{left:0}
 .proposta{background:var(--fundo);color:var(--claro);padding:.5rem max(var(--margem),50% - 40rem);font-size:1rem;line-height:1.35}
 
-/* abertura: o nome fica no vão do L */
-.capa{position:relative;--alto:min(82vw,24rem);padding:1.75rem var(--margem) 3rem}
-.capa .dentro{position:relative}
+/* abertura: o nome fica no vão do L; os botões cabem na primeira tela */
+.capa{--tela:100vh;--alto:clamp(10rem,var(--tela) - 32rem,min(78vw,22rem));padding:1.25rem var(--margem) 2rem}
+@supports(height:1svh){.capa{--tela:100svh}}
+.marca{position:relative}
 .ele{display:block;height:var(--alto);width:calc(var(--alto)*.861);fill:var(--bege)}
 .nome{position:absolute;left:calc(var(--alto)*.475);top:calc(var(--alto)*.075);right:0}
-h1{font-size:calc(var(--alto)*.19);line-height:.95;letter-spacing:-.015em}
-.nome p{display:none}
-.convite{margin-top:2rem}
-.convite .letreiro{font-size:1.75rem;line-height:1.15;max-width:16ch}
-.convite .desc{margin-bottom:.75rem}
-.convite .botao{margin-top:1.5rem;width:100%}
-@media(min-width:36rem){.convite .botao{width:auto}}
+h1{max-width:3.6em;font-size:calc(var(--alto)*.2);line-height:.92;letter-spacing:-.015em}
+.convite{margin-top:1rem;max-width:26rem}
+.convite .letreiro{font-size:clamp(1.25rem,6.6vw,1.875rem);line-height:1.15}
+.convite .desc{margin-top:.375rem;font-size:1.0625rem;line-height:1.35}
+.convite .desc span{white-space:nowrap}
+.links{display:grid;gap:.5rem;margin-top:1rem}
+.links a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:.5rem 1rem;border:1px solid #b98f78;border-radius:2px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none}
+.links a:hover{border-color:var(--claro);background:#6d483e}
+.links .pedir{border-color:var(--claro);background:var(--claro);color:var(--fundo);font-size:1.25rem}
+.links .pedir:hover{background:#fff}
+.links .zap{border-color:var(--bege);background:var(--bege);color:var(--fundo)}
+.links .zap:hover{background:#ddbea6}
+@media(min-width:60rem),(min-width:48rem) and (orientation:landscape){
+  .capa{--alto:clamp(14rem,min(var(--tela) - 11rem,44vw,80vw - 26.5rem),40rem);padding-block:clamp(1.75rem,5vh,3.5rem)}
+  .capa .dentro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,28rem);gap:clamp(1.5rem,4vw,5rem);align-items:end}
+  .convite{margin:0;max-width:none}
+}
 @media(min-width:60rem){
-  .capa{--alto:min(72vh,46vw,42rem);--alto:clamp(26rem,min(72vh,46vw),42rem);padding-block:3.5rem 4rem}
   .nome{left:calc(var(--alto)*.5)}
-  h1{font-size:calc(var(--alto)*.2);max-width:6em}
-  .nome p{display:block;margin-top:1.25rem;font-size:1.375rem}
-  .convite{position:absolute;right:0;bottom:0;margin:0;width:min(24rem,calc(100% - var(--alto)*.861 - 2.5rem))}
-  .convite .desc{display:none}
-  .convite .letreiro{font-size:2.25rem;max-width:none}
+  .convite .letreiro{font-size:2.25rem;line-height:1.1}
+  .convite .desc{margin-top:.75rem}
+  .links{margin-top:1.5rem}
 }
 
 /* pedido de horário */
@@ -243,6 +257,7 @@ img.foto{padding:0}
 
 /* contato e dúvidas */
 .contato .dentro,.duvidas .dentro{display:grid;gap:2rem}
+#onde-fica{scroll-margin-top:2rem}
 .contato h3{font-size:1.625rem;line-height:1.15;margin-bottom:.625rem}
 .blocos{display:grid;gap:2.5rem}
 .semana{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
@@ -273,12 +288,14 @@ img.foto{padding:0}
 
 <header class="capa escuro">
   <div class="dentro">
-    <svg class="ele" viewBox="90 112 742 862" aria-hidden="true" focusable="false"><path d="M95 114C105 120 330 126 448 128C440 146 418 160 402 186C376 232 368 270 366 318C364 356 362 384 357 404C352 432 338 450 316 474C298 494 276 516 268 536C274 556 290 570 310 582C326 592 336 602 337 612C334 626 318 634 304 646C294 656 288 662 290 670C300 686 318 694 340 702C344 706 342 712 334 716C318 720 300 724 294 734C300 746 314 754 326 770C340 794 340 812 334 834C326 862 322 880 330 896C344 924 376 942 420 944C470 946 500 926 560 910C640 888 690 868 732 836C766 806 784 768 806 740C812 734 818 738 819 748L829 970C600 968 380 962 143 956C142 946 160 942 170 926C186 900 192 860 193 800C196 660 192 520 180 400C172 300 160 220 140 172C130 146 116 134 100 130C94 126 92 118 95 114Z"/></svg>
-    <div class="nome"><h1 id="nome" translate="no"></h1><p data-desc></p></div>
+    <div class="marca">
+      <svg class="ele" viewBox="90 112 742 862" aria-hidden="true" focusable="false"><path d="M95 114C105 120 330 126 448 128C440 146 418 160 402 186C376 232 368 270 366 318C364 356 362 384 357 404C352 432 338 450 316 474C298 494 276 516 268 536C274 556 290 570 310 582C326 592 336 602 337 612C334 626 318 634 304 646C294 656 288 662 290 670C300 686 318 694 340 702C344 706 342 712 334 716C318 720 300 724 294 734C300 746 314 754 326 770C340 794 340 812 334 834C326 862 322 880 330 896C344 924 376 942 420 944C470 946 500 926 560 910C640 888 690 868 732 836C766 806 784 768 806 740C812 734 818 738 819 748L829 970C600 968 380 962 143 956C142 946 160 942 170 926C186 900 192 860 193 800C196 660 192 520 180 400C172 300 160 220 140 172C130 146 116 134 100 130C94 126 92 118 95 114Z"/></svg>
+      <div class="nome"><h1 id="nome" translate="no"></h1></div>
+    </div>
     <div class="convite">
-      <p class="desc" data-desc></p>
       <p class="letreiro" id="frase"></p>
-      <a class="botao" href="#agendar">Escolher dia e horário</a>
+      <p class="desc" id="descricao"></p>
+      <nav class="links" id="links" aria-label="Agendar, falar e encontrar a clínica"><a class="pedir" href="#agendar">Escolher dia e horário</a></nav>
     </div>
   </div>
 </header>
@@ -373,8 +390,8 @@ img.foto{padding:0}
           <table class="semana"><caption class="dica" style="text-align:left" id="semana-nota"></caption><tbody id="semana"></tbody></table>
         </div>
         <div>
-          <h3>Onde fica</h3><p id="endereco"></p>
-          <h3 style="margin-top:2rem">Fale com a clínica</h3><p id="canais"></p>
+          <h3 id="onde-fica" tabindex="-1">Onde fica</h3><p id="endereco"></p>
+          <h3 style="margin-top:2rem">WhatsApp</h3><p id="canais"></p>
           <h3 style="margin-top:2rem">Urgência</h3>
           <p>Telefone da clínica: <span id="urgencia"></span></p>
           <p>Falta de ar, desmaio ou outro caso grave: ligue para o SAMU.</p>
@@ -616,16 +633,24 @@ function atualizar() {
 function montar() {
   $("proposta").hidden = !C.proposta; $("agenda-exemplo").hidden = !A.exemplo;
   $("nome").textContent = C.nome; $("frase").textContent = C.frase;
-  document.querySelectorAll("[data-desc]").forEach(n => n.textContent = C.descricao);
+  // Cada parte da linha fica inteira; a quebra só acontece depois do ponto.
+  $("descricao").append(...C.descricao.split(" · ").flatMap((s, i, l) => [el("span", {}, s + (i < l.length - 1 ? " ·" : "")), " "]));
+  const fora = (href, texto, classe) => el("a", { class: classe, target: "_blank", rel: "noopener noreferrer", href }, texto);
+  const insta = u => u && fora("https://www.instagram.com/" + u + "/", "Instagram @" + u);
+  const rede = (nome, url) => /^https:\/\//.test(url || "") && fora(url, nome);
+  const mapa = C.endereco && "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.endereco);
+  const conversa = `https://wa.me/${zap}?text=${encodeURIComponent(`Olá, ${C.quemRecebe}! ${C.mensagemInicial}`)}`;
+  $("links").append(...[zapOk && fora(conversa, "Falar no WhatsApp", "zap"), insta(C.instagram), ...C.equipe.map(p => insta(p.instagram)),
+    rede("TikTok", C.tiktok), rede("Facebook", C.facebook), rede("YouTube", C.youtube),
+    mapa ? fora(mapa, "Como chegar") : el("a", { href: "#onde-fica" }, "Como chegar")].filter(Boolean));
   $("semana-nota").textContent = A.exemplo ? "Horários de exemplo, a confirmar pela clínica." : "";
   $("servicos").append(...C.servicos.map(s => el("label", { class: "servico" }, el("input", { type: "radio", name: "servico", value: s.nome }), el("span", {}, el("b", {}, s.nome), el("span", {}, s.texto)))));
   $("equipe").append(...C.equipe.flatMap(p => el("div", { class: "pessoa" },
     p.foto ? el("img", { class: "foto", src: p.foto, alt: "Foto de " + p.nome, width: 416, height: 520 }) : el("h3", { class: "foto cartaz" }, ...p.nome.split(" ").map(n => el("span", {}, n + " "))),
-    el("div", {}, p.foto && el("h3", {}, p.nome), el("ul", {}, el("li", {}, "Profissão: ", ou(p.profissao)), el("li", {}, "CRO: ", ou(p.cro)), el("li", {}, "Formação e especialidades: ", ou(p.formacao)), p.instagram && el("li", {}, el("a", { class: "toque", target: "_blank", rel: "noopener noreferrer", href: "https://www.instagram.com/" + p.instagram + "/" }, "@" + p.instagram + " no Instagram")))))));
-  if (C.endereco) $("endereco").append(C.endereco, el("br"), el("a", { class: "toque", target: "_blank", rel: "noopener noreferrer", href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.endereco) }, "Abrir no mapa"));
+    el("div", {}, p.foto && el("h3", {}, p.nome), el("ul", {}, el("li", {}, "Profissão: ", ou(p.profissao)), el("li", {}, "CRO: ", ou(p.cro)), el("li", {}, "Formação e especialidades: ", ou(p.formacao)))))));
+  if (mapa) $("endereco").append(C.endereco, el("br"), fora(mapa, "Abrir no mapa", "toque"));
   else $("endereco").append(C.cidade, el("br"), "Endereço e mapa: ", ou(""));
-  if (zapOk) $("canais").append(el("a", { class: "toque", target: "_blank", rel: "noopener noreferrer", href: "https://wa.me/" + zap }, "WhatsApp " + C.whatsapp), el("br"));
-  $("canais").append(el("a", { class: "toque", target: "_blank", rel: "noopener noreferrer", href: "https://www.instagram.com/" + C.instagram + "/" }, "@" + C.instagram + " no Instagram"));
+  $("canais").append(zapOk ? fora(conversa, C.whatsapp, "toque") : ou(""));
   $("urgencia").append(C.telefoneUrgencia ? el("a", { href: "tel:+55" + C.telefoneUrgencia.replace(/\D/g, "") }, C.telefoneUrgencia) : ou(""));
   $("perguntas").append(...C.duvidas.map(d => el("details", {}, el("summary", {}, d.p), el("p", {}, d.r))));
   $("pe").append(el("p", { class: "letreiro" }, C.nome), el("p", {}, "Inscrição da clínica no CRO: ", ou(C.inscricaoClinica)), el("p", {}, "Responsável técnico, com CRO: ", ou(C.responsavelTecnico)));
