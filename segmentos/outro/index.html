@@ -231,7 +231,6 @@ button { cursor: pointer; }
 .botoes .botao--capa { justify-content: space-between; min-height: 56px; font-size: 1.125rem; }
 .botoes .botao--capa small { font-size: .9375rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
 .botoes .botao--capa::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translate(-3px, -3px); }
-.botoes .botao--capa.tem-resumo::after { display: none; }
 .botoes .botao span.leve { font-weight: 500; opacity: .85; margin-left: auto; text-transform: none; letter-spacing: 0; font-size: .9375rem; }
 
 /* ===== Corpo ===== */
@@ -263,9 +262,6 @@ button { cursor: pointer; }
 .atalho { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid transparent; border-radius: min(var(--raio-botao), 22px); background: none; font-weight: 700; text-decoration: none; white-space: nowrap; color: var(--tinta); }
 .atalho[aria-current], .atalho[aria-pressed="true"] { background: var(--tinta); color: var(--fundo); }
 .atalho[aria-pressed="false"] { border-color: var(--linha); }
-.barra__pedido { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 var(--margem); background: var(--acao); color: var(--acao-tinta); text-decoration: none; }
-.barra__pedido span { font-variant-numeric: tabular-nums; }
-.barra__pedido:focus-visible { outline-offset: -4px; outline-color: var(--acao-tinta); }
 
 .categoria { margin-top: 36px; scroll-margin-top: var(--barra-alt); }
 .categoria:first-of-type { margin-top: 28px; }
@@ -296,8 +292,6 @@ button { cursor: pointer; }
 .painel__fim .botao { flex: 1 1 180px; width: auto; justify-content: space-between; }
 
 /* Pedido */
-.pedido { margin-top: 24px; }
-.pedido__vazio { margin-top: 12px; color: var(--suave); }
 .linhas { margin-top: 14px; border-top: 1px solid var(--linha); }
 .linha { padding: 16px 0; border-bottom: 1px solid var(--linha); }
 .linha__topo { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
@@ -437,7 +431,6 @@ button { cursor: pointer; }
   .botoes .botao--capa { grid-column: 1 / -1; }
   .barra { margin: 0; }
   .atalhos__lista { padding-left: 0; padding-right: 0; }
-  .barra__pedido { border-radius: 0 0 min(var(--raio), 14px) min(var(--raio), 14px); padding: 0 18px; }
 }
 /* Computador: a capa fica parada à esquerda e o conteúdo rola à direita. */
 @media (min-width: 1040px) {
@@ -471,6 +464,48 @@ button { cursor: pointer; }
   .painel, .saida, .janela[open], .duvidas details[open] p { animation: abrir .22s ease-out both; }
 }
 [data-marca="losango"] .selo { animation: none !important; }
+
+/* ===== Apresentação do profissional: portfólio, quem é, cartões, pontos ===== */
+.perfil + .secao.agendar, .perfil ~ .secao.agendar { margin-top: 56px; padding-top: 28px; border-top: 2px solid var(--tinta); }
+.perfil > .exemplo { margin-top: 18px; }
+
+.obras { display: grid; gap: 34px 20px; margin-top: 22px; }
+.obra .area-foto { aspect-ratio: 3 / 2; }
+.obra__tipo { margin-top: 14px; font-size: .8125rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--marca); }
+.obra h3 { margin-top: 4px; font-family: var(--f-titulo); font-weight: var(--titulo-peso); font-style: var(--titulo-estilo); letter-spacing: var(--titulo-espaco); font-size: calc(1.4rem * var(--titulo-escala)); line-height: 1.15; text-wrap: balance; }
+.obra__feito { margin-top: 6px; color: var(--suave); max-width: 34em; }
+.obra__itens { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.obra__itens li { padding: 2px 10px; border: 1px solid var(--linha); border-radius: min(var(--raio-botao), 999px); background: var(--papel); font-size: .875rem; }
+
+.sobre p { max-width: 36em; }
+.sobre p + p { margin-top: 12px; }
+.sobre > p:first-child { margin-top: 14px; font-size: 1.125rem; line-height: 1.5; }
+.registro { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 18px; }
+.registro .exemplo { margin-top: 0; }
+.sobre .ficha { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--linha); }
+.sobre .ficha dd { color: var(--suave); }
+
+.cartoes { display: grid; gap: 12px; margin-top: 20px; }
+.cartoes li { padding: 18px 18px 20px; background: var(--papel); border: 1px solid var(--linha); border-radius: min(var(--raio), 18px); }
+.cartoes h3 { font: 800 1.0625rem/1.3 var(--f-texto); }
+.cartoes p { margin-top: 4px; color: var(--suave); }
+
+.pontos { margin-top: 14px; }
+.pontos li { position: relative; padding: 12px 0 12px 26px; border-bottom: 1px solid var(--linha); max-width: 36em; }
+.pontos li::before { content: ""; position: absolute; left: 2px; top: 1.3em; width: 10px; height: 2px; background: var(--marca); }
+
+/* Desenho "planta": traço de projeto para o portfólio sem foto. */
+.d-cota { fill: none; stroke: color-mix(in srgb, var(--marca) 45%, var(--fundo)); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.d-obra { fill: color-mix(in srgb, var(--papel) 70%, transparent); stroke: var(--tinta); stroke-width: 1.75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.d-obra-fino { fill: none; stroke: var(--tinta); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+@media (min-width: 600px) {
+  .obras { grid-template-columns: 1fr 1fr; }
+  /* Número ímpar de projetos: o primeiro ocupa a linha inteira. Número par: fecha em pares, sem sobrar um sozinho. */
+  .obra:first-child:nth-last-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: center; }
+  .obra:first-child:nth-last-child(odd) .obra__tipo { margin-top: 0; }
+  .cartoes { grid-template-columns: 1fr 1fr; }
+}
 
 </style>
 <script>
@@ -726,7 +761,7 @@ function montarTopo() {
   if (st) { topo.hidden = false; topo.textContent = st.aberto ? "Aberto agora" : "Fechado agora"; topo.dataset.aberto = st.aberto ? "sim" : "nao"; }
 
   const b = $("#botoes");
-  b.append(h("a", { class: "botao botao--capa", id: "acao-principal", href: "#central" }, h("span", { id: "acao-rotulo", text: DADOS.acaoPrincipal || "Começar" })));
+  b.append(h("a", { class: "botao botao--capa", id: "acao-principal", href: "#" + (DADOS.acaoAlvo || "central") }, h("span", { id: "acao-rotulo", text: DADOS.acaoPrincipal || "Começar" })));
   if (numeroWhats() || DADOS.demonstracao) b.append(botaoWhats("botao botao--capa-contorno", "Falar no WhatsApp"));
   if (DADOS.instagram) b.append(linkFora({ class: "botao botao--capa-contorno", href: "https://www.instagram.com/" + DADOS.instagram + "/" }, "o Instagram do negócio", icone("instagram"), h("span", {}, h("span", { class: "oculto", text: "Instagram " }), "@" + DADOS.instagram)));
   for (const [campo, nome] of [["tiktok", "TikTok"], ["facebook", "Facebook"], ["youtube", "YouTube"]])
@@ -751,10 +786,30 @@ function desenho(n, rotulo) {
     for (const r of [50, 36, 22]) a("path", { d: "M" + (x0 - r) + " 120V" + (118 - r) + "a" + r + " " + r + " 0 0 1 " + 2 * r + " 0V120", class: r === 22 ? "d-cheio" : "d-linha" });
   } else if (tipo === "ondas") {
     for (let i = 0; i < 6; i++) a("path", { d: "M-10 " + (24 + i * 18 + k * 3) + "q20 -" + (10 + k * 2) + " 40 0t40 0t40 0t40 0", class: i === 2 + (k % 2) ? "d-traco-forte" : "d-linha" });
+  } else if (tipo === "planta") {
+    plantaDesenho(a, k);
   } else {
     for (let i = -2; i < 8; i++) a("path", { d: "M" + (i * 22 + k * 6) + " 130L" + (i * 22 + 70 + k * 6) + " -10", class: i % 3 === k % 3 ? "d-traco-forte" : "d-linha" });
   }
   return h("div", { class: "area-foto" }, g, rotulo ? h("span", { class: "area-foto__rotulo", text: rotulo }) : null);
+}
+/* Traço de projeto: fachada, planta baixa, galpão e prédio. Tudo cabe na faixa do meio, para o quadro 3 por 2. */
+function plantaDesenho(a, k) {
+  for (let i = 0; i <= 12; i++) { a("path", { d: "M" + i * 10 + " 0V120", class: "d-linha", opacity: ".28" }); a("path", { d: "M0 " + i * 10 + "H120", class: "d-linha", opacity: ".28" }); }
+  const obra = (d) => a("path", { d, class: "d-obra" }), fino = (d) => a("path", { d, class: "d-obra-fino" }), cota = (d) => a("path", { d, class: "d-cota" });
+  if (k === 0) {
+    cota("M30 30H90M30 27V33M90 27V33"); obra("M30 60H90V92H30Z"); obra("M24 60L60 38L96 60Z");
+    fino("M54 92V74H66V92M37 68H47V78H37ZM73 68H83V78H73ZM42 68V78M78 68V78M37 73H47M73 73H83"); a("path", { d: "M14 92H106", class: "d-traco-forte" });
+  } else if (k === 1) {
+    cota("M24 28H96M24 25V31M96 25V31M104 34V88M101 34H107M101 88H107"); obra("M24 34H96V88H24Z");
+    fino("M62 34V58M24 62H52M62 62H80V88M52 62a10 10 0 0 1 10 -10M80 74a8 8 0 0 0 -8 8"); a("path", { d: "M36 34H50M70 88H76", class: "d-traco-forte" });
+  } else if (k === 2) {
+    obra("M20 58L60 38L100 58Z"); fino("M40 58V48M60 58V38M80 58V48M40 48L60 58L80 48M30 58V53M90 58V53M30 53L40 58M90 53L80 58");
+    obra("M22 58H28V92H22ZM92 58H98V92H92Z"); cota("M22 100H98M22 97V103M98 97V103"); a("path", { d: "M12 92H108", class: "d-traco-forte" });
+  } else {
+    obra("M42 30H76V92H42Z"); obra("M76 58H96V92H76Z");
+    fino("M42 40H76M42 50H76M42 60H76M42 70H76M42 80H76M53 30V92M65 30V92M76 68H96M76 80H96M86 58V92"); cota("M34 30V92M31 30H37M31 92H37"); a("path", { d: "M14 92H106", class: "d-traco-forte" });
+  }
 }
 function quadroFoto(foto, n, alt, rotulo) {
   if (foto) return h("div", { class: "area-foto" }, h("img", { src: foto, alt: alt || "", loading: "lazy", decoding: "async", onerror: (e) => e.target.closest(".area-foto").replaceWith(desenho(n, rotulo)) }));
@@ -813,6 +868,44 @@ function montarPe() {
   $("#pe").append(linha);
 }
 
+/* ===== Apresentação do profissional: seções que vêm logo depois do topo, antes do pedido =====
+   DADOS.apresentacao é uma lista. Cada seção tem tipo, id, titulo e o conteúdo do tipo:
+   portfolio (itens), sobre (texto, registro, ficha), cartoes (itens), pontos (itens), passos (itens), duvidas (itens). */
+const SECOES = {
+  portfolio: (s) => h("ul", { class: "obras" }, ...s.itens.map((o, i) => h("li", { class: "obra" },
+    quadroFoto(o.foto, i, o.foto ? o.titulo : ""),
+    h("div", { class: "obra__texto" },
+      h("p", { class: "obra__tipo", text: [o.tipo, o.local].filter(Boolean).join(" · ") }),
+      h("h3", { text: o.titulo }),
+      o.feito ? h("p", { class: "obra__feito", text: o.feito }) : null,
+      o.itens && o.itens.length ? h("ul", { class: "obra__itens", "aria-label": "O que foi feito" }, ...o.itens.map((t) => h("li", { text: t }))) : null)))),
+  sobre: (s) => {
+    const r = s.registro, partes = [];
+    for (const t of s.texto || []) partes.push(h("p", { text: t }));
+    /* Registro profissional: sem número, o modelo mostra "a preencher". Na página de um cliente, a linha some. */
+    if (r && r.sigla && (r.numero || DADOS.demonstracao))
+      partes.push(h("p", { class: "registro" }, h("b", { text: r.sigla }), r.numero ? h("span", { text: r.numero }) : h("span", { class: "exemplo", text: "a preencher" })));
+    if (s.ficha && s.ficha.length) partes.push(h("dl", { class: "ficha" }, ...s.ficha.flatMap(([t, v]) => [h("dt", { text: t }), h("dd", { text: v })])));
+    return partes.length ? h("div", { class: "sobre" }, ...partes) : null;
+  },
+  cartoes: (s) => h("ul", { class: "cartoes" }, ...s.itens.map((c) => h("li", {}, h("h3", { text: c.titulo }), c.texto ? h("p", { text: c.texto }) : null))),
+  pontos: (s) => h("ul", { class: "pontos" }, ...s.itens.map((t) => h("li", { text: t }))),
+  passos: (s) => h("ol", { class: "passos" }, ...s.itens.map((p) => h("li", {}, h("h3", { text: p.titulo }), h("p", { text: p.texto })))),
+  duvidas: (s) => h("div", { class: "duvidas" }, ...s.itens.map((q) => h("details", {}, h("summary", {}, h("span", { text: q.p })), h("p", { text: q.r }))))
+};
+function montarApresentacao(central) {
+  let n = 0;
+  for (const s of DADOS.apresentacao || []) {
+    if (!SECOES[s.tipo] || (s.tipo !== "sobre" && !(s.itens && s.itens.length))) continue;
+    const corpo = SECOES[s.tipo](s); if (!corpo) continue;
+    const id = s.id || s.tipo;
+    central.append(h("section", { class: (n++ ? "bloco" : "secao") + " perfil perfil--" + s.tipo, id, "aria-labelledby": "t-" + id },
+      h("h2", { class: "titulo", id: "t-" + id, tabindex: "-1", text: s.titulo }),
+      s.intro ? h("p", { class: "intro", text: s.intro }) : null, corpo,
+      s.nota && DADOS.demonstracao ? h("p", { class: "exemplo", text: s.nota }) : null));
+  }
+}
+
 /* ===== Módulo carrinho, parte 1: catálogo (lista ou grade), opções do item ===== */
 const Loja = { linhas: [], seq: 0, editando: null, filtro: "", porId: new Map(), aoMudar: [] };
 
@@ -825,7 +918,23 @@ function precoUnitario(item, escolhas) {
 const qtdNoPedido = (id, menosUid) => Loja.linhas.reduce((s, l) => s + (l.id === id && l.uid !== menosUid ? l.qtd : 0), 0);
 const limiteDe = (item, menosUid) => (item.estoque == null ? 99 : Math.max(0, item.estoque - qtdNoPedido(item.id, menosUid)));
 const mesmaLinha = (a, b) => a.id === b.id && a.obs === b.obs && JSON.stringify(a.escolhas) === JSON.stringify(b.escolhas);
-function mudou(texto) { Loja.aoMudar.forEach((f) => f()); if (texto) anunciar(texto); }
+function mudou(texto) {
+  Loja.aoMudar.forEach((f) => f());
+  if (!texto) return;
+  anunciar(texto);
+  if (Loja.carrinho && Loja.carrinho.aberta()) Loja.carrinho.avisar(texto);
+}
+/* Ao adicionar, uma miniatura sai do cartão e pousa na barra do pedido (a peça não anima para quem pediu menos movimento). */
+function voarDe(id) {
+  const li = $("#prod-" + CSS.escape(id)); if (!li || !Loja.carrinho) return;
+  const img = $("img", li), quadro = $(".prod__foto, .area-foto, .desenho", li) || li;
+  Loja.carrinho.voar(quadro, img && img.complete && img.naturalWidth ? img.currentSrc || img.src : "");
+}
+/* Volta para a janela do pedido, com o foco no "Editar" da linha. */
+function voltarAoPedido(uid) {
+  Loja.carrinho.abrir($(".carrinho-barra__botao"));
+  const b = uid && $('[data-uid="' + uid + '"] .linha__editar'); if (b) b.focus({ preventScroll: true });
+}
 const totalItens = () => Loja.linhas.reduce((s, l) => s + l.qtd, 0);
 const subtotal = () => Loja.linhas.reduce((s, l) => s + l.qtd * precoUnitario(Loja.porId.get(l.id), l.escolhas), 0);
 
@@ -886,8 +995,8 @@ function abrirPainel(item, linha) {
     const feita = guardarLinha({ id: item.id, qtd, escolhas: e, obs: limpo(obs.value) }, linha && linha.uid);
     const eraEdicao = !!linha;
     fecharPainel(false);
-    if (eraEdicao) irPara($("#pedido"), $('[data-uid="' + feita.uid + '"] .linha__editar') || $("#t-pedido"));
-    else $(".prod__botao", li).focus();
+    if (eraEdicao) voltarAoPedido(feita.uid);
+    else { $(".prod__botao", li).focus({ preventScroll: true }); voarDe(item.id); }
   });
   pintar();
   li.classList.add("aberto"); li.append(form);
@@ -901,7 +1010,7 @@ function fecharPainel(voltar) {
   Loja.editando = null;
   $(".painel", ed.li).remove(); ed.li.classList.remove("aberto");
   const b = $(".prod__botao", ed.li); b.setAttribute("aria-expanded", "false");
-  if (voltar) { if (ed.linha) irPara($("#pedido"), $('[data-uid="' + ed.linha.uid + '"] .linha__editar')); else b.focus(); }
+  if (voltar) { if (ed.linha) voltarAoPedido(ed.linha.uid); else b.focus(); }
 }
 /* Ponto único para abrir um item; a página de comida troca por uma tela cheia. */
 Loja.abrirItem = abrirPainel;
@@ -921,6 +1030,7 @@ function cartaoItem(item, n) {
     if (temOp) { if (Loja.editando && Loja.editando.item === item) fecharPainel(true); else Loja.abrirItem(item, null); return; }
     if (limiteDe(item) < 1) { anunciar("Só há " + item.estoque + " de " + item.nome + "."); botao.firstChild.textContent = "No limite"; return; }
     guardarLinha({ id: item.id, qtd: 1, escolhas: {}, obs: "" });
+    voarDe(item.id);
     botao.classList.add("feito"); botao.firstChild.textContent = "Adicionado";
     clearTimeout(botao._t); botao._t = setTimeout(() => { botao.classList.remove("feito"); botao.firstChild.textContent = "Adicionar"; }, 1400);
   });
@@ -946,8 +1056,7 @@ function montarCatalogo(central) {
   const ilustra = !!cat.fotosIlustrativas || (Loja.tela && cat.itens.some((i) => !i.foto && fotosDoItem(i)[1]));
 
   const lista = h("ul", { class: "atalhos__lista" });
-  const pedidoLink = h("a", { class: "barra__pedido", id: "barra-pedido", href: "#pedido", hidden: true }, h("b", { text: "Ver " + Loja.palavra }), h("span", { id: "barra-resumo" }));
-  const barra = h("div", { class: "barra", id: "barra" }, h("nav", { class: "atalhos", "aria-label": grade ? "Filtro do catálogo" : "Categorias" }, lista), pedidoLink);
+  const barra = h("div", { class: "barra", id: "barra" }, h("nav", { class: "atalhos", "aria-label": grade ? "Filtro do catálogo" : "Categorias" }, lista));
   const sec = h("section", { class: "secao catalogo catalogo--" + Loja.formato + (Loja.tela ? " catalogo--toque" : ""), id: "catalogo", "aria-labelledby": "t-catalogo" },
     h("h2", { class: "titulo", id: "t-catalogo", tabindex: "-1", text: cat.titulo || "Catálogo" }),
     cat.nota ? h("p", { class: "intro", text: cat.nota }) : null,
@@ -983,17 +1092,9 @@ function montarCatalogo(central) {
   }
   const medir = () => document.documentElement.style.setProperty("--barra-alt", barra.offsetHeight + 12 + "px");
   medir(); addEventListener("resize", medir);
-  Loja.aoMudar.push(() => {
-    const n = totalItens(), txt = plural(n, "item", "itens") + " · " + reais(subtotal());
-    pedidoLink.hidden = !n; $("#barra-resumo").textContent = txt;
-    const p = $("#acao-principal");
-    p.href = n ? "#pedido" : "#central"; p.classList.toggle("tem-resumo", !!n);
-    p.replaceChildren(h("span", { id: "acao-rotulo", text: n ? "Ver " + Loja.palavra : DADOS.acaoPrincipal }), n ? h("small", { text: txt }) : null);
-    medir();
-  });
 }
 
-/* ===== Módulo carrinho, parte 2: pedido, dados para fechar, contas e mensagem ===== */
+/* ===== Módulo carrinho, parte 2: pedido na janela flutuante (peça em pecas/carrinho-flutuante), dados para fechar, contas e mensagem ===== */
 function detalhesDaLinha(l) {
   const item = Loja.porId.get(l.id), d = [];
   (item.opcoes || []).forEach((g, gi) => {
@@ -1007,7 +1108,8 @@ function detalhesDaLinha(l) {
 function montarPedido(central) {
   const ped = DADOS.pedido || {}, P = Loja.palavra, modos = ped.modos || [], pags = ped.pagamentos || [];
   const ul = h("ul", { class: "linhas", id: "linhas" });
-  const vazio = h("p", { class: "pedido__vazio", id: "pedido-vazio", text: "Ainda não há itens. Escolha acima e eles aparecem aqui." });
+  const vazio = h("div", { class: "sacola__vazio", id: "pedido-vazio" }, h("p", { text: "Ainda não há itens. Escolha na página e eles aparecem aqui." }),
+    h("button", { class: "botao botao--contorno", type: "button", "data-fecha-carrinho": "", text: "Escolher itens" }));
   const cheio = h("div", { id: "pedido-cheio", hidden: true });
   const campo = (id, rotulo, regra, attrs, msg, tag) => h("div", { class: "campo" },
     h("label", { for: id }, rotulo, regra ? h("span", { class: "regra", text: regra }) : null),
@@ -1034,18 +1136,25 @@ function montarPedido(central) {
     contas,
     ped.recado ? h("p", { class: "dica recado", text: ped.recado }) : null,
     pendente,
-    h("button", { class: "botao botao--acao", type: "submit", id: "enviar" }, icone("whatsapp"), "Enviar " + P + " pelo WhatsApp"),
     saida);
-  cheio.append(ul, h("p", { class: "voltar" }, h("a", { class: "texto-botao", href: "#catalogo", id: "mais-itens", text: "Escolher mais itens" })), form);
-  central.append(h("section", { class: "secao pedido", id: "pedido", "aria-labelledby": "t-pedido" }, h("h2", { class: "titulo", id: "t-pedido", tabindex: "-1", text: "Seu " + P }), vazio, cheio));
+  /* O botão final mora no pé da janela, sempre à vista, e envia o formulário de dentro dela. */
+  const enviar = h("button", { class: "botao botao--acao", type: "submit", form: "fechar", id: "enviar", hidden: true }, icone("whatsapp"), "Enviar " + P + " pelo WhatsApp");
+  cheio.append(ul, h("p", { class: "voltar" }, h("button", { class: "texto-botao", type: "button", id: "mais-itens", "data-fecha-carrinho": "", text: "Escolher mais itens" })), form);
+  const miolo = h("div", { class: "sacola", id: "pedido", hidden: true }, vazio, cheio);
+  /* Espaço para o selo da Netlify grátis: só quando os dados pedem. */
+  document.documentElement.classList.toggle("com-selo", !!DADOS.seloNetlify);
+  const carrinho = Loja.carrinho = CarrinhoFlutuante({ conteudo: miolo, acao: enviar, focoReserva: $("#t-catalogo"),
+    textos: { titulo: "Seu " + P, ver: "Ver " + P } });
 
   const modoAtual = () => { const r = $('input[name="modo"]:checked', form); return r ? modos.find((m) => m.id === r.value) : null; };
   const pagAtual = () => { const r = $('input[name="pagamento"]:checked', form); return r ? r.value : ""; };
   function fazerContas() {
     const m = modoAtual(), sub = subtotal(), taxa = m && typeof m.taxa === "number" ? m.taxa : 0, combinar = !!m && m.taxa === null;
+    /* O total fica no pé da janela e na barra; aqui entram o subtotal e a taxa de quem escolheu. */
     contas.replaceChildren(h("dt", { text: "Subtotal" }), h("dd", { id: "c-subtotal", text: reais(sub) }),
-      ...(m && (taxa || combinar) ? [h("dt", { text: m.nome }), h("dd", { id: "c-taxa", text: combinar ? "a combinar" : reais(taxa) })] : []),
-      h("dt", { class: "contas__total", text: "Total" }), h("dd", { class: "contas__total", id: "c-total", text: reais(sub + taxa) + (combinar ? " + frete" : "") }));
+      ...(m && (taxa || combinar) ? [h("dt", { text: m.nome }), h("dd", { id: "c-taxa", text: combinar ? "a combinar" : reais(taxa) })] : []));
+    contas.hidden = !(m && (taxa || combinar));
+    carrinho.atualizar({ qtd: totalItens(), total: reais(sub + taxa) + (combinar ? " + frete" : "") });
     return { sub, taxa, combinar, total: sub + taxa };
   }
   function desenhar() {
@@ -1061,10 +1170,10 @@ function montarPedido(central) {
             h("button", { type: "button", "data-acao": "menos", "aria-label": "Diminuir " + item.nome, disabled: l.qtd <= 1, onclick: () => { l.qtd--; mudou(item.nome + ": " + l.qtd + "."); }, text: "−" }),
             h("output", { text: l.qtd }),
             h("button", { type: "button", "data-acao": "mais", "aria-label": "Aumentar " + item.nome, disabled: limiteDe(item, l.uid) <= l.qtd, onclick: () => { l.qtd++; mudou(item.nome + ": " + l.qtd + "."); }, text: "+" })),
-          Loja.tela || (item.opcoes && item.opcoes.length) ? h("button", { class: "texto-botao linha__editar", type: "button", "data-acao": "editar", onclick: (e) => { Loja.mostrarTudo(); Loja.abrirItem(item, l, e.currentTarget); } }, "Editar", h("span", { class: "oculto", text: " " + item.nome })) : null,
+          Loja.tela || (item.opcoes && item.opcoes.length) ? h("button", { class: "texto-botao linha__editar", type: "button", "data-acao": "editar", onclick: (e) => { const b = e.currentTarget; if (!Loja.tela) carrinho.fechar(); Loja.mostrarTudo(); Loja.abrirItem(item, l, b); } }, "Editar", h("span", { class: "oculto", text: " " + item.nome })) : null,
           h("button", { class: "texto-botao", type: "button", "data-acao": "remover", onclick: () => {
             Loja.linhas = Loja.linhas.filter((x) => x !== l); mudou(item.nome + " saiu do " + P + ".");
-            $("#t-pedido").focus({ preventScroll: true });
+            carrinho.focarTitulo();
           } }, "Remover", h("span", { class: "oculto", text: " " + item.nome }))));
     }));
     const tem = Loja.linhas.length > 0;
@@ -1168,7 +1277,9 @@ function ligarTelaDoItem() {
       });
       const era = editando; editando = null;
       const feita = guardarLinha({ id: item.id, qtd: r.qtd, escolhas, obs: limpo(r.nota || "") }, era && era.uid);
-      if (era) setTimeout(() => irPara($("#pedido"), $('[data-uid="' + feita.uid + '"] .linha__editar') || $("#t-pedido")), 90);
+      /* Edição: a janela do pedido continua aberta atrás; o foco volta para a linha. Item novo: a miniatura voa para a barra. */
+      if (era) setTimeout(() => { const b = $('[data-uid="' + feita.uid + '"] .linha__editar'); if (b) b.focus({ preventScroll: true }); else Loja.carrinho.focarTitulo(); }, 90);
+      else voarDe(item.id);
     },
     aoFechar: (item, adicionou) => { if (!adicionou) editando = null; }
   });
@@ -1424,13 +1535,13 @@ function montarOrcamento(central) {
     return limpo(alvos[q.id]().value);
   };
   const resumo = montarResumo({
-    titulo: O.tituloResumo || "Seu pedido de orçamento", botao: "Pedir orçamento pelo WhatsApp", oQue: "pedido de orçamento",
+    titulo: O.tituloResumo || "Seu pedido de orçamento", botao: O.botao || "Pedir orçamento pelo WhatsApp", oQue: O.oQue || "pedido de orçamento",
     nota: O.recado || "O valor vem na resposta, pelo WhatsApp. Pedir orçamento não gera compromisso.",
     linhas: () => [...O.perguntas.map((q) => ({
       rotulo: q.resumo || q.rotulo, valor: valor(q), opcional: !!q.opcional, falta: q.tipo === "um" || q.tipo === "varios" ? "Falta escolher" : "Falta escrever",
-      ir: (f) => { if (f) marcarFalta("q-" + q.id, q.tipo === "um" || q.tipo === "varios" ? "Escolha uma opção." : "Escreva aqui para o orçamento sair certo."); irPara($("#q-" + q.id), alvos[q.id]()); }
+      ir: (f) => { if (f) marcarFalta("q-" + q.id, q.tipo === "um" || q.tipo === "varios" ? "Escolha uma opção." : O.faltaTexto || "Escreva aqui para o orçamento sair certo."); irPara($("#q-" + q.id), alvos[q.id]()); }
     })), { rotulo: "Nome", valor: limpo(nome.value), falta: "Falta escrever", ir: (f) => { if (f) { marcarFalta("f-nome", "Escreva o seu nome."); nome.setAttribute("aria-invalid", "true"); } irPara($("#p-voce"), nome); } }],
-    mensagem: () => ["Olá! Quero pedir um orçamento (" + DADOS.nome + ").", "",
+    mensagem: () => [(O.abertura || "Olá! Quero pedir um orçamento") + " (" + DADOS.nome + ").", "",
       ...O.perguntas.filter((q) => valor(q)).map((q) => "*" + (q.resumo || q.rotulo) + ":* " + valor(q)), "*Nome:* " + limpo(nome.value)].join("\n")
   });
   const limpar = (e) => { const et = e.target.closest(".etapa"); if (et) { const m = $(".erro", et); if (m) m.hidden = true; } e.target.removeAttribute("aria-invalid"); resumo.atualizar(); };
@@ -1446,6 +1557,7 @@ function montarOrcamento(central) {
   ligarJanela();
   montarTopo();
   const central = $("#central");
+  if (DADOS.apresentacao) montarApresentacao(central);
   const modulos = { carrinho: montarCarrinho, agenda: montarAgenda, orcamento: montarOrcamento };
   if (modulos[DADOS.modulo]) modulos[DADOS.modulo](central);
   montarExtras();

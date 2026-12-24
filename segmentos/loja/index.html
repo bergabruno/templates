@@ -83,6 +83,9 @@ const DADOS = {
     ]
   },
 
+  // true só quando a página for para a Netlify grátis: abre espaço para o selo dela (197 x 64) embaixo, sem tapar o total.
+  seloNetlify: false,
+
   pedido: {
     palavra: "pedido",
     // taxa: número soma no total. null = "a combinar". Sem taxa = grátis. endereco: true pede rua e bairro.
@@ -245,7 +248,6 @@ button { cursor: pointer; }
 .botoes .botao--capa { justify-content: space-between; min-height: 56px; font-size: 1.125rem; }
 .botoes .botao--capa small { font-size: .9375rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
 .botoes .botao--capa::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translate(-3px, -3px); }
-.botoes .botao--capa.tem-resumo::after { display: none; }
 .botoes .botao span.leve { font-weight: 500; opacity: .85; margin-left: auto; text-transform: none; letter-spacing: 0; font-size: .9375rem; }
 
 /* ===== Corpo ===== */
@@ -277,9 +279,6 @@ button { cursor: pointer; }
 .atalho { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid transparent; border-radius: min(var(--raio-botao), 22px); background: none; font-weight: 700; text-decoration: none; white-space: nowrap; color: var(--tinta); }
 .atalho[aria-current], .atalho[aria-pressed="true"] { background: var(--tinta); color: var(--fundo); }
 .atalho[aria-pressed="false"] { border-color: var(--linha); }
-.barra__pedido { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 var(--margem); background: var(--acao); color: var(--acao-tinta); text-decoration: none; }
-.barra__pedido span { font-variant-numeric: tabular-nums; }
-.barra__pedido:focus-visible { outline-offset: -4px; outline-color: var(--acao-tinta); }
 
 .categoria { margin-top: 36px; scroll-margin-top: var(--barra-alt); }
 .categoria:first-of-type { margin-top: 28px; }
@@ -310,8 +309,6 @@ button { cursor: pointer; }
 .painel__fim .botao { flex: 1 1 180px; width: auto; justify-content: space-between; }
 
 /* Pedido */
-.pedido { margin-top: 24px; }
-.pedido__vazio { margin-top: 12px; color: var(--suave); }
 .linhas { margin-top: 14px; border-top: 1px solid var(--linha); }
 .linha { padding: 16px 0; border-bottom: 1px solid var(--linha); }
 .linha__topo { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
@@ -451,7 +448,6 @@ button { cursor: pointer; }
   .botoes .botao--capa { grid-column: 1 / -1; }
   .barra { margin: 0; }
   .atalhos__lista { padding-left: 0; padding-right: 0; }
-  .barra__pedido { border-radius: 0 0 min(var(--raio), 14px) min(var(--raio), 14px); padding: 0 18px; }
 }
 /* Computador: a capa fica parada à esquerda e o conteúdo rola à direita. */
 @media (min-width: 1040px) {
@@ -485,6 +481,236 @@ button { cursor: pointer; }
   .painel, .saida, .janela[open], .duvidas details[open] p { animation: abrir .22s ease-out both; }
 }
 [data-marca="losango"] .selo { animation: none !important; }
+
+/* ===== Apresentação do profissional: portfólio, quem é, cartões, pontos ===== */
+.perfil + .secao.agendar, .perfil ~ .secao.agendar { margin-top: 56px; padding-top: 28px; border-top: 2px solid var(--tinta); }
+.perfil > .exemplo { margin-top: 18px; }
+
+.obras { display: grid; gap: 34px 20px; margin-top: 22px; }
+.obra .area-foto { aspect-ratio: 3 / 2; }
+.obra__tipo { margin-top: 14px; font-size: .8125rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--marca); }
+.obra h3 { margin-top: 4px; font-family: var(--f-titulo); font-weight: var(--titulo-peso); font-style: var(--titulo-estilo); letter-spacing: var(--titulo-espaco); font-size: calc(1.4rem * var(--titulo-escala)); line-height: 1.15; text-wrap: balance; }
+.obra__feito { margin-top: 6px; color: var(--suave); max-width: 34em; }
+.obra__itens { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.obra__itens li { padding: 2px 10px; border: 1px solid var(--linha); border-radius: min(var(--raio-botao), 999px); background: var(--papel); font-size: .875rem; }
+
+.sobre p { max-width: 36em; }
+.sobre p + p { margin-top: 12px; }
+.sobre > p:first-child { margin-top: 14px; font-size: 1.125rem; line-height: 1.5; }
+.registro { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 18px; }
+.registro .exemplo { margin-top: 0; }
+.sobre .ficha { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--linha); }
+.sobre .ficha dd { color: var(--suave); }
+
+.cartoes { display: grid; gap: 12px; margin-top: 20px; }
+.cartoes li { padding: 18px 18px 20px; background: var(--papel); border: 1px solid var(--linha); border-radius: min(var(--raio), 18px); }
+.cartoes h3 { font: 800 1.0625rem/1.3 var(--f-texto); }
+.cartoes p { margin-top: 4px; color: var(--suave); }
+
+.pontos { margin-top: 14px; }
+.pontos li { position: relative; padding: 12px 0 12px 26px; border-bottom: 1px solid var(--linha); max-width: 36em; }
+.pontos li::before { content: ""; position: absolute; left: 2px; top: 1.3em; width: 10px; height: 2px; background: var(--marca); }
+
+/* Desenho "planta": traço de projeto para o portfólio sem foto. */
+.d-cota { fill: none; stroke: color-mix(in srgb, var(--marca) 45%, var(--fundo)); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.d-obra { fill: color-mix(in srgb, var(--papel) 70%, transparent); stroke: var(--tinta); stroke-width: 1.75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.d-obra-fino { fill: none; stroke: var(--tinta); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+@media (min-width: 600px) {
+  .obras { grid-template-columns: 1fr 1fr; }
+  /* Número ímpar de projetos: o primeiro ocupa a linha inteira. Número par: fecha em pares, sem sobrar um sozinho. */
+  .obra:first-child:nth-last-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: center; }
+  .obra:first-child:nth-last-child(odd) .obra__tipo { margin-top: 0; }
+  .cartoes { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Carrinho flutuante: barra de resumo, janela do pedido e miniatura que voa ---------- */
+/* Tudo o que muda de uma página para outra está nestas variáveis. */
+:root {
+  --carrinho-fundo: #fff;                       /* fundo da janela */
+  --carrinho-tinta: #1d1d1f;                    /* texto */
+  --carrinho-fio: rgba(0, 0, 0, .16);           /* linhas finas */
+  --carrinho-cor-titulo: var(--carrinho-tinta);
+  --carrinho-fundo-fechar: rgba(0, 0, 0, .07);  /* círculo do X */
+  --carrinho-veu: rgba(0, 0, 0, .5);            /* escurecido atrás da janela */
+  --carrinho-barra-fundo: #1d1d1f;              /* barra flutuante */
+  --carrinho-barra-tinta: #fff;
+  --carrinho-barra-sombra: 0 10px 26px rgba(0, 0, 0, .28);
+  --carrinho-conta-fundo: #ffd23f;              /* círculo da quantidade */
+  --carrinho-conta-tinta: #1d1d1f;
+  --carrinho-foco: #ffd23f;                     /* contorno de foco sobre a barra */
+  --carrinho-fonte: inherit;
+  --carrinho-fonte-titulo: inherit;
+  --carrinho-peso-titulo: 800;
+  --carrinho-raio: 14px;                        /* barra e botões */
+  --carrinho-raio-folha: 22px;                  /* cantos da janela */
+  --carrinho-borda: 1.25rem;                    /* margem lateral interna */
+  --carrinho-largura: 30rem;                    /* painel lateral no computador */
+  --carrinho-selo-a: 0px;                       /* altura do selo do hospedeiro, no canto de baixo à direita */
+  --carrinho-selo-l: 0px;                       /* largura desse selo */
+  --carrinho-folga: .625rem;                    /* distância entre a barra e o selo */
+  --carrinho-respiro: calc(var(--carrinho-selo-a) + 5rem);   /* espaço no fim da página para a barra não tapar nada */
+  --carrinho-tela: 100vh;
+}
+@supports (height: 100dvh) { :root { --carrinho-tela: 100dvh; } }
+
+.carrinho[hidden], .carrinho-barra[hidden], .carrinho [hidden] { display: none !important; }
+.carrinho, .carrinho *, .carrinho-barra, .carrinho-barra * { box-sizing: border-box; }
+.carrinho__so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html.carrinho-aberto, html.carrinho-aberto body { overflow: hidden; }
+html.tem-carrinho body::after { content: ""; display: block; height: var(--carrinho-respiro); }
+
+/* ----- Barra flutuante: logo acima do selo, que continua inteiro e tocável ----- */
+.carrinho-barra {
+  position: fixed; z-index: 20; left: .75rem; right: .75rem;
+  bottom: calc(var(--carrinho-selo-a) + var(--carrinho-folga));
+  font-family: var(--carrinho-fonte);
+}
+.carrinho-barra__botao {
+  position: relative; display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 3.5rem;
+  padding: .5rem 1.1rem .5rem .75rem; border: 0; border-radius: var(--carrinho-raio);
+  background: var(--carrinho-barra-fundo); color: var(--carrinho-barra-tinta);
+  font: 700 1.0625rem/1.2 var(--carrinho-fonte); text-align: left; cursor: pointer;
+  box-shadow: var(--carrinho-barra-sombra);
+}
+.carrinho-barra__botao:focus-visible { outline: 3px solid var(--carrinho-foco); outline-offset: -5px; }
+.carrinho-barra__n {
+  flex: none; display: grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 .45rem;
+  border-radius: 999px; background: var(--carrinho-conta-fundo); color: var(--carrinho-conta-tinta);
+  font-size: 1rem; font-weight: 800; line-height: 1;
+}
+.carrinho-barra__ver { flex: 1 1 auto; min-width: 0; font-weight: 700; }
+.carrinho-barra__total { flex: none; white-space: nowrap; }
+@media (min-width: 37.5rem) {
+  .carrinho-barra { left: auto; right: 1rem; width: 22rem; }
+}
+
+/* ----- Janela ----- */
+.carrinho {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: var(--carrinho-tela);
+  display: flex; align-items: flex-end; justify-content: flex-end;
+  background: var(--carrinho-veu); color: var(--carrinho-tinta);
+  font-family: var(--carrinho-fonte); font-size: 1rem; line-height: 1.45;
+}
+.carrinho__janela {
+  position: relative; display: flex; flex-direction: column; width: 100%;
+  height: calc(100% - 1.75rem); min-height: 0; overflow: hidden;
+  border-radius: var(--carrinho-raio-folha) var(--carrinho-raio-folha) 0 0; background: var(--carrinho-fundo);
+}
+.carrinho__topo {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .625rem .625rem .625rem var(--carrinho-borda); border-bottom: 1px solid var(--carrinho-fio);
+}
+.carrinho__titulo {
+  margin: 0; color: var(--carrinho-cor-titulo);
+  font: var(--carrinho-peso-titulo) 1.4rem/1.2 var(--carrinho-fonte-titulo); letter-spacing: -.01em;
+}
+.carrinho__titulo:focus { outline: none; }
+.carrinho__fechar {
+  position: relative; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%;
+  background: var(--carrinho-fundo-fechar); color: var(--carrinho-tinta); cursor: pointer;
+}
+.carrinho__fechar::before, .carrinho__fechar::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 1.05rem; height: 2.5px; margin: -1.25px 0 0 -.525rem;
+  border-radius: 2px; background: currentColor; transform: rotate(45deg);
+}
+.carrinho__fechar::after { transform: rotate(-45deg); }
+.carrinho__rolo {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: 0 var(--carrinho-borda) 1.5rem;
+}
+/* Pé sempre à vista: o botão final em cima; o total embaixo, à esquerda, ao lado do selo. */
+.carrinho__pe {
+  flex: none; padding: .75rem var(--carrinho-borda) 0; border-top: 1px solid var(--carrinho-fio);
+  background: var(--carrinho-fundo);
+}
+.carrinho__pe > button, .carrinho__pe > a { display: flex; width: 100%; margin: 0 0 .5rem; cursor: pointer; }
+.carrinho__total {
+  display: flex; flex-direction: column; justify-content: center; gap: .1rem;
+  min-height: max(var(--carrinho-selo-a), 3rem); margin: 0; padding: .35rem 0 .5rem;
+  max-width: calc(100% + var(--carrinho-borda) - var(--carrinho-selo-l) - .5rem);
+  line-height: 1.15;
+}
+.carrinho__total span { font-size: .875rem; font-weight: 600; }
+.carrinho__total b { font-size: 1.3rem; font-weight: 800; white-space: nowrap; }
+/* Com o teclado aberto o selo fica escondido atrás dele: a janela usa a tela toda e o total cabe numa linha. */
+.carrinho--teclado .carrinho__janela { height: 100%; border-radius: 0; }
+.carrinho--teclado .carrinho__total { flex-direction: row; align-items: baseline; justify-content: space-between; min-height: 0; max-width: none; }
+
+/* Computador: painel lateral à direita, com a mesma ordem. */
+@media (min-width: 48rem) {
+  .carrinho { align-items: stretch; }
+  .carrinho__janela {
+    width: min(var(--carrinho-largura), 100%); height: 100%;
+    border-radius: var(--carrinho-raio-folha) 0 0 var(--carrinho-raio-folha);
+  }
+}
+
+/* ----- Miniatura que voa até a barra ----- */
+.carrinho-voo {
+  position: fixed; z-index: 45; width: 56px; height: 56px; overflow: hidden; pointer-events: none;
+  border: 2px solid var(--carrinho-fundo); border-radius: 50%;
+  background: var(--carrinho-conta-fundo); box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+  will-change: transform, opacity;
+}
+.carrinho-voo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ----- Movimento: curto, e só para quem não pediu menos movimento ----- */
+@media (prefers-reduced-motion: no-preference) {
+  .carrinho-barra:not([hidden]) .carrinho-barra__botao { animation: carrinho-surgir .26s cubic-bezier(.2, .8, .2, 1) both; }
+  .carrinho-barra__n--toque { animation: carrinho-toque .32s ease-out; }
+  .carrinho { animation: carrinho-veu .2s ease-out both; }
+  .carrinho__janela { animation: carrinho-subir .28s cubic-bezier(.2, .8, .2, 1) both; }
+  .carrinho--saindo { animation: carrinho-veu-sai .2s ease-in both; }
+  .carrinho--saindo .carrinho__janela { animation: carrinho-descer .2s ease-in both; }
+  @media (min-width: 48rem) {
+    .carrinho__janela { animation-name: carrinho-entrar; }
+    .carrinho--saindo .carrinho__janela { animation-name: carrinho-sair; }
+  }
+  @keyframes carrinho-surgir { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+  @keyframes carrinho-toque { 40% { transform: scale(1.28); } to { transform: none; } }
+  @keyframes carrinho-veu { from { background-color: transparent; } }
+  @keyframes carrinho-subir { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes carrinho-veu-sai { to { background-color: transparent; } }
+  @keyframes carrinho-descer { to { transform: translateY(100%); } }
+  @keyframes carrinho-sair { to { transform: translateX(100%); } }
+  @keyframes carrinho-entrar { from { transform: translateX(100%); } to { transform: none; } }
+}
+
+/* Carrinho flutuante com o tema do modelo. As cores e letras vêm do bloco "tema" dos dados. */
+:root {
+  --carrinho-fundo: var(--fundo); --carrinho-tinta: var(--tinta); --carrinho-fio: var(--linha);
+  --carrinho-cor-titulo: var(--tinta);
+  --carrinho-fundo-fechar: color-mix(in srgb, var(--tinta) 9%, transparent);
+  --carrinho-veu: color-mix(in srgb, #000 52%, transparent);
+  --carrinho-barra-fundo: var(--acao); --carrinho-barra-tinta: var(--acao-tinta);
+  --carrinho-conta-fundo: var(--acao-tinta); --carrinho-conta-tinta: var(--acao);
+  --carrinho-foco: var(--acao-tinta);
+  --carrinho-fonte: var(--f-texto); --carrinho-fonte-titulo: var(--f-titulo); --carrinho-peso-titulo: var(--titulo-peso);
+  --carrinho-raio: min(var(--raio-botao), 28px); --carrinho-raio-folha: calc(var(--raio) + 8px);
+  --carrinho-borda: 20px;
+}
+/* Espaço do selo da Netlify grátis (197 x 64, no canto de baixo à direita). Liga com seloNetlify: true nos dados. */
+html.com-selo { --carrinho-selo-a: 64px; --carrinho-selo-l: 197px; }
+/* No computador a capa fica parada ao lado: o respiro do fim vai dentro da coluna do conteúdo. */
+@media (min-width: 1040px) {
+  :root { --carrinho-respiro: 0px; }
+  html.tem-carrinho .lado::after { content: ""; display: block; height: calc(var(--carrinho-selo-a) + 5rem); }
+}
+.carrinho__titulo { letter-spacing: 0; }
+.carrinho__pe > .botao { margin-bottom: 4px; }
+.carrinho__total b { font-variant-numeric: tabular-nums; }
+.carrinho-barra__total { font-variant-numeric: tabular-nums; }
+/* Miolo da janela: as mesmas linhas, campos e contas da página. */
+.sacola { padding-top: 4px; }
+.sacola .linhas { margin-top: 0; border-top: 0; }
+.sacola .fechar { margin-top: 24px; }
+.sacola .saida { scroll-margin: 16px; }
+.sacola__vazio { padding: 28px 0 8px; }
+.sacola__vazio p { color: var(--suave); }
+.sacola__vazio .botao { margin-top: 16px; }
+/* Com a capa parada ao lado, só a página trava a rolagem: assim a capa não sai do lugar atrás da janela. */
+@media (min-width: 1040px) { html.carrinho-aberto body { overflow: visible; } }
 
 </style>
 <script>
@@ -553,6 +779,217 @@ button { cursor: pointer; }
 <script>
 "use strict";
 const ICONES = {"whatsapp":"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z","instagram":"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077","pino":"M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"};
+// ---------- Carrinho flutuante: barra de resumo embaixo, janela do pedido e miniatura que voa ao adicionar ----------
+// Peça reaproveitável. A página entrega o miolo (linhas, formulário) e o botão final; a peça cuida da barra,
+// da janela, de fechar, do foco e do movimento.
+//   var carrinho = CarrinhoFlutuante({ conteudo: elemento, acao: botao });
+//   carrinho.atualizar({ qtd: 3, total: 'R$ 88,00' });   // qtd 0 esconde a barra
+//   carrinho.voar(elementoDeOrigem, 'fotos/prato.jpg');   // depois de adicionar
+// Qualquer elemento com data-abre-carrinho abre a janela; dentro dela, data-fecha-carrinho fecha.
+function CarrinhoFlutuante(opc) {
+  opc = opc || {};
+  var T = {
+    titulo: 'Seu pedido', ver: 'Ver pedido', fechar: 'Fechar', total: 'Total',
+    um: 'item', varios: 'itens'
+  };
+  var k;
+  for (k in opc.textos || {}) T[k] = opc.textos[k];
+  var aberta = false, origem = null, inertes = [], empurrou = false, saida = null, p = {};
+
+  function el(tag, attrs, texto) {
+    var n = document.createElement(tag), a;
+    for (a in attrs || {}) n.setAttribute(a, attrs[a]);
+    if (texto != null) n.textContent = texto;
+    return n;
+  }
+  function calmo() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  // Barra: fica embaixo, acima do selo do hospedeiro, e só aparece quando há itens.
+  p.barra = el('div', { 'class': 'carrinho-barra', hidden: '' });
+  p.botao = el('button', { 'class': 'carrinho-barra__botao', type: 'button', 'aria-haspopup': 'dialog', 'data-abre-carrinho': '' });
+  p.n = el('span', { 'class': 'carrinho-barra__n', 'aria-hidden': 'true' });
+  p.itens = el('span', { 'class': 'carrinho__so-leitor' });
+  p.totalBarra = el('span', { 'class': 'carrinho-barra__total' });
+  p.botao.appendChild(p.n);
+  p.botao.appendChild(el('b', { 'class': 'carrinho-barra__ver' }, T.ver));
+  p.botao.appendChild(p.itens);
+  p.botao.appendChild(p.totalBarra);
+  p.barra.appendChild(p.botao);
+
+  // Janela: folha que sobe de baixo no celular, painel lateral no computador.
+  p.raiz = el('div', { 'class': 'carrinho', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'carrinho-titulo', hidden: '' });
+  p.janela = el('div', { 'class': 'carrinho__janela' });
+  var topo = el('div', { 'class': 'carrinho__topo' });
+  p.titulo = el('h2', { 'class': 'carrinho__titulo', id: 'carrinho-titulo', tabindex: '-1' }, T.titulo);
+  p.fechar = el('button', { 'class': 'carrinho__fechar', type: 'button', 'aria-label': T.fechar });
+  topo.appendChild(p.titulo); topo.appendChild(p.fechar);
+  p.rolo = el('div', { 'class': 'carrinho__rolo' });
+  p.pe = el('div', { 'class': 'carrinho__pe', hidden: '' });
+  p.linhaTotal = el('p', { 'class': 'carrinho__total' });
+  p.linhaTotal.appendChild(el('span', null, T.total));
+  p.total = el('b');
+  p.linhaTotal.appendChild(p.total);
+  p.aviso = el('p', { 'class': 'carrinho__so-leitor', role: 'status', 'aria-live': 'polite' });
+  if (opc.conteudo) { p.rolo.appendChild(opc.conteudo); opc.conteudo.hidden = false; }
+  if (opc.acao) { p.pe.appendChild(opc.acao); opc.acao.hidden = false; }
+  p.pe.appendChild(p.linhaTotal);
+  p.janela.appendChild(topo); p.janela.appendChild(p.rolo); p.janela.appendChild(p.pe); p.janela.appendChild(p.aviso);
+  p.raiz.appendChild(p.janela);
+  document.body.appendChild(p.barra);
+  document.body.appendChild(p.raiz);
+
+  function visiveis() {
+    return Array.prototype.filter.call(
+      p.janela.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [href]'),
+      function (n) { return n.getClientRects().length > 0; });
+  }
+
+  // Teclado do celular: a janela encolhe para a parte da tela que sobra e o campo em uso vai para o meio.
+  function ajustarTela() {
+    var v = window.visualViewport;
+    if (!v || !aberta) return;
+    var teclado = v.scale < 1.05 && v.height < window.innerHeight - 120;
+    p.raiz.style.height = teclado ? v.height + 'px' : '';
+    p.raiz.style.top = teclado ? v.offsetTop + 'px' : '';
+    p.raiz.classList.toggle('carrinho--teclado', teclado);
+    var em = document.activeElement;
+    if (teclado && em && p.rolo.contains(em) && /^(INPUT|TEXTAREA|SELECT)$/.test(em.tagName)) em.scrollIntoView({ block: 'center' });
+  }
+
+  function abrir(deOnde) {
+    if (aberta) return;
+    aberta = true;
+    origem = deOnde || document.activeElement;
+    clearTimeout(saida);
+    // A página atrás fica parada e fora do alcance do teclado e do leitor de tela.
+    var larguraBarra = window.innerWidth - document.documentElement.clientWidth;
+    if (larguraBarra > 0) document.body.style.paddingRight = larguraBarra + 'px';
+    document.documentElement.classList.add('carrinho-aberto');
+    // Outra janela da página (ex.: a tela do item, que abre por cima para editar) fica de fora: ela cuida de si.
+    inertes = Array.prototype.filter.call(document.body.children, function (n) {
+      return n !== p.raiz && !n.inert && n.tagName !== 'SCRIPT' &&
+        !(n.matches('[aria-modal="true"]') || n.querySelector('[aria-modal="true"]'));
+    });
+    inertes.forEach(function (n) { n.inert = true; });
+    p.raiz.hidden = false;
+    p.raiz.classList.remove('carrinho--saindo');
+    p.rolo.scrollTop = 0;
+    ajustarTela();
+    p.titulo.focus({ preventScroll: true });
+    // O botão voltar do celular fecha a janela, sem sair da página.
+    try { history.pushState({ carrinhoAberto: true }, ''); empurrou = true; } catch (e) { empurrou = false; }
+    if (opc.aoAbrir) opc.aoAbrir();
+  }
+
+  function fechar(peloVoltar) {
+    if (!aberta) return;
+    aberta = false;
+    inertes.forEach(function (n) { n.inert = false; });
+    inertes = [];
+    document.documentElement.classList.remove('carrinho-aberto');
+    document.body.style.paddingRight = '';
+    p.raiz.style.height = p.raiz.style.top = '';
+    p.raiz.classList.remove('carrinho--teclado');
+    if (calmo()) p.raiz.hidden = true;
+    else {
+      p.raiz.classList.add('carrinho--saindo');
+      saida = setTimeout(function () { p.raiz.hidden = true; p.raiz.classList.remove('carrinho--saindo'); }, 200);
+    }
+    if (empurrou) { empurrou = false; if (!peloVoltar) history.back(); }
+    // O foco volta para quem abriu; se ele sumiu (pedido esvaziado), para a barra ou para o que a página indicar.
+    var alvo = [origem, p.botao, opc.focoReserva].filter(function (n) {
+      return n && n.focus && document.contains(n) && n.getClientRects().length > 0;
+    })[0];
+    if (alvo) alvo.focus({ preventScroll: true });
+    if (opc.aoFechar) opc.aoFechar();
+  }
+
+  p.fechar.addEventListener('click', function () { fechar(); });
+  p.raiz.addEventListener('mousedown', function (ev) { p.raiz._fora = ev.target === p.raiz; });
+  p.raiz.addEventListener('click', function (ev) {
+    if (ev.target === p.raiz && p.raiz._fora) { fechar(); return; }
+    if (ev.target.closest && ev.target.closest('[data-fecha-carrinho]')) fechar();
+  });
+  p.raiz.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { ev.preventDefault(); fechar(); return; }
+    if (ev.key !== 'Tab') return;
+    // O foco dá a volta dentro da janela (reforço para navegador sem "inert").
+    var f = visiveis(), primeiro = f[0], ultimo = f[f.length - 1], em = document.activeElement;
+    if (ev.shiftKey && (em === primeiro || em === p.titulo)) { ev.preventDefault(); ultimo.focus(); }
+    else if (!ev.shiftKey && em === ultimo) { ev.preventDefault(); primeiro.focus(); }
+  });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-abre-carrinho]');
+    if (!b) return;
+    ev.preventDefault();
+    abrir(b);
+  });
+  // Voltar com a janela aberta fecha a janela. Se o que saiu foi uma tela por cima dela, a janela continua.
+  window.addEventListener('popstate', function () {
+    if (aberta && !(history.state && history.state.carrinhoAberto)) fechar(true);
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', ajustarTela);
+    window.visualViewport.addEventListener('scroll', ajustarTela);
+  }
+  p.rolo.addEventListener('focusin', function () { setTimeout(ajustarTela, 250); });
+
+  // qtd e total já prontos para mostrar (a página decide se o total é em dinheiro ou em unidades).
+  function atualizar(r) {
+    var n = Number(r.qtd) || 0;
+    p.barra.hidden = n === 0;
+    p.pe.hidden = n === 0;
+    p.n.textContent = n > 99 ? '99+' : String(n);
+    p.itens.textContent = ' ' + n + ' ' + (n === 1 ? T.um : T.varios) + (r.total ? ', ' : '');
+    p.totalBarra.textContent = p.total.textContent = r.total || '';
+    p.linhaTotal.hidden = !r.total;
+    document.documentElement.classList.toggle('tem-carrinho', n > 0);
+  }
+
+  function tocar() {
+    if (calmo()) return;
+    p.n.classList.remove('carrinho-barra__n--toque');
+    void p.n.offsetWidth;
+    p.n.classList.add('carrinho-barra__n--toque');
+  }
+
+  // Uma miniatura sai do elemento de origem e pousa no contador da barra. Não segura cliques.
+  // Chame depois de atualizar(): no primeiro item a barra já está surgindo e recebe a miniatura.
+  function voar(deOnde, src) {
+    if (calmo() || p.barra.hidden || !deOnde || !p.n.animate) return;
+    var a = deOnde.getBoundingClientRect(), b = p.barra.getBoundingClientRect();
+    if (!a.width || a.bottom < 0 || a.top > window.innerHeight) { tocar(); return; }
+    var lado = 56;
+    var x0 = a.left + a.width / 2, y0 = a.top + a.height / 2;
+    var x1 = b.left + p.n.offsetLeft + p.n.offsetWidth / 2, y1 = b.top + p.n.offsetTop + p.n.offsetHeight / 2;
+    var dx = x1 - x0, dy = y1 - y0, e0 = Math.max(1, Math.min(2.2, a.width / lado));
+    var mini = el('div', { 'class': 'carrinho-voo', 'aria-hidden': 'true' });
+    mini.style.left = (x0 - lado / 2) + 'px';
+    mini.style.top = (y0 - lado / 2) + 'px';
+    if (src) { var img = el('img', { alt: '' }); img.src = src; mini.appendChild(img); }
+    document.body.appendChild(mini);
+    var voo = mini.animate([
+      { transform: 'translate(0, 0) scale(' + e0 + ')', opacity: 1 },
+      { transform: 'translate(' + dx * .45 + 'px, ' + (dy * .45 - 46) + 'px) scale(' + (e0 * .7) + ')', opacity: 1, offset: .5 },
+      { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(.32)', opacity: .5 }
+    ], { duration: 520, easing: 'cubic-bezier(.45, 0, .55, 1)' });
+    var fim = function () { if (mini.parentNode) mini.parentNode.removeChild(mini); tocar(); };
+    voo.onfinish = fim; voo.oncancel = fim;
+  }
+
+  // Aviso para leitor de tela enquanto a janela está aberta (o resto da página fica mudo).
+  function avisar(texto) {
+    p.aviso.textContent = '';
+    setTimeout(function () { p.aviso.textContent = texto; }, 40);
+  }
+
+  return {
+    abrir: abrir, fechar: function () { fechar(); }, aberta: function () { return aberta; },
+    atualizar: atualizar, voar: voar, avisar: avisar,
+    focarTitulo: function () { p.titulo.focus({ preventScroll: true }); }
+  };
+}
+
 
 /* ===== Utilidades comuns ===== */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -740,7 +1177,7 @@ function montarTopo() {
   if (st) { topo.hidden = false; topo.textContent = st.aberto ? "Aberto agora" : "Fechado agora"; topo.dataset.aberto = st.aberto ? "sim" : "nao"; }
 
   const b = $("#botoes");
-  b.append(h("a", { class: "botao botao--capa", id: "acao-principal", href: "#central" }, h("span", { id: "acao-rotulo", text: DADOS.acaoPrincipal || "Começar" })));
+  b.append(h("a", { class: "botao botao--capa", id: "acao-principal", href: "#" + (DADOS.acaoAlvo || "central") }, h("span", { id: "acao-rotulo", text: DADOS.acaoPrincipal || "Começar" })));
   if (numeroWhats() || DADOS.demonstracao) b.append(botaoWhats("botao botao--capa-contorno", "Falar no WhatsApp"));
   if (DADOS.instagram) b.append(linkFora({ class: "botao botao--capa-contorno", href: "https://www.instagram.com/" + DADOS.instagram + "/" }, "o Instagram do negócio", icone("instagram"), h("span", {}, h("span", { class: "oculto", text: "Instagram " }), "@" + DADOS.instagram)));
   for (const [campo, nome] of [["tiktok", "TikTok"], ["facebook", "Facebook"], ["youtube", "YouTube"]])
@@ -765,10 +1202,30 @@ function desenho(n, rotulo) {
     for (const r of [50, 36, 22]) a("path", { d: "M" + (x0 - r) + " 120V" + (118 - r) + "a" + r + " " + r + " 0 0 1 " + 2 * r + " 0V120", class: r === 22 ? "d-cheio" : "d-linha" });
   } else if (tipo === "ondas") {
     for (let i = 0; i < 6; i++) a("path", { d: "M-10 " + (24 + i * 18 + k * 3) + "q20 -" + (10 + k * 2) + " 40 0t40 0t40 0t40 0", class: i === 2 + (k % 2) ? "d-traco-forte" : "d-linha" });
+  } else if (tipo === "planta") {
+    plantaDesenho(a, k);
   } else {
     for (let i = -2; i < 8; i++) a("path", { d: "M" + (i * 22 + k * 6) + " 130L" + (i * 22 + 70 + k * 6) + " -10", class: i % 3 === k % 3 ? "d-traco-forte" : "d-linha" });
   }
   return h("div", { class: "area-foto" }, g, rotulo ? h("span", { class: "area-foto__rotulo", text: rotulo }) : null);
+}
+/* Traço de projeto: fachada, planta baixa, galpão e prédio. Tudo cabe na faixa do meio, para o quadro 3 por 2. */
+function plantaDesenho(a, k) {
+  for (let i = 0; i <= 12; i++) { a("path", { d: "M" + i * 10 + " 0V120", class: "d-linha", opacity: ".28" }); a("path", { d: "M0 " + i * 10 + "H120", class: "d-linha", opacity: ".28" }); }
+  const obra = (d) => a("path", { d, class: "d-obra" }), fino = (d) => a("path", { d, class: "d-obra-fino" }), cota = (d) => a("path", { d, class: "d-cota" });
+  if (k === 0) {
+    cota("M30 30H90M30 27V33M90 27V33"); obra("M30 60H90V92H30Z"); obra("M24 60L60 38L96 60Z");
+    fino("M54 92V74H66V92M37 68H47V78H37ZM73 68H83V78H73ZM42 68V78M78 68V78M37 73H47M73 73H83"); a("path", { d: "M14 92H106", class: "d-traco-forte" });
+  } else if (k === 1) {
+    cota("M24 28H96M24 25V31M96 25V31M104 34V88M101 34H107M101 88H107"); obra("M24 34H96V88H24Z");
+    fino("M62 34V58M24 62H52M62 62H80V88M52 62a10 10 0 0 1 10 -10M80 74a8 8 0 0 0 -8 8"); a("path", { d: "M36 34H50M70 88H76", class: "d-traco-forte" });
+  } else if (k === 2) {
+    obra("M20 58L60 38L100 58Z"); fino("M40 58V48M60 58V38M80 58V48M40 48L60 58L80 48M30 58V53M90 58V53M30 53L40 58M90 53L80 58");
+    obra("M22 58H28V92H22ZM92 58H98V92H92Z"); cota("M22 100H98M22 97V103M98 97V103"); a("path", { d: "M12 92H108", class: "d-traco-forte" });
+  } else {
+    obra("M42 30H76V92H42Z"); obra("M76 58H96V92H76Z");
+    fino("M42 40H76M42 50H76M42 60H76M42 70H76M42 80H76M53 30V92M65 30V92M76 68H96M76 80H96M86 58V92"); cota("M34 30V92M31 30H37M31 92H37"); a("path", { d: "M14 92H106", class: "d-traco-forte" });
+  }
 }
 function quadroFoto(foto, n, alt, rotulo) {
   if (foto) return h("div", { class: "area-foto" }, h("img", { src: foto, alt: alt || "", loading: "lazy", decoding: "async", onerror: (e) => e.target.closest(".area-foto").replaceWith(desenho(n, rotulo)) }));
@@ -827,6 +1284,44 @@ function montarPe() {
   $("#pe").append(linha);
 }
 
+/* ===== Apresentação do profissional: seções que vêm logo depois do topo, antes do pedido =====
+   DADOS.apresentacao é uma lista. Cada seção tem tipo, id, titulo e o conteúdo do tipo:
+   portfolio (itens), sobre (texto, registro, ficha), cartoes (itens), pontos (itens), passos (itens), duvidas (itens). */
+const SECOES = {
+  portfolio: (s) => h("ul", { class: "obras" }, ...s.itens.map((o, i) => h("li", { class: "obra" },
+    quadroFoto(o.foto, i, o.foto ? o.titulo : ""),
+    h("div", { class: "obra__texto" },
+      h("p", { class: "obra__tipo", text: [o.tipo, o.local].filter(Boolean).join(" · ") }),
+      h("h3", { text: o.titulo }),
+      o.feito ? h("p", { class: "obra__feito", text: o.feito }) : null,
+      o.itens && o.itens.length ? h("ul", { class: "obra__itens", "aria-label": "O que foi feito" }, ...o.itens.map((t) => h("li", { text: t }))) : null)))),
+  sobre: (s) => {
+    const r = s.registro, partes = [];
+    for (const t of s.texto || []) partes.push(h("p", { text: t }));
+    /* Registro profissional: sem número, o modelo mostra "a preencher". Na página de um cliente, a linha some. */
+    if (r && r.sigla && (r.numero || DADOS.demonstracao))
+      partes.push(h("p", { class: "registro" }, h("b", { text: r.sigla }), r.numero ? h("span", { text: r.numero }) : h("span", { class: "exemplo", text: "a preencher" })));
+    if (s.ficha && s.ficha.length) partes.push(h("dl", { class: "ficha" }, ...s.ficha.flatMap(([t, v]) => [h("dt", { text: t }), h("dd", { text: v })])));
+    return partes.length ? h("div", { class: "sobre" }, ...partes) : null;
+  },
+  cartoes: (s) => h("ul", { class: "cartoes" }, ...s.itens.map((c) => h("li", {}, h("h3", { text: c.titulo }), c.texto ? h("p", { text: c.texto }) : null))),
+  pontos: (s) => h("ul", { class: "pontos" }, ...s.itens.map((t) => h("li", { text: t }))),
+  passos: (s) => h("ol", { class: "passos" }, ...s.itens.map((p) => h("li", {}, h("h3", { text: p.titulo }), h("p", { text: p.texto })))),
+  duvidas: (s) => h("div", { class: "duvidas" }, ...s.itens.map((q) => h("details", {}, h("summary", {}, h("span", { text: q.p })), h("p", { text: q.r }))))
+};
+function montarApresentacao(central) {
+  let n = 0;
+  for (const s of DADOS.apresentacao || []) {
+    if (!SECOES[s.tipo] || (s.tipo !== "sobre" && !(s.itens && s.itens.length))) continue;
+    const corpo = SECOES[s.tipo](s); if (!corpo) continue;
+    const id = s.id || s.tipo;
+    central.append(h("section", { class: (n++ ? "bloco" : "secao") + " perfil perfil--" + s.tipo, id, "aria-labelledby": "t-" + id },
+      h("h2", { class: "titulo", id: "t-" + id, tabindex: "-1", text: s.titulo }),
+      s.intro ? h("p", { class: "intro", text: s.intro }) : null, corpo,
+      s.nota && DADOS.demonstracao ? h("p", { class: "exemplo", text: s.nota }) : null));
+  }
+}
+
 /* ===== Módulo carrinho, parte 1: catálogo (lista ou grade), opções do item ===== */
 const Loja = { linhas: [], seq: 0, editando: null, filtro: "", porId: new Map(), aoMudar: [] };
 
@@ -839,7 +1334,23 @@ function precoUnitario(item, escolhas) {
 const qtdNoPedido = (id, menosUid) => Loja.linhas.reduce((s, l) => s + (l.id === id && l.uid !== menosUid ? l.qtd : 0), 0);
 const limiteDe = (item, menosUid) => (item.estoque == null ? 99 : Math.max(0, item.estoque - qtdNoPedido(item.id, menosUid)));
 const mesmaLinha = (a, b) => a.id === b.id && a.obs === b.obs && JSON.stringify(a.escolhas) === JSON.stringify(b.escolhas);
-function mudou(texto) { Loja.aoMudar.forEach((f) => f()); if (texto) anunciar(texto); }
+function mudou(texto) {
+  Loja.aoMudar.forEach((f) => f());
+  if (!texto) return;
+  anunciar(texto);
+  if (Loja.carrinho && Loja.carrinho.aberta()) Loja.carrinho.avisar(texto);
+}
+/* Ao adicionar, uma miniatura sai do cartão e pousa na barra do pedido (a peça não anima para quem pediu menos movimento). */
+function voarDe(id) {
+  const li = $("#prod-" + CSS.escape(id)); if (!li || !Loja.carrinho) return;
+  const img = $("img", li), quadro = $(".prod__foto, .area-foto, .desenho", li) || li;
+  Loja.carrinho.voar(quadro, img && img.complete && img.naturalWidth ? img.currentSrc || img.src : "");
+}
+/* Volta para a janela do pedido, com o foco no "Editar" da linha. */
+function voltarAoPedido(uid) {
+  Loja.carrinho.abrir($(".carrinho-barra__botao"));
+  const b = uid && $('[data-uid="' + uid + '"] .linha__editar'); if (b) b.focus({ preventScroll: true });
+}
 const totalItens = () => Loja.linhas.reduce((s, l) => s + l.qtd, 0);
 const subtotal = () => Loja.linhas.reduce((s, l) => s + l.qtd * precoUnitario(Loja.porId.get(l.id), l.escolhas), 0);
 
@@ -900,8 +1411,8 @@ function abrirPainel(item, linha) {
     const feita = guardarLinha({ id: item.id, qtd, escolhas: e, obs: limpo(obs.value) }, linha && linha.uid);
     const eraEdicao = !!linha;
     fecharPainel(false);
-    if (eraEdicao) irPara($("#pedido"), $('[data-uid="' + feita.uid + '"] .linha__editar') || $("#t-pedido"));
-    else $(".prod__botao", li).focus();
+    if (eraEdicao) voltarAoPedido(feita.uid);
+    else { $(".prod__botao", li).focus({ preventScroll: true }); voarDe(item.id); }
   });
   pintar();
   li.classList.add("aberto"); li.append(form);
@@ -915,7 +1426,7 @@ function fecharPainel(voltar) {
   Loja.editando = null;
   $(".painel", ed.li).remove(); ed.li.classList.remove("aberto");
   const b = $(".prod__botao", ed.li); b.setAttribute("aria-expanded", "false");
-  if (voltar) { if (ed.linha) irPara($("#pedido"), $('[data-uid="' + ed.linha.uid + '"] .linha__editar')); else b.focus(); }
+  if (voltar) { if (ed.linha) voltarAoPedido(ed.linha.uid); else b.focus(); }
 }
 /* Ponto único para abrir um item; a página de comida troca por uma tela cheia. */
 Loja.abrirItem = abrirPainel;
@@ -935,6 +1446,7 @@ function cartaoItem(item, n) {
     if (temOp) { if (Loja.editando && Loja.editando.item === item) fecharPainel(true); else Loja.abrirItem(item, null); return; }
     if (limiteDe(item) < 1) { anunciar("Só há " + item.estoque + " de " + item.nome + "."); botao.firstChild.textContent = "No limite"; return; }
     guardarLinha({ id: item.id, qtd: 1, escolhas: {}, obs: "" });
+    voarDe(item.id);
     botao.classList.add("feito"); botao.firstChild.textContent = "Adicionado";
     clearTimeout(botao._t); botao._t = setTimeout(() => { botao.classList.remove("feito"); botao.firstChild.textContent = "Adicionar"; }, 1400);
   });
@@ -960,8 +1472,7 @@ function montarCatalogo(central) {
   const ilustra = !!cat.fotosIlustrativas || (Loja.tela && cat.itens.some((i) => !i.foto && fotosDoItem(i)[1]));
 
   const lista = h("ul", { class: "atalhos__lista" });
-  const pedidoLink = h("a", { class: "barra__pedido", id: "barra-pedido", href: "#pedido", hidden: true }, h("b", { text: "Ver " + Loja.palavra }), h("span", { id: "barra-resumo" }));
-  const barra = h("div", { class: "barra", id: "barra" }, h("nav", { class: "atalhos", "aria-label": grade ? "Filtro do catálogo" : "Categorias" }, lista), pedidoLink);
+  const barra = h("div", { class: "barra", id: "barra" }, h("nav", { class: "atalhos", "aria-label": grade ? "Filtro do catálogo" : "Categorias" }, lista));
   const sec = h("section", { class: "secao catalogo catalogo--" + Loja.formato + (Loja.tela ? " catalogo--toque" : ""), id: "catalogo", "aria-labelledby": "t-catalogo" },
     h("h2", { class: "titulo", id: "t-catalogo", tabindex: "-1", text: cat.titulo || "Catálogo" }),
     cat.nota ? h("p", { class: "intro", text: cat.nota }) : null,
@@ -997,17 +1508,9 @@ function montarCatalogo(central) {
   }
   const medir = () => document.documentElement.style.setProperty("--barra-alt", barra.offsetHeight + 12 + "px");
   medir(); addEventListener("resize", medir);
-  Loja.aoMudar.push(() => {
-    const n = totalItens(), txt = plural(n, "item", "itens") + " · " + reais(subtotal());
-    pedidoLink.hidden = !n; $("#barra-resumo").textContent = txt;
-    const p = $("#acao-principal");
-    p.href = n ? "#pedido" : "#central"; p.classList.toggle("tem-resumo", !!n);
-    p.replaceChildren(h("span", { id: "acao-rotulo", text: n ? "Ver " + Loja.palavra : DADOS.acaoPrincipal }), n ? h("small", { text: txt }) : null);
-    medir();
-  });
 }
 
-/* ===== Módulo carrinho, parte 2: pedido, dados para fechar, contas e mensagem ===== */
+/* ===== Módulo carrinho, parte 2: pedido na janela flutuante (peça em pecas/carrinho-flutuante), dados para fechar, contas e mensagem ===== */
 function detalhesDaLinha(l) {
   const item = Loja.porId.get(l.id), d = [];
   (item.opcoes || []).forEach((g, gi) => {
@@ -1021,7 +1524,8 @@ function detalhesDaLinha(l) {
 function montarPedido(central) {
   const ped = DADOS.pedido || {}, P = Loja.palavra, modos = ped.modos || [], pags = ped.pagamentos || [];
   const ul = h("ul", { class: "linhas", id: "linhas" });
-  const vazio = h("p", { class: "pedido__vazio", id: "pedido-vazio", text: "Ainda não há itens. Escolha acima e eles aparecem aqui." });
+  const vazio = h("div", { class: "sacola__vazio", id: "pedido-vazio" }, h("p", { text: "Ainda não há itens. Escolha na página e eles aparecem aqui." }),
+    h("button", { class: "botao botao--contorno", type: "button", "data-fecha-carrinho": "", text: "Escolher itens" }));
   const cheio = h("div", { id: "pedido-cheio", hidden: true });
   const campo = (id, rotulo, regra, attrs, msg, tag) => h("div", { class: "campo" },
     h("label", { for: id }, rotulo, regra ? h("span", { class: "regra", text: regra }) : null),
@@ -1048,18 +1552,25 @@ function montarPedido(central) {
     contas,
     ped.recado ? h("p", { class: "dica recado", text: ped.recado }) : null,
     pendente,
-    h("button", { class: "botao botao--acao", type: "submit", id: "enviar" }, icone("whatsapp"), "Enviar " + P + " pelo WhatsApp"),
     saida);
-  cheio.append(ul, h("p", { class: "voltar" }, h("a", { class: "texto-botao", href: "#catalogo", id: "mais-itens", text: "Escolher mais itens" })), form);
-  central.append(h("section", { class: "secao pedido", id: "pedido", "aria-labelledby": "t-pedido" }, h("h2", { class: "titulo", id: "t-pedido", tabindex: "-1", text: "Seu " + P }), vazio, cheio));
+  /* O botão final mora no pé da janela, sempre à vista, e envia o formulário de dentro dela. */
+  const enviar = h("button", { class: "botao botao--acao", type: "submit", form: "fechar", id: "enviar", hidden: true }, icone("whatsapp"), "Enviar " + P + " pelo WhatsApp");
+  cheio.append(ul, h("p", { class: "voltar" }, h("button", { class: "texto-botao", type: "button", id: "mais-itens", "data-fecha-carrinho": "", text: "Escolher mais itens" })), form);
+  const miolo = h("div", { class: "sacola", id: "pedido", hidden: true }, vazio, cheio);
+  /* Espaço para o selo da Netlify grátis: só quando os dados pedem. */
+  document.documentElement.classList.toggle("com-selo", !!DADOS.seloNetlify);
+  const carrinho = Loja.carrinho = CarrinhoFlutuante({ conteudo: miolo, acao: enviar, focoReserva: $("#t-catalogo"),
+    textos: { titulo: "Seu " + P, ver: "Ver " + P } });
 
   const modoAtual = () => { const r = $('input[name="modo"]:checked', form); return r ? modos.find((m) => m.id === r.value) : null; };
   const pagAtual = () => { const r = $('input[name="pagamento"]:checked', form); return r ? r.value : ""; };
   function fazerContas() {
     const m = modoAtual(), sub = subtotal(), taxa = m && typeof m.taxa === "number" ? m.taxa : 0, combinar = !!m && m.taxa === null;
+    /* O total fica no pé da janela e na barra; aqui entram o subtotal e a taxa de quem escolheu. */
     contas.replaceChildren(h("dt", { text: "Subtotal" }), h("dd", { id: "c-subtotal", text: reais(sub) }),
-      ...(m && (taxa || combinar) ? [h("dt", { text: m.nome }), h("dd", { id: "c-taxa", text: combinar ? "a combinar" : reais(taxa) })] : []),
-      h("dt", { class: "contas__total", text: "Total" }), h("dd", { class: "contas__total", id: "c-total", text: reais(sub + taxa) + (combinar ? " + frete" : "") }));
+      ...(m && (taxa || combinar) ? [h("dt", { text: m.nome }), h("dd", { id: "c-taxa", text: combinar ? "a combinar" : reais(taxa) })] : []));
+    contas.hidden = !(m && (taxa || combinar));
+    carrinho.atualizar({ qtd: totalItens(), total: reais(sub + taxa) + (combinar ? " + frete" : "") });
     return { sub, taxa, combinar, total: sub + taxa };
   }
   function desenhar() {
@@ -1075,10 +1586,10 @@ function montarPedido(central) {
             h("button", { type: "button", "data-acao": "menos", "aria-label": "Diminuir " + item.nome, disabled: l.qtd <= 1, onclick: () => { l.qtd--; mudou(item.nome + ": " + l.qtd + "."); }, text: "−" }),
             h("output", { text: l.qtd }),
             h("button", { type: "button", "data-acao": "mais", "aria-label": "Aumentar " + item.nome, disabled: limiteDe(item, l.uid) <= l.qtd, onclick: () => { l.qtd++; mudou(item.nome + ": " + l.qtd + "."); }, text: "+" })),
-          Loja.tela || (item.opcoes && item.opcoes.length) ? h("button", { class: "texto-botao linha__editar", type: "button", "data-acao": "editar", onclick: (e) => { Loja.mostrarTudo(); Loja.abrirItem(item, l, e.currentTarget); } }, "Editar", h("span", { class: "oculto", text: " " + item.nome })) : null,
+          Loja.tela || (item.opcoes && item.opcoes.length) ? h("button", { class: "texto-botao linha__editar", type: "button", "data-acao": "editar", onclick: (e) => { const b = e.currentTarget; if (!Loja.tela) carrinho.fechar(); Loja.mostrarTudo(); Loja.abrirItem(item, l, b); } }, "Editar", h("span", { class: "oculto", text: " " + item.nome })) : null,
           h("button", { class: "texto-botao", type: "button", "data-acao": "remover", onclick: () => {
             Loja.linhas = Loja.linhas.filter((x) => x !== l); mudou(item.nome + " saiu do " + P + ".");
-            $("#t-pedido").focus({ preventScroll: true });
+            carrinho.focarTitulo();
           } }, "Remover", h("span", { class: "oculto", text: " " + item.nome }))));
     }));
     const tem = Loja.linhas.length > 0;
@@ -1182,7 +1693,9 @@ function ligarTelaDoItem() {
       });
       const era = editando; editando = null;
       const feita = guardarLinha({ id: item.id, qtd: r.qtd, escolhas, obs: limpo(r.nota || "") }, era && era.uid);
-      if (era) setTimeout(() => irPara($("#pedido"), $('[data-uid="' + feita.uid + '"] .linha__editar') || $("#t-pedido")), 90);
+      /* Edição: a janela do pedido continua aberta atrás; o foco volta para a linha. Item novo: a miniatura voa para a barra. */
+      if (era) setTimeout(() => { const b = $('[data-uid="' + feita.uid + '"] .linha__editar'); if (b) b.focus({ preventScroll: true }); else Loja.carrinho.focarTitulo(); }, 90);
+      else voarDe(item.id);
     },
     aoFechar: (item, adicionou) => { if (!adicionou) editando = null; }
   });
@@ -1438,13 +1951,13 @@ function montarOrcamento(central) {
     return limpo(alvos[q.id]().value);
   };
   const resumo = montarResumo({
-    titulo: O.tituloResumo || "Seu pedido de orçamento", botao: "Pedir orçamento pelo WhatsApp", oQue: "pedido de orçamento",
+    titulo: O.tituloResumo || "Seu pedido de orçamento", botao: O.botao || "Pedir orçamento pelo WhatsApp", oQue: O.oQue || "pedido de orçamento",
     nota: O.recado || "O valor vem na resposta, pelo WhatsApp. Pedir orçamento não gera compromisso.",
     linhas: () => [...O.perguntas.map((q) => ({
       rotulo: q.resumo || q.rotulo, valor: valor(q), opcional: !!q.opcional, falta: q.tipo === "um" || q.tipo === "varios" ? "Falta escolher" : "Falta escrever",
-      ir: (f) => { if (f) marcarFalta("q-" + q.id, q.tipo === "um" || q.tipo === "varios" ? "Escolha uma opção." : "Escreva aqui para o orçamento sair certo."); irPara($("#q-" + q.id), alvos[q.id]()); }
+      ir: (f) => { if (f) marcarFalta("q-" + q.id, q.tipo === "um" || q.tipo === "varios" ? "Escolha uma opção." : O.faltaTexto || "Escreva aqui para o orçamento sair certo."); irPara($("#q-" + q.id), alvos[q.id]()); }
     })), { rotulo: "Nome", valor: limpo(nome.value), falta: "Falta escrever", ir: (f) => { if (f) { marcarFalta("f-nome", "Escreva o seu nome."); nome.setAttribute("aria-invalid", "true"); } irPara($("#p-voce"), nome); } }],
-    mensagem: () => ["Olá! Quero pedir um orçamento (" + DADOS.nome + ").", "",
+    mensagem: () => [(O.abertura || "Olá! Quero pedir um orçamento") + " (" + DADOS.nome + ").", "",
       ...O.perguntas.filter((q) => valor(q)).map((q) => "*" + (q.resumo || q.rotulo) + ":* " + valor(q)), "*Nome:* " + limpo(nome.value)].join("\n")
   });
   const limpar = (e) => { const et = e.target.closest(".etapa"); if (et) { const m = $(".erro", et); if (m) m.hidden = true; } e.target.removeAttribute("aria-invalid"); resumo.atualizar(); };
@@ -1460,6 +1973,7 @@ function montarOrcamento(central) {
   ligarJanela();
   montarTopo();
   const central = $("#central");
+  if (DADOS.apresentacao) montarApresentacao(central);
   const modulos = { carrinho: montarCarrinho, agenda: montarAgenda, orcamento: montarOrcamento };
   if (modulos[DADOS.modulo]) modulos[DADOS.modulo](central);
   montarExtras();

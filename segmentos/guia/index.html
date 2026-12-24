@@ -41,6 +41,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9375rem}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #dcd8d0;vertical-align:top}
 th{font-weight:800}
 @media (min-width:700px){.folha{padding:48px 40px 96px}}
+.botoes-guia{display:flex;flex-wrap:wrap;gap:0 10px}
 </style>
 </head>
 <body>
@@ -49,7 +50,7 @@ th{font-weight:800}
   <h1>Guia dos modelos por segmento</h1>
   <div class="abre"><p>Um guia curto para conhecer cada modelo. Pode tocar em tudo: nos modelos, nenhum botão envia mensagem. No fim, a página mostra na tela o texto que chegaria no WhatsApp.</p></div>
   <p class="volta"><a href="../">Ver os modelos</a></p>
-  <nav class="indice" aria-label="Segmentos"><ul><li><a href="#comida">Comida</a></li><li><a href="#loja">Loja</a></li><li><a href="#clinica">Clínica</a></li><li><a href="#beleza">Beleza e serviços</a></li><li><a href="#outro">Outro negócio</a></li></ul></nav>
+  <nav class="indice" aria-label="Segmentos"><ul><li><a href="#comida">Comida</a></li><li><a href="#loja">Loja</a></li><li><a href="#clinica">Clínica</a></li><li><a href="#beleza">Beleza e serviços</a></li><li><a href="#outro">Outro negócio</a></li><li><a href="#profissional">Profissional</a></li></ul></nav>
   <section id="igual" aria-labelledby="t-igual">
     <h2 id="t-igual">O que é igual em todos</h2>
     <ul><li>Topo com logo, nome, frase, serviços e botões empilhados: ação principal, WhatsApp, redes e como chegar.</li><li>Logo depois vem o principal: cardápio, catálogo, agenda ou orçamento.</li><li>O pedido sai numa mensagem pronta. A pessoa ainda precisa tocar em enviar no WhatsApp, e o negócio confirma por lá.</li><li>Nome, preços, horários e endereço são de exemplo.</li></ul>
@@ -57,22 +58,22 @@ th{font-weight:800}
   <section id="comida" aria-labelledby="t-comida">
     <h2 id="t-comida">Comida</h2>
     <p><strong>Para quem:</strong> restaurante, marmitaria, lanchonete, confeitaria.</p>
-    <p><strong>Como a pessoa pede:</strong> toca no prato, vê a foto grande, escolhe opções e quantidade, monta o pedido, escolhe entrega ou retirada e envia.</p>
+    <p><strong>Como a pessoa pede:</strong> toca no prato, vê a foto grande, escolhe opções e quantidade, monta o pedido, abre a janela "Ver pedido", escolhe entrega ou retirada e envia.</p>
     <p><strong>Teste em 1 minuto:</strong></p>
-    <ol><li>Toque em "Hambúrguer da casa".</li><li>Escolha as opções e aumente a quantidade. O total muda na hora.</li><li>Adicione, vá até "Seu pedido" e preencha os dados.</li><li>Envie e leia a mensagem que aparece.</li></ol>
+    <ol><li>Toque em "Hambúrguer da casa".</li><li>Escolha as opções e aumente a quantidade. O total muda na hora.</li><li>Adicione: a miniatura vai até a barra de baixo. Toque em "Ver pedido" e preencha os dados na janela.</li><li>Envie e leia a mensagem que aparece.</li></ol>
     <p><strong>O que pedir ao cliente:</strong> cardápio com preços, opções e adicionais, fotos dos pratos, taxa e área de entrega, horário, formas de pagamento e WhatsApp dos pedidos.</p>
     <p><strong>Limites:</strong> não cobra online, e a loja precisa confirmar cada pedido. As fotos são ilustrativas.</p>
-    <p><a class="botao" href="../comida/">Abrir modelo<span class="oculto"> de Comida</span></a></p>
+    <p class="botoes-guia"><a class="botao" href="../comida/">Abrir modelo<span class="oculto"> de Comida</span></a></p>
   </section>
   <section id="loja" aria-labelledby="t-loja">
     <h2 id="t-loja">Loja</h2>
     <p><strong>Para quem:</strong> roupas, presentes, perfumes, papelaria, itens de casa.</p>
-    <p><strong>Como a pessoa compra:</strong> filtra por categoria, escolhe tamanho ou cor quando existe, define a quantidade, confere o carrinho no final e envia.</p>
+    <p><strong>Como a pessoa compra:</strong> filtra por categoria, escolhe tamanho ou cor quando existe, define a quantidade, confere o pedido numa janela sobre a página e envia.</p>
     <p><strong>Teste em 1 minuto:</strong></p>
-    <ol><li>Toque em "Presentes" no filtro.</li><li>Abra "Caixa de presente" e escolha o tamanho.</li><li>Volte para "Tudo" e veja o item esgotado, que não deixa comprar.</li><li>Vá até "Seu pedido", escolha envio ou retirada e envie.</li></ol>
+    <ol><li>Toque em "Presentes" no filtro.</li><li>Abra "Caixa de presente" e escolha o tamanho.</li><li>Volte para "Tudo" e veja o item esgotado, que não deixa comprar.</li><li>Adicione um item, toque em "Ver pedido" na barra de baixo, escolha envio ou retirada e envie.</li></ol>
     <p><strong>O que pedir ao cliente:</strong> lista de produtos com preço, fotos limpas, tamanhos e cores, quantidade em estoque, formas de envio e regra de troca.</p>
     <p><strong>Limites:</strong> o estoque é atualizado à mão, e uma venda não desconta sozinha. O frete dos Correios é combinado na conversa.</p>
-    <p><a class="botao" href="../loja/">Abrir modelo<span class="oculto"> de Loja</span></a></p>
+    <p class="botoes-guia"><a class="botao" href="../loja/">Abrir modelo<span class="oculto"> de Loja</span></a></p>
   </section>
   <section id="clinica" aria-labelledby="t-clinica">
     <h2 id="t-clinica">Clínica</h2>
@@ -82,7 +83,7 @@ th{font-weight:800}
     <ol><li>Escolha "Primeira avaliação".</li><li>Toque num dia livre e depois num horário.</li><li>Escreva um nome e confira o resumo.</li><li>Envie e leia a mensagem.</li></ol>
     <p><strong>O que pedir ao cliente:</strong> serviços e duração, dias e horários de atendimento, folgas, endereço, registro profissional quando a profissão exige e WhatsApp da agenda.</p>
     <p><strong>Limites:</strong> é um pedido, não uma reserva. A página não conversa com a agenda do profissional, e duas pessoas podem pedir o mesmo horário. Não há preços porque em muitas profissões da saúde existem regras sobre isso: confirme com o cliente.</p>
-    <p><a class="botao" href="../clinica/">Abrir modelo<span class="oculto"> de Clínica</span></a></p>
+    <p class="botoes-guia"><a class="botao" href="../clinica/">Abrir modelo<span class="oculto"> de Clínica</span></a></p>
   </section>
   <section id="beleza" aria-labelledby="t-beleza">
     <h2 id="t-beleza">Beleza e serviços</h2>
@@ -92,7 +93,7 @@ th{font-weight:800}
     <ol><li>Escolha um serviço e veja a duração.</li><li>Escolha com quem prefere ser atendido.</li><li>Marque dia e horário e escreva o nome.</li><li>Envie e leia a mensagem.</li></ol>
     <p><strong>O que pedir ao cliente:</strong> serviços com preço e duração, nome dos profissionais e o que cada um faz, horários, fotos autorizadas dos trabalhos e WhatsApp.</p>
     <p><strong>Limites:</strong> os mesmos da clínica. As fotos da galeria ainda são desenhos.</p>
-    <p><a class="botao" href="../beleza/">Abrir modelo<span class="oculto"> de Beleza e serviços</span></a></p>
+    <p class="botoes-guia"><a class="botao" href="../beleza/">Abrir modelo<span class="oculto"> de Beleza e serviços</span></a></p>
   </section>
   <section id="outro" aria-labelledby="t-outro">
     <h2 id="t-outro">Outro negócio</h2>
@@ -102,11 +103,21 @@ th{font-weight:800}
     <ol><li>Escolha "Conserto".</li><li>Conte o que é numa frase.</li><li>Escolha o prazo e escreva o bairro.</li><li>Envie e leia a mensagem.</li></ol>
     <p><strong>O que pedir ao cliente:</strong> serviços que faz, bairros que atende, perguntas que sempre faz antes de dar preço, fotos de trabalhos feitos e horário.</p>
     <p><strong>Limites:</strong> a página não calcula preço. Fotos vão depois, na conversa do WhatsApp. As imagens da galeria ainda são desenhos.</p>
-    <p><a class="botao" href="../outro/">Abrir modelo<span class="oculto"> de Outro negócio</span></a></p>
+    <p class="botoes-guia"><a class="botao" href="../outro/">Abrir modelo<span class="oculto"> de Outro negócio</span></a></p>
+  </section>
+  <section id="profissional" aria-labelledby="t-profissional">
+    <h2 id="t-profissional">Profissional</h2>
+    <p><strong>Para quem:</strong> quem presta serviço com o próprio nome ou como PJ: engenheiro, arquiteto, psicólogo, advogado, contador, nutricionista, consultor. Há dois exemplos, engenharia civil e psicologia.</p>
+    <p><strong>Como a pessoa contata:</strong> conhece o profissional logo depois do topo (portfólio de projetos na engenharia; quem é, para quem atende e como funciona a sessão na psicologia), responde poucas perguntas e envia o pedido de orçamento ou de primeira conversa.</p>
+    <p><strong>Teste em 1 minuto:</strong></p>
+    <ol><li>Abra o exemplo de engenharia e veja os projetos: tipo de obra e o que foi feito.</li><li>Toque em "Pedir orçamento", responda as perguntas e leia a mensagem.</li><li>Abra o exemplo de psicologia e leia "Como funciona a sessão" e "Dúvidas comuns".</li><li>Toque em "Pedir primeira conversa", escolha online ou presencial e envie.</li></ol>
+    <p><strong>O que pedir ao cliente:</strong> nome e como quer ser apresentado, número do registro profissional (CREA, CRP, OAB ou outro), serviços, cidades ou formas de atendimento, WhatsApp e redes. Para portfólio: fotos ou desenhos autorizados, tipo de obra e o que fez em cada uma. Para saúde: público que atende, abordagem, formação e dúvidas que sempre recebe.</p>
+    <p><strong>Limites:</strong> o registro aparece como "a preencher" até o cliente passar o número; nunca use número inventado. Na psicologia não entram casos atendidos, depoimentos, promessa de resultado nem preço: confirme com o cliente as regras do conselho da profissão. O exemplo de psicologia não marca horário, só pede o contato. Os projetos do exemplo de engenharia são desenhos.</p>
+    <p class="botoes-guia"><a class="botao" href="../profissional-engenharia/">Abrir exemplo de engenharia</a><a class="botao" href="../profissional-psicologia/">Abrir exemplo de psicologia</a></p>
   </section>
   <section id="qual-usar" aria-labelledby="t-qual-usar">
     <h2 id="t-qual-usar">Qual usar?</h2>
-    <table><thead><tr><th scope="col">Se o cliente vende...</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Comida pronta</td><td>Comida</td></tr><tr><td>Produto com preço fixo</td><td>Loja</td></tr><tr><td>Hora marcada com um profissional</td><td>Clínica</td></tr><tr><td>Hora marcada com escolha de profissional</td><td>Beleza e serviços</td></tr><tr><td>Serviço com preço sob consulta</td><td>Outro negócio</td></tr></tbody></table>
+    <table><thead><tr><th scope="col">Se o cliente vende...</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Comida pronta</td><td>Comida</td></tr><tr><td>Produto com preço fixo</td><td>Loja</td></tr><tr><td>Hora marcada com um profissional</td><td>Clínica</td></tr><tr><td>Hora marcada com escolha de profissional</td><td>Beleza e serviços</td></tr><tr><td>Serviço com preço sob consulta</td><td>Outro negócio</td></tr><tr><td>O próprio trabalho, como profissional ou PJ</td><td>Profissional</td></tr></tbody></table>
   </section>
 </main>
 </body>
