@@ -45,12 +45,12 @@
   var email = CC.estado.obter('email', '');
 
   CC.pagina({ visao: 'publica', titulo: 'Entrar', sub: 'Sem senha. Você recebe um link no e-mail e entra por ele.',
-    voltar: { href: voltar || 'index.html', rotulo: paraConvite ? 'Convite' : 'Início' } });
+    voltar: { href: voltar || 'visoes.html', rotulo: paraConvite ? 'Convite' : 'Início' } });
 
   function destino() {
     if (voltar) return voltar;
     var p = CC.estado.pessoa();
-    if (!p) return 'index.html';
+    if (!p) return 'visoes.html';
     return p.papel === 'ambos' ? 'os-dois/index.html' : CC.inicioDe(p.papel, p.id);
   }
 

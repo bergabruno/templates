@@ -5,7 +5,7 @@
   if (!atual || atual.papel !== 'ambos') E.definirPessoa('livia');
   var eu = E.pessoa(), mes = CC.mesAtual();
   CC.pagina({ visao: 'publica', largura: 'media', titulo: 'Olá, ' + eu.primeiro, sub: 'Você é dona e também gerenciadora. Escolha por onde entrar. Dá para trocar a qualquer hora.',
-    voltar: { href: 'index.html', rotulo: 'Início' } });
+    voltar: { href: 'visoes.html', rotulo: 'Início' } });
 
   document.body.classList.add('usa-largura');
 

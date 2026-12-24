@@ -30,13 +30,13 @@
   var aqui = 'gerenciador/convite.html' + (convite ? '?id=' + convite.v.id : '');
   var entrar = 'entrar.html?voltar=' + encodeURIComponent(aqui);
 
-  CC.pagina({ visao: 'publica', largura: 'media', titulo: 'Convite', voltar: { href: 'index.html', rotulo: 'Início' },
+  CC.pagina({ visao: 'publica', largura: 'media', titulo: 'Convite', voltar: { href: 'visoes.html', rotulo: 'Início' },
     topo: E.entrou() || !convite ? null : { href: entrar, rotulo: 'Entrar' } });
 
   if (!convite) {
     CC.conteudo(U.naoAchado({ titulo: pedido ? 'Não encontramos este convite' : 'Nenhum convite para você',
       texto: pedido ? 'O link pode estar incompleto ou o convite foi encerrado. Peça ao dono para enviar de novo.' : 'Peça ao dono o link do convite. Ele cria o convite na página do imóvel e envia pelo WhatsApp.',
-      voltar: { rotulo: 'Voltar ao início', href: CC.url('index.html') } }));
+      voltar: { rotulo: 'Voltar ao início', href: CC.url('visoes.html') } }));
     return;
   }
 
@@ -86,7 +86,7 @@
     }
     if (estado === 'recusado') {
       return U.aviso({ tipo: 'neutro', titulo: 'Você recusou este convite' + em, texto: 'Nada muda nos imóveis. Se mudar de ideia, peça um novo convite para ' + dono.primeiro + '.' }) +
-        '<div class="acoes acoes--bloco"><a class="botao" href="' + CC.url('index.html') + '">Voltar ao início</a></div>';
+        '<div class="acoes acoes--bloco"><a class="botao" href="' + CC.url('visoes.html') + '">Voltar ao início</a></div>';
     }
     if (!E.entrou()) {
       return '<p>Para responder, entre com o seu e-mail. Depois você volta para este mesmo convite.</p>' + resumo() +

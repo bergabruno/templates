@@ -3,7 +3,7 @@
 (function () {
   var K = CC.contas, U = CC.ui, F = CC.form, E = CC.estado, G = CC.ger, esc = CC.esc;
   var id = CC.parametro('id'), EXEMPLO = '2026-12-caio-helena';
-  CC.pagina({ visao: 'publica', largura: 'media', titulo: 'Fechamento', voltar: { href: 'index.html', rotulo: 'Início' }, topo: { href: 'entrar.html', rotulo: 'Entrar' } });
+  CC.pagina({ visao: 'publica', largura: 'media', titulo: 'Fechamento', voltar: { href: 'visoes.html', rotulo: 'Início' }, topo: { href: 'entrar.html', rotulo: 'Entrar' } });
 
   var menos = { sinal: '-', classe: 'valor--saida' };
   function tabela(x) {
@@ -62,12 +62,12 @@
       if (ex) {
         CC.titulo('Fechamento de ' + CC.mesNome(ex.f.mes), 'Um exemplo de como o dono recebe.');
         CC.conteudo('<div class="pilha-g">' + U.aviso({ tipo: 'neutro', titulo: 'Este é um exemplo', texto: 'No primeiro uso ainda não existe fechamento enviado. Veja como ele chega para o dono. Os botões de conferir aparecem quando houver um fechamento de verdade.',
-          acao: { rotulo: 'Voltar ao início', href: CC.url('index.html') } }) + ex.html + '</div>');
+          acao: { rotulo: 'Voltar ao início', href: CC.url('visoes.html') } }) + ex.html + '</div>');
         return;
       }
       CC.titulo('Fechamento não encontrado');
       saida('Não encontramos este fechamento', 'O link pode ter chegado incompleto. Peça a quem cuida do seu imóvel para enviar de novo.',
-        (id !== EXEMPLO ? botao('link/fechamento.html?id=' + EXEMPLO, 'Ver um fechamento de exemplo', true) : '') + botao('index.html', 'Voltar ao início', id === EXEMPLO));
+        (id !== EXEMPLO ? botao('link/fechamento.html?id=' + EXEMPLO, 'Ver um fechamento de exemplo', true) : '') + botao('visoes.html', 'Voltar ao início', id === EXEMPLO));
       return;
     }
     var ger = f.gerenciador;
@@ -76,7 +76,7 @@
       var antes = K.fechamento(K.idFechamento(CC.mesVizinho(f.mes, -1), ger.id, f.dono.id));
       CC.titulo('Fechamento de ' + CC.mesNome(f.mes), CC.mesTitulo(f.mes) + ' ainda está em andamento.');
       saida(CC.mesTitulo(f.mes) + ' ainda não fechou', esc(ger.primeiro) + ' envia o fechamento quando o mês terminar. Até hoje, o repasse parcial está em ' + CC.dinheiro(f.total.repasse) + '.',
-        (antes && antes.estado !== 'aberto' ? botao('link/fechamento.html?id=' + antes.id, 'Ver o fechamento de ' + CC.mesNome(antes.mes), true) : '') + botao('index.html', 'Voltar ao início', !antes));
+        (antes && antes.estado !== 'aberto' ? botao('link/fechamento.html?id=' + antes.id, 'Ver o fechamento de ' + CC.mesNome(antes.mes), true) : '') + botao('visoes.html', 'Voltar ao início', !antes));
       return;
     }
     if (f.estado === 'a_enviar') {

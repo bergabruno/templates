@@ -56,7 +56,7 @@
       </section>
     </div>
 
-    <div class="acoes acoes--bloco"><a class="botao botao--principal" id="pronto" href="index.html">Pronto, voltar</a></div>
+    <div class="acoes acoes--bloco"><a class="botao botao--principal" id="pronto" href="visoes.html">Pronto, voltar</a></div>
   </div>
 </main>
 <script src="assets/dados.js"></script>
@@ -74,7 +74,7 @@
   // Volta para a página de onde a pessoa veio, se for do próprio protótipo.
   var veio = document.referrer && document.referrer.indexOf(CC.raiz) === 0 && document.referrer.indexOf('instalar.html') < 0
     ? document.referrer.slice(CC.raiz.length) : '';
-  var volta = veio && veio !== 'index.html' ? { href: veio, rotulo: 'Voltar' } : { href: 'index.html', rotulo: 'Início' };
+  var volta = veio && veio !== 'visoes.html' ? { href: veio, rotulo: 'Voltar' } : { href: 'visoes.html', rotulo: 'Início' };
   CC.pagina({ visao: 'publica', titulo: 'Instalar no celular', largura: 'media', voltar: volta });
   document.getElementById('pronto').setAttribute('href', CC.url(volta.href));
 

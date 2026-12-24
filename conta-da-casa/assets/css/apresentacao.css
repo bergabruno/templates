@@ -1,0 +1,168 @@
+/* Conta da Casa: apresentação (index.html). Usa só os tokens de tokens.css; nenhuma cor nova.
+   Régua: seções separadas por linha, folha de caderneta no exemplo e telas reais do protótipo. */
+@media (prefers-reduced-motion: no-preference) { :root:has(.ap) { scroll-behavior: smooth; } }
+
+.ap { display: grid; gap: var(--e-12); padding-bottom: var(--e-8); }
+.ap > * { min-width: 0; }
+.ap h2 { font-size: clamp(1.5rem, 6.4vw, 1.75rem); line-height: 1.15; letter-spacing: -.015em; max-width: 24ch; }
+.ap h3 { font-size: 1.25rem; line-height: 1.25; }
+.ap-sub { margin-top: var(--e-3); color: var(--tinta-2); font-size: 1.0625rem; max-width: 52ch; }
+.ap-secao { padding-top: var(--e-8); border-top: 1px solid var(--linha); }
+.ap-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-6); }
+.ap .botao { transition: transform 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out; }
+.ap .botao:active { transform: scale(.97); }
+
+/* Abertura */
+.ap-abre { display: grid; gap: var(--e-8); }
+.ap-abre > * { min-width: 0; }
+.ap-abre h1 { font-size: clamp(1.875rem, 8.4vw, 2.25rem); line-height: 1.12; letter-spacing: -.02em; overflow-wrap: normal; }
+.ap-apoio { margin-top: var(--e-4); color: var(--tinta-2); font-size: 1.0625rem; max-width: 50ch; }
+.ap-aviso { display: flex; align-items: baseline; gap: var(--e-2); margin-bottom: var(--e-4); color: var(--tinta-2); font-size: var(--t-menor); line-height: 1.35; max-width: 62ch; }
+.ap-aviso::before { content: ""; width: 8px; height: 8px; flex: none; border: 1.5px solid var(--atencao); border-radius: 50%; }
+.ap-abre__texto > * { animation: ap-sobe 520ms cubic-bezier(.2, .7, .2, 1) both; }
+.ap-abre__texto > :nth-child(2) { animation-delay: 70ms; }
+.ap-abre__texto > :nth-child(3) { animation-delay: 140ms; }
+.ap-indice { animation: ap-sobe 520ms cubic-bezier(.2, .7, .2, 1) 210ms both; }
+.ap-indice__titulo { padding-bottom: var(--e-2); border-bottom: 3px double var(--tinta); color: var(--tinta-2); font-size: var(--t-menor); }
+.ap-indice li + li { border-top: 1px solid var(--linha); }
+.ap-indice li a { display: flex; align-items: center; gap: var(--e-3); min-height: 52px; color: var(--tinta); text-decoration: none; }
+.ap-indice li b { flex: 1; min-width: 0; font: 600 1.125rem/1.2 var(--serifa); }
+.ap-indice li span { color: var(--tinta-3); font-size: var(--t-menor); white-space: nowrap; }
+.ap-indice li a::after { content: ""; width: 8px; height: 8px; flex: none; margin-right: 3px; border: solid var(--tinta-2); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform 160ms ease-out; }
+.ap-indice li a:active { opacity: .6; }
+@media (hover: hover) { .ap-indice li a:hover b { text-decoration: underline; text-underline-offset: 3px; } .ap-indice li a:hover::after { transform: rotate(45deg) translate(1px, 1px); } }
+.ap-indice > .botao { margin-top: var(--e-2); padding-left: 0; border-top: 1px solid var(--linha); border-radius: 0; width: 100%; justify-content: flex-start; }
+.ap-visao, #como-funciona { scroll-margin-top: 72px; }
+.topo__acao { white-space: nowrap; }
+@keyframes ap-sobe { from { opacity: 0; transform: translateY(12px); } }
+
+/* A folha de dezembro se monta uma vez, linha por linha, quando aparece */
+.ap-anima [data-folha]:not(.ap-vista) .papel { opacity: 0; }
+.ap-anima [data-folha].ap-vista .papel { animation: ap-sobe 480ms cubic-bezier(.2, .7, .2, 1) both; }
+.ap-anima [data-folha].ap-vista .extrato__linha { animation: ap-linha 380ms ease-out both; }
+.ap-anima [data-folha].ap-vista .extrato__linha:nth-child(1) { animation-delay: 260ms; }
+.ap-anima [data-folha].ap-vista .extrato__linha:nth-child(2) { animation-delay: 370ms; }
+.ap-anima [data-folha].ap-vista .extrato__linha:nth-child(3) { animation-delay: 480ms; }
+.ap-anima [data-folha].ap-vista .extrato__linha:nth-child(4) { animation-delay: 590ms; }
+.ap-anima [data-folha].ap-vista .extrato__linha:nth-child(5) { animation-delay: 700ms; }
+.ap-anima [data-folha].ap-vista .extrato__linha:nth-child(6) { animation-delay: 810ms; }
+.ap-anima [data-folha].ap-vista .extrato__linha--total { animation-delay: 1000ms !important; }
+.ap-anima [data-folha].ap-vista .papel__pe { animation: ap-linha 380ms ease-out 1150ms both; }
+@keyframes ap-linha { from { opacity: 0; transform: translateY(6px); } }
+
+/* Seções entram ao rolar. Só esconde quando o script garantiu que consegue mostrar. */
+.ap-anima [data-entra] { transition: opacity 560ms ease-out, transform 560ms cubic-bezier(.2, .7, .2, 1); }
+.ap-anima [data-entra]:not(.ap-vista) { opacity: 0; transform: translateY(14px); }
+
+/* O problema, curto: o texto de um lado e a folha de dezembro do outro */
+.ap-antes { display: grid; gap: var(--e-6); }
+.ap-antes > * { min-width: 0; }
+.ap-antes__texto p { margin-top: var(--e-3); color: var(--tinta-2); max-width: 48ch; }
+.ap-antes__texto p b { color: var(--tinta); }
+
+/* Telas reais do protótipo */
+.ap-tela { width: 100%; max-width: 360px; background: var(--papel); border: 1px solid var(--linha-forte); border-radius: var(--raio-g); overflow: hidden; box-shadow: var(--sombra); }
+.ap-tela img { width: 100%; height: auto; }
+.ap-tela--corte { border-bottom: 0; border-radius: var(--raio-g) var(--raio-g) 0 0; box-shadow: none;
+  -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+
+/* Como funciona: cinco passos, um por vez */
+.ap-passos { margin-top: var(--e-6); }
+.ap-passos__lista { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 -6px var(--e-6); }
+.ap-passos__lista button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 64px; padding: 0; background: none; border: 0; color: var(--tinta-3);
+  font-size: var(--t-legenda); font-weight: 600; line-height: 1.2; }
+.ap-passos__n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--papel); box-shadow: inset 0 0 0 1.5px var(--linha-forte); color: var(--tinta-2);
+  font: 600 1rem/1 var(--serifa); transition: background-color 200ms ease-out, color 200ms ease-out, box-shadow 200ms ease-out, transform 120ms ease-out; }
+.ap-passos__lista button:active .ap-passos__n { transform: scale(.92); }
+.ap-passos__lista button.feito { color: var(--tinta-2); }
+.ap-passos__lista button.feito .ap-passos__n { box-shadow: inset 0 0 0 1.5px var(--marca); color: var(--marca); }
+.ap-passos__lista button[aria-selected="true"] { color: var(--tinta); }
+.ap-passos__lista button[aria-selected="true"] .ap-passos__n { background: var(--marca); box-shadow: none; color: var(--sobre-marca); }
+.ap-passos__lista button:focus-visible { outline-offset: -2px; }
+.ap-passos__trilho { position: absolute; left: 10%; right: 10%; top: 16px; height: 2px; border-radius: 1px; background: var(--linha); overflow: hidden; }
+.ap-passos__trilho i { display: block; width: 100%; height: 100%; background: var(--marca); transform: scaleX(var(--p, 0)); transform-origin: left top; transition: transform 320ms cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) { .ap-passos__lista button:hover { color: var(--tinta); } .ap-passos__lista button:hover .ap-passos__n { box-shadow: inset 0 0 0 1.5px var(--tinta); } .ap-passos__lista button[aria-selected="true"]:hover .ap-passos__n { box-shadow: none; } }
+
+.ap-passos__paineis { display: grid; gap: var(--e-10); }
+.ap-passo { display: grid; gap: var(--e-5); min-width: 0; }
+.ap-passo__n { color: var(--tinta-3); font-size: var(--t-legenda); }
+.ap-passo__texto h3 { margin-top: 2px; font-size: 1.375rem; }
+.ap-passo__texto h3 + p { margin-top: var(--e-2); color: var(--tinta-2); max-width: 44ch; }
+.ap-passos--abas .ap-passo:not([hidden]) { animation: ap-troca 260ms ease-out both; }
+@keyframes ap-troca { from { opacity: 0; transform: translateY(6px); } }
+
+/* As visões: quatro entradas com o mesmo peso. Nome, tela real, o que dá para fazer e o botão. */
+.ap-visoes { display: grid; gap: var(--e-8); margin-top: var(--e-6); }
+.ap-visao { display: grid; gap: var(--e-4); align-content: start; min-width: 0; }
+.ap-visao > * { min-width: 0; }
+.ap-visao__quem { margin-top: 2px; color: var(--tinta-3); font-size: var(--t-menor); line-height: 1.35; }
+.ap-ganhos { display: grid; border-top: 1px solid var(--linha); }
+.ap-ganhos li { padding: 8px 0; border-bottom: 1px solid var(--linha); line-height: 1.35; }
+.ap-visao__entra { display: grid; gap: var(--e-2); justify-items: start; align-content: start; align-self: start; }
+.ap-visao .botao { text-align: center; }
+.ap-visao__nota { color: var(--tinta-2); font-size: var(--t-menor); line-height: 1.4; max-width: 40ch; }
+.ap-visao + .ap-visao { padding-top: var(--e-8); border-top: 1px solid var(--linha); }
+
+/* Fim */
+.ap-fim { display: grid; gap: var(--e-3); padding-top: var(--e-8); border-top: 5px double var(--tinta); }
+.ap-fim p { color: var(--tinta-2); font-size: 1.0625rem; max-width: 46ch; }
+.ap-fim .ap-acoes { margin-top: var(--e-3); }
+
+@media (max-width: 479.98px) {
+  .ap-visao .botao, .ap-fim .botao--principal { width: 100%; }
+  .ap-tela { max-width: none; }
+  .ap-visao .ap-tela { max-height: 300px; }
+}
+@media (min-width: 640px) {
+  .ap-passo { grid-template-columns: minmax(0, 1fr) 300px; gap: var(--e-8); align-items: start; }
+  .ap-visao { grid-template-columns: minmax(0, 1fr) 280px; grid-template-rows: auto auto 1fr; column-gap: var(--e-8); }
+  .ap-visao > * { grid-column: 1; }
+  .ap-visao > .ap-tela { grid-column: 2; grid-row: 1 / 4; align-self: start; }
+  .ap-antes { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: var(--e-8); align-items: center; }
+}
+@media (min-width: 960px) {
+  .ap { gap: var(--e-16); padding-top: var(--e-8); }
+  .ap h2 { font-size: 2.125rem; }
+  .ap-secao { padding-top: var(--e-12); }
+  .ap-abre { grid-template-columns: minmax(0, 1.2fr) minmax(320px, 400px); gap: var(--e-16); align-items: center; }
+  .ap-abre h1 { font-size: 3.125rem; line-height: 1.06; }
+  .ap-apoio { font-size: 1.1875rem; margin-top: var(--e-5); }
+  .ap-indice li a { min-height: 60px; }
+  .ap-indice li b { font-size: 1.25rem; }
+
+  .ap-passos { margin-top: var(--e-10); }
+  .ap-passos--abas { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--e-12); align-items: start; }
+  .ap-passos__lista { grid-template-columns: 1fr; margin: 0; }
+  .ap-passos__lista button { flex-direction: row; gap: var(--e-4); min-height: 60px; font: 600 1.125rem/1.2 var(--serifa); text-align: left; }
+  .ap-passos__trilho { left: 16px; right: auto; top: 30px; bottom: 30px; width: 2px; height: auto; }
+  .ap-passos__trilho i { transform: scaleY(var(--p, 0)); }
+  .ap-passo { grid-template-columns: minmax(0, 1fr) 320px; gap: var(--e-12); align-items: center; }
+  .ap-passo__texto h3 { font-size: 1.75rem; }
+  .ap-passo__texto h3 + p { margin-top: var(--e-3); font-size: 1.0625rem; }
+
+  .ap-visoes { margin-top: var(--e-10); gap: var(--e-10); }
+  .ap-visao { grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--e-12); }
+  .ap-visao h3 { font-size: 1.5rem; }
+  .ap-visao + .ap-visao { padding-top: var(--e-10); }
+  .ap-antes { grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); gap: var(--e-16); }
+  .ap-antes__texto p { font-size: 1.0625rem; }
+  .ap-antes .papel { padding: var(--e-6) var(--e-6) var(--e-5); }
+  .ap-fim { padding-top: var(--e-12); }
+  .ap-fim h2 { font-size: 2.5rem; }
+}
+@media (min-width: 1200px) {
+  .ap-visoes { grid-template-columns: 1fr 1fr; column-gap: var(--e-12); }
+  .ap-visao { grid-template-columns: minmax(0, 1fr) 264px; column-gap: var(--e-6); }
+  .ap-visao:nth-child(2) { padding-top: 0; border-top: 0; }
+}
+/* Projeção: tudo maior, a começar pelo corpo do texto */
+@media (min-width: 1600px) {
+  :root:has(.ap) { font-size: 118.75%; }
+  .conteudo.conteudo--larga, .proto.conteudo--larga { max-width: 1640px; }
+  .ap-abre { grid-template-columns: minmax(0, 1.2fr) minmax(400px, 500px); }
+  .ap-passos--abas { grid-template-columns: 280px minmax(0, 1fr); }
+  .ap-passo { grid-template-columns: minmax(0, 1fr) 400px; }
+  .ap-tela { max-width: 400px; }
+  .ap-visao { grid-template-columns: minmax(0, 1fr) 340px; column-gap: var(--e-8); }
+  .ap-antes { grid-template-columns: minmax(0, 1fr) minmax(440px, 520px); }
+}

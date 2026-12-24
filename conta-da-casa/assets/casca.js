@@ -144,11 +144,12 @@
         return '<li><button type="button" class="escolha escolha--sem-icone" data-situacao="' + s.id + '"' + (s.id === atual ? ' aria-current="true"' : '') + '><span><b>' + s.nome + '</b><small>' + s.texto + '</small></span>' +
           (s.id === atual ? '<span class="escolha__marca">Em uso</span>' : CC.icone('seta', 16)) + '</button></li>';
       }).join('') + '</ul><h3>Apresentação</h3><ul class="escolhas" style="margin-top:4px">' +
-      '<li><a class="escolha" href="' + CC.url('index.html') + '">' + CC.icone('trocar') + '<span><b>Trocar visão</b><small>Voltar ao início e escolher dono, gerenciador ou os dois</small></span>' + CC.icone('seta', 16) + '</a></li>' +
+      '<li><a class="escolha" href="' + CC.url('visoes.html') + '">' + CC.icone('trocar') + '<span><b>Trocar visão</b><small>Voltar ao início e escolher dono, gerenciador ou os dois</small></span>' + CC.icone('seta', 16) + '</a></li>' +
+      (pagina.apresentacao ? '' : '<li><a class="escolha" href="' + CC.url('index.html') + '">' + CC.icone('fechamentos') + '<span><b>Sobre o projeto</b><small>A apresentação: o que é e como funciona</small></span>' + CC.icone('seta', 16) + '</a></li>') +
       '<li><a class="escolha" href="' + CC.url('instalar.html') + '">' + CC.icone('celular') + '<span><b>Instalar no celular</b><small>Passo a passo para Android e iPhone</small></span>' + CC.icone('seta', 16) + '</a></li>' +
       '<li><button type="button" class="escolha" data-recomecar>' + CC.icone('recomecar') + '<span><b>Recomeçar demonstração</b><small>Apaga o que foi criado nesta apresentação</small></span>' + CC.icone('seta', 16) + '</button></li></ul>' });
     d.addEventListener('click', function (ev) {
-      var s = ev.target.closest('[data-situacao]');
+      var s = ev.target.closest('button[data-situacao]'); /* o body também tem data-situacao */
       if (s) {
         if (s.getAttribute('data-situacao') === atual) { d.close(); return; }
         CC.trocarSituacao(s.getAttribute('data-situacao')).then(function (sim) {
@@ -176,7 +177,7 @@
   }
 
   /* CC.pagina({ visao: 'dono'|'gerenciador'|'publica', ativo, titulo, sub, voltar: { href, rotulo }, acoes (HTML),
-                 largura: 'media'|'larga' (só páginas abertas), semCabeca, inicio, topo: { href, rotulo } })
+                 largura: 'media'|'larga' (só páginas abertas), semCabeca, inicio (visoes.html), apresentacao (index.html), topo: { href, rotulo } })
      ativo: item do menu aceso; com ativo: null, acende a seção de onde a pessoa veio, ou a de `secao` (padrão da página).
      Chame uma vez, no começo do script da página. Devolve { pessoa, visao, situacao, voltar: { href, rotulo } }.
      voltar já considera de onde a pessoa veio: use o mesmo no Cancelar do formulário (CC.url(ctx.voltar.href)). */
@@ -203,7 +204,7 @@
     var casca = elemento('div', 'casca' + (comMenu ? ' casca--menu' : '')), palco = elemento('div', 'palco');
     var pessoaRotulo = pessoa ? esc(pessoa.nome) + ', ' + esc(pessoa.rotulo) + '. ' : '';
     var topoEsq = comMenu && o.voltar ? '<a class="topo__voltar" href="' + CC.url(o.voltar.href) + '">' + CC.icone('voltar') + '<span>' + esc(o.voltar.rotulo || 'Voltar') + '</span></a>'
-      : marca(comMenu ? MENUS[visao].inicio : 'index.html');
+      : marca(comMenu ? MENUS[visao].inicio : (o.inicio || o.apresentacao) ? 'index.html' : 'visoes.html');
     var topoDir = comMenu ? '<button type="button" class="topo__pessoa" data-demo aria-label="' + pessoaRotulo + 'Opções da demonstração"><span class="sigla" aria-hidden="true">' + pessoa.iniciais + '</span></button>'
       : o.topo ? '<a class="topo__acao" href="' + CC.url(o.topo.href) + '">' + esc(o.topo.rotulo) + '</a>' : '';
     palco.appendChild(elemento('header', 'topo', topoEsq + topoDir));
@@ -213,7 +214,7 @@
     palco.appendChild(main);
     palco.appendChild(elemento('footer', 'proto' + (o.largura ? ' conteudo--' + o.largura : ''),
       '<p class="proto__aviso">Protótipo com dados de exemplo</p><div class="proto__links">' +
-      (o.inicio ? '' : '<a href="' + CC.url('index.html') + '">Trocar visão</a>') +
+      (o.apresentacao ? '<a href="' + CC.url('visoes.html') + '">Abrir o protótipo</a>' : '<a href="' + CC.url('index.html') + '">Sobre o projeto</a>' + (o.inicio ? '' : '<a href="' + CC.url('visoes.html') + '">Trocar visão</a>')) +
       '<button type="button" data-demo>Situação: ' + CC.estado.situacaoNome() + '</button>' +
       '<button type="button" data-recomecar>Recomeçar demonstração</button></div>'));
 

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Conta da Casa · As contas dos seus imóveis alugados</title>
-<meta name="description" content="Quanto entrou, quanto saiu e quanto sobrou em cada imóvel alugado. Protótipo com dados de exemplo.">
+<title>Conta da Casa · As contas dos imóveis alugados</title>
+<meta name="description" content="As contas dos imóveis alugados, claras para o dono e para quem cuida. Veja as quatro visões do protótipo, com dados de exemplo.">
 <meta name="theme-color" content="#F3EFE4">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Conta da Casa">
-<meta property="og:title" content="Conta da Casa · As contas dos seus imóveis alugados">
-<meta property="og:description" content="Quanto entrou, quanto saiu e quanto sobrou em cada imóvel alugado. Protótipo com dados de exemplo.">
+<meta property="og:title" content="Conta da Casa · As contas dos imóveis alugados">
+<meta property="og:description" content="As contas dos imóveis alugados, claras para o dono e para quem cuida. Veja as quatro visões do protótipo, com dados de exemplo.">
 <meta property="og:image" content="https://bergabruno.github.io/templates/conta-da-casa/assets/previa.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,10 +22,180 @@
 <link rel="preload" href="assets/fontes/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fontes/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/estilo.css">
+<link rel="stylesheet" href="assets/css/apresentacao.css">
 </head>
 <body>
 <main id="conteudo">
   <noscript><p>Este protótipo precisa de JavaScript ligado para funcionar.</p></noscript>
+  <div class="ap">
+
+    <section class="ap-abre" aria-labelledby="titulo-pagina">
+      <div class="ap-abre__texto">
+        <p class="ap-aviso">Protótipo com dados de exemplo: nada aqui é real nem fica salvo. É o modelo que estamos montando, e a opinião de quem vê ajuda a ajustar.</p>
+        <h1 id="titulo-pagina">As contas dos imóveis alugados, claras para o dono e para quem cuida.</h1>
+        <p class="ap-apoio">Cada reserva e cada despesa é lançada uma vez, o fechamento do mês sai pronto e os dois lados veem os mesmos números.</p>
+      </div>
+      <nav class="ap-indice" aria-labelledby="t-indice">
+        <p class="ap-indice__titulo" id="t-indice">O protótipo tem quatro visões</p>
+        <ol>
+          <li><a href="#visao-dono"><b>Dono do imóvel</b><span>Helena</span></a></li>
+          <li><a href="#visao-gerenciador"><b>Quem cuida dos imóveis</b><span>Caio</span></a></li>
+          <li><a href="#visao-os-dois"><b>Quem é os dois</b><span>Lívia</span></a></li>
+          <li><a href="#visao-link"><b>Dono pelo link</b><span>Sem entrar</span></a></li>
+        </ol>
+        <a class="botao botao--texto" href="#como-funciona">Como funciona, em cinco passos</a>
+      </nav>
+    </section>
+
+    <section class="ap-secao" id="visoes" aria-labelledby="t-visoes" data-entra>
+      <h2 id="t-visoes">Veja como cada um usa.</h2>
+      <p class="ap-sub">O dono pode usar sozinho e lançar as próprias reservas e despesas. Quem cuida entra pelo convite do dono.</p>
+      <div class="ap-visoes">
+        <article class="ap-visao" id="visao-dono" aria-labelledby="h-visao-dono">
+          <div class="ap-visao__cabeca">
+            <h3 id="h-visao-dono">Dono do imóvel</h3>
+            <p class="ap-visao__quem">Exemplo: Helena Prado</p>
+          </div>
+          <figure class="ap-tela ap-tela--corte"><img src="assets/telas/visao-dono.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carteira da Helena em janeiro: R$ 3.160,00 que sobraram até agora e a faixa do que já foi recebido e do que está previsto."></figure>
+          <ul class="ap-ganhos">
+            <li>Vê quanto entrou, quanto saiu e quanto sobrou no mês</li>
+            <li>Tem a conta separada por imóvel</li>
+            <li>Lança reserva e despesa</li>
+            <li>Combina comissão e limite de gasto com quem cuida</li>
+            <li>Confere e comenta o fechamento</li>
+          </ul>
+          <div class="ap-visao__entra">
+            <a class="botao botao--principal" href="visoes.html" data-ver="dono">Ver como dono</a>
+          </div>
+        </article>
+        <article class="ap-visao" id="visao-gerenciador" aria-labelledby="h-visao-gerenciador">
+          <div class="ap-visao__cabeca">
+            <h3 id="h-visao-gerenciador">Quem cuida dos imóveis</h3>
+            <p class="ap-visao__quem">Exemplo: Caio Menezes</p>
+          </div>
+          <figure class="ap-tela ap-tela--corte"><img src="assets/telas/visao-gerenciador.webp" width="360" height="450" loading="lazy" decoding="async" alt="Agenda do Caio: saída no Pátio 22, entrada no Jardim 31 e hóspede na casa no Mirante 204, com o valor de cada reserva."></figure>
+          <ul class="ap-ganhos">
+            <li>Vê a agenda de entradas e saídas e o calendário</li>
+            <li>Lança reserva, despesa e problema no imóvel</li>
+            <li>Fecha o mês de cada dono</li>
+            <li>Envia o fechamento pelo WhatsApp</li>
+          </ul>
+          <div class="ap-visao__entra">
+            <a class="botao botao--principal" href="visoes.html" data-ver="gerenciador">Ver como quem cuida</a>
+          </div>
+        </article>
+        <article class="ap-visao" id="visao-os-dois" aria-labelledby="h-visao-os-dois">
+          <div class="ap-visao__cabeca">
+            <h3 id="h-visao-os-dois">Quem é os dois</h3>
+            <p class="ap-visao__quem">Exemplo: Lívia Rocha, que tem imóvel e cuida do imóvel de outra pessoa</p>
+          </div>
+          <figure class="ap-tela ap-tela--corte"><img src="assets/telas/visao-os-dois.webp" width="360" height="450" loading="lazy" decoding="async" alt="Tela da Lívia: de um lado, dona do Varanda 15, com R$ 1.800,00 que sobraram em dezembro; do outro, quem cuida do imóvel de outra pessoa."></figure>
+          <ul class="ap-ganhos">
+            <li>Entra uma vez só para os dois lados</li>
+            <li>Troca de lado quando quiser</li>
+            <li>Mantém as contas de cada lado separadas</li>
+          </ul>
+          <div class="ap-visao__entra">
+            <a class="botao botao--principal" href="visoes.html" data-ver="os-dois">Ver como os dois</a>
+          </div>
+        </article>
+        <article class="ap-visao" id="visao-link" aria-labelledby="h-visao-link">
+          <div class="ap-visao__cabeca">
+            <h3 id="h-visao-link">Dono que recebe o fechamento pelo link</h3>
+            <p class="ap-visao__quem">Exemplo: Helena, sem entrar no aplicativo</p>
+          </div>
+          <figure class="ap-tela ap-tela--corte"><img src="assets/telas/visao-link.webp" width="360" height="450" loading="lazy" decoding="async" alt="Fechamento aberto pelo link: repasse de dezembro de R$ 6.430,00, o andamento Enviado, Conferido e Repasse, e a conta de cada imóvel."></figure>
+          <ul class="ap-ganhos">
+            <li>Abre o fechamento pelo link que chegou no WhatsApp</li>
+            <li>Vê cada reserva e cada desconto</li>
+            <li>Comenta se algo não bater</li>
+            <li>Confere e marca o repasse como recebido</li>
+          </ul>
+          <div class="ap-visao__entra">
+            <a class="botao botao--principal" href="visoes.html" data-ver="link">Abrir pelo link</a>
+            <p class="ap-visao__nota" data-nota-link hidden></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ap-secao" id="como-funciona" aria-labelledby="t-como" data-entra>
+      <h2 id="t-como">Da reserva ao repasse, em cinco passos.</h2>
+      <p class="ap-sub">Toque num passo para ver a tela dele.</p>
+      <div class="ap-passos" data-passos>
+        <div class="ap-passos__lista" role="tablist" aria-label="Passos" hidden>
+          <span class="ap-passos__trilho" aria-hidden="true"><i></i></span>
+          <button type="button" role="tab" id="aba-1" aria-controls="passo-1"><span class="ap-passos__n">1</span><span class="ap-passos__nome">Reserva</span></button>
+          <button type="button" role="tab" id="aba-2" aria-controls="passo-2"><span class="ap-passos__n">2</span><span class="ap-passos__nome">Despesas</span></button>
+          <button type="button" role="tab" id="aba-3" aria-controls="passo-3"><span class="ap-passos__n">3</span><span class="ap-passos__nome">Contas</span></button>
+          <button type="button" role="tab" id="aba-4" aria-controls="passo-4"><span class="ap-passos__n">4</span><span class="ap-passos__nome">Envio</span></button>
+          <button type="button" role="tab" id="aba-5" aria-controls="passo-5"><span class="ap-passos__n">5</span><span class="ap-passos__nome">Repasse</span></button>
+        </div>
+        <div class="ap-passos__paineis">
+          <article class="ap-passo" id="passo-1" aria-labelledby="h-passo-1">
+            <div class="ap-passo__texto">
+              <p class="ap-passo__n">Passo 1 de 5</p>
+              <h3 id="h-passo-1">Quem fechou a reserva lança.</h3>
+              <p>Hóspede, datas e valores entram uma vez. Na hora já aparece como o dinheiro se divide entre o dono, quem cuida e a plataforma, quando houver.</p>
+            </div>
+            <figure class="ap-tela"><img src="assets/telas/passo-reserva.webp" width="360" height="600" loading="lazy" decoding="async" alt="Tela de uma reserva no Mirante 204: o hóspede pagou R$ 4.360,00 e, abaixo, a barra que mostra como o dinheiro se divide."></figure>
+          </article>
+          <article class="ap-passo" id="passo-2" aria-labelledby="h-passo-2">
+            <div class="ap-passo__texto">
+              <p class="ap-passo__n">Passo 2 de 5</p>
+              <h3 id="h-passo-2">Cada despesa diz quem pagou.</h3>
+              <p>Conserto, conta ou imposto, sempre ligado a um imóvel. Se quem cuida pagou do bolso, o valor é descontado do repasse do mês.</p>
+            </div>
+            <figure class="ap-tela"><img src="assets/telas/passo-despesa.webp" width="360" height="600" loading="lazy" decoding="async" alt="Tela da despesa Chuveiro, de R$ 180,00, paga por quem cuida e descontada do repasse de dezembro."></figure>
+          </article>
+          <article class="ap-passo" id="passo-3" aria-labelledby="h-passo-3">
+            <div class="ap-passo__texto">
+              <p class="ap-passo__n">Passo 3 de 5</p>
+              <h3 id="h-passo-3">As contas do mês ficam prontas.</h3>
+              <p>Ninguém soma nada. No exemplo, o repasse de <span data-mes></span> para <span data-dono></span> é de <span data-repasse></span>: <span data-por-imovel></span>.</p>
+            </div>
+            <figure class="ap-tela"><img src="assets/telas/passo-contas.webp" width="360" height="600" loading="lazy" decoding="async" alt="Tela do fechamento de dezembro para Helena Prado, com o repasse de R$ 6.430,00 e a lista de imóveis para conferir."></figure>
+          </article>
+          <article class="ap-passo" id="passo-4" aria-labelledby="h-passo-4">
+            <div class="ap-passo__texto">
+              <p class="ap-passo__n">Passo 4 de 5</p>
+              <h3 id="h-passo-4">Quem cuida confere e envia.</h3>
+              <p>Confere imóvel por imóvel e manda o fechamento pelo WhatsApp, com um link. No protótipo o envio é simulado.</p>
+            </div>
+            <figure class="ap-tela"><img src="assets/telas/passo-envio.webp" width="360" height="600" loading="lazy" decoding="async" alt="Mensagem pronta para o WhatsApp: o repasse de cada imóvel, o total de R$ 6.430,00 e o link do fechamento."></figure>
+          </article>
+          <article class="ap-passo" id="passo-5" aria-labelledby="h-passo-5">
+            <div class="ap-passo__texto">
+              <p class="ap-passo__n">Passo 5 de 5</p>
+              <h3 id="h-passo-5">O dono confere e marca o repasse.</h3>
+              <p>Abre o fechamento, vê cada reserva e cada desconto, comenta se algo não bater e marca o repasse como recebido.</p>
+            </div>
+            <figure class="ap-tela"><img src="assets/telas/passo-dono.webp" width="360" height="600" loading="lazy" decoding="async" alt="Tela do dono com o fechamento de dezembro: o andamento Enviado, Conferido e Repasse, e o botão Conferir fechamento."></figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ap-secao ap-antes" aria-labelledby="t-problema" data-entra>
+      <div class="ap-antes__texto">
+        <h2 id="t-problema">Hoje, cada lado vê só um pedaço da conta.</h2>
+        <p><b>O dono</b> recebe o dinheiro já descontado. Não sabe quanto veio de cada imóvel nem o que saiu antes.</p>
+        <p><b>Quem cuida</b> fecha o mês à mão, numa planilha para cada dono. <span data-cuida></span></p>
+      </div>
+      <div class="ap-antes__folha" data-folha></div>
+    </section>
+
+    <section class="ap-fim" aria-labelledby="t-fim" data-entra>
+      <h2 id="t-fim">Agora veja por dentro.</h2>
+      <p>Este é o modelo que estamos montando, com dados de exemplo. A opinião de quem vê ajuda a ajustar.</p>
+      <p>Escolha uma visão e a situação do mês: <span data-situacoes>primeiro uso, mês em andamento ou mês fechado</span>.</p>
+      <div class="ap-acoes">
+        <a class="botao botao--principal" href="visoes.html">Abrir o protótipo</a>
+        <a class="botao botao--texto" href="visoes.html#situacao">Escolher a situação do mês</a>
+      </div>
+    </section>
+
+  </div>
 </main>
 <script src="assets/dados.js"></script>
 <script src="assets/formato.js"></script>
@@ -37,82 +207,6 @@
 <script src="assets/folhas.js"></script>
 <script src="assets/formulario.js"></script>
 <script src="assets/casca.js"></script>
-<script>
-(function () {
-  var U = CC.ui, K = CC.contas;
-  CC.pagina({ visao: 'publica', inicio: true, semCabeca: true, largura: 'larga', topo: { href: 'entrar.html', rotulo: 'Entrar' } });
-
-  var visoes = [
-    { pessoa: 'helena', visao: 'dono', titulo: 'Sou dono', nota: 'Vejo quanto sobrou e confiro os fechamentos. Exemplo: Helena Prado.' },
-    { pessoa: 'caio', visao: 'gerenciador', titulo: 'Sou gerenciador', nota: 'Cuido das reservas e fecho o mês com cada dono. Exemplo: Caio Menezes.' },
-    { pessoa: 'livia', visao: null, titulo: 'Sou os dois', nota: 'Tenho imóvel meu e cuido do imóvel de outra pessoa. Exemplo: Lívia Rocha.' }
-  ];
-
-  // Folha de exemplo: sempre o fechamento de dezembro, calculado pelas contas comuns.
-  var exemplo = CC.comSituacao('andamento', function () {
-    var f = K.fechamento('2026-12-caio-helena');
-    return '<div class="papel-area"><article class="papel" aria-label="Exemplo de fechamento">' +
-      '<div class="papel__topo"><h2>Fechamento de ' + CC.mesNome(f.mes) + '</h2><span class="legenda">Exemplo</span></div>' +
-      '<p class="papel__de">De ' + f.gerenciador.nome + ' para ' + f.dono.nome + '. ' + f.imoveis.map(function (x) { return x.imovel.apelido; }).join(' e ') + '.</p>' +
-      U.extratoRepasse(f.total, { total: 'Repasse para ' + f.dono.primeiro, compacto: true }) +
-      '<p class="papel__pe">É assim que o mês chega ao dono: cada número aberto, do que o hóspede pagou até o repasse.</p></article></div>';
-  });
-
-  CC.conteudo('<div class="inicio">' +
-    '<div><h1 class="inicio__frase" id="titulo-pagina">Quanto entrou, quanto saiu e quanto sobrou em cada imóvel alugado.</h1>' +
-    '<p class="inicio__apoio">Para donos e para quem cuida dos imóveis. Cada um lança a sua parte e o fechamento do mês sai pronto, sem planilha.</p></div>' +
-    '<div class="inicio__lado">' +
-      '<section aria-labelledby="t-ver"><h2 id="t-ver">Como você quer ver?</h2>' +
-        '<ul class="escolhas inicio__escolhas">' + visoes.map(function (v, i) {
-          return '<li><a class="escolha escolha--sem-icone" href="#" data-ver="' + i + '"><span><b>' + v.titulo + '</b><small>' + v.nota + '</small></span>' + CC.icone('seta', 16) + '</a></li>';
-        }).join('') + '</ul>' +
-        '<a class="inicio__link" href="link/fechamento.html?id=2026-12-caio-helena">' + CC.icone('mensagem') + '<span><b>Recebi um fechamento pelo WhatsApp</b><small>Abra como o dono abre, sem entrar</small></span>' + CC.icone('seta', 16) + '</a>' +
-      '</section>' +
-      '<section class="situa" id="situacao" aria-labelledby="t-sit"><h2 id="t-sit">Situação do mês na demonstração</h2>' +
-        '<div class="tres" role="group" aria-labelledby="t-sit">' + CC.dados.situacoes.map(function (s) {
-          return '<button type="button" data-sit="' + s.id + '" aria-pressed="' + (s.id === CC.estado.situacao()) + '">' + s.nome + '</button>';
-        }).join('') + '</div><p class="legenda" data-sit-nota aria-live="polite"></p></section>' +
-    '</div>' +
-    exemplo +
-    '<p class="inicio__pe" style="order:6"><a href="entrar.html">Já tenho conta</a><a href="instalar.html">Instalar no celular</a></p>' +
-  '</div>');
-
-  // Os destinos dependem da situação, então são resolvidos no toque.
-  function destino(v) {
-    return v.visao ? CC.inicioDe(v.visao, v.pessoa) : 'os-dois/index.html';
-  }
-  function atualizarLinks() {
-    Array.prototype.forEach.call(document.querySelectorAll('[data-ver]'), function (a) {
-      a.setAttribute('href', destino(visoes[+a.getAttribute('data-ver')]));
-    });
-  }
-  atualizarLinks();
-  document.getElementById('pagina').addEventListener('click', function (ev) {
-    var a = ev.target.closest('[data-ver]');
-    if (!a) return;
-    var v = visoes[+a.getAttribute('data-ver')];
-    CC.estado.definirPessoa(v.pessoa, v.visao);
-  });
-  // Situação do mês: três botões numa linha; a nota de baixo diz o que a escolhida mostra.
-  var sit = document.getElementById('situacao');
-  function marcarSituacao() {
-    var atual = CC.estado.situacao();
-    Array.prototype.forEach.call(sit.querySelectorAll('[data-sit]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sit') === atual)); });
-    sit.querySelector('[data-sit-nota]').textContent = CC.dados.situacoes.filter(function (s) { return s.id === atual; })[0].texto;
-  }
-  marcarSituacao();
-  sit.addEventListener('click', function (ev) {
-    var b = ev.target.closest('[data-sit]');
-    if (!b || b.getAttribute('aria-pressed') === 'true') return;
-    CC.trocarSituacao(b.getAttribute('data-sit')).then(function (trocou) {
-      if (!trocou) return;
-      marcarSituacao(); atualizarLinks();
-      document.body.setAttribute('data-situacao', CC.estado.situacao());
-      document.querySelector('.proto [data-demo]').textContent = 'Situação: ' + CC.estado.situacaoNome();
-      CC.avisar('Situação: ' + CC.estado.situacaoNome());
-    });
-  });
-})();
-</script>
+<script src="assets/apresentacao.js"></script>
 </body>
 </html>
