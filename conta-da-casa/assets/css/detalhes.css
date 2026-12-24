@@ -1,0 +1,108 @@
+/* Conta da Casa: histórico, fatos, tabela, divisão do dinheiro, agenda do dia. */
+
+/* Linha do tempo de histórico */
+.historico > li { position: relative; padding: 0 0 var(--e-4) 26px; }
+.historico > li::before { content: ""; position: absolute; left: 3px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--folha); box-shadow: 0 0 0 1.5px var(--tinta); }
+.historico > li::after { content: ""; position: absolute; left: 7px; top: 20px; bottom: -4px; border-left: 1.5px solid var(--linha); }
+.historico > li:last-child { padding-bottom: 0; }
+.historico > li:last-child::after { display: none; }
+.historico > li:first-child::before { background: var(--tinta); }
+.historico__texto { display: block; font-weight: 600; line-height: 1.35; }
+.historico__meta { display: block; color: var(--tinta-3); font-size: var(--t-legenda); }
+.historico__nota { display: block; margin-top: 2px; color: var(--tinta-2); font-size: var(--t-menor); }
+
+/* Fatos: rótulo e valor, para detalhes de um lançamento */
+.fatos { display: grid; grid-template-columns: minmax(96px, auto) minmax(0, 1fr); gap: 0; }
+.fatos > dt, .fatos > dd { padding: 10px 0; border-top: 1px solid var(--linha); }
+.fatos > dt:first-of-type, .fatos > dt:first-of-type + dd { border-top: 0; padding-top: 0; }
+.fatos > dt { color: var(--tinta-2); padding-right: var(--e-4); }
+.fatos > dd { font-weight: 500; text-align: right; overflow-wrap: anywhere; }
+/* Link dentro de um fato: 44px de toque sem mexer na altura da linha */
+.fatos > dd a { display: inline-flex; align-items: center; min-height: var(--toque); margin-block: -11px; text-align: right; }
+
+/* Tabela: empilhada quando a caixa é estreita, de verdade quando cabe (680px de caixa, não de tela).
+   U.tabela já entrega dentro de .tabela-caixa. */
+.tabela-caixa, .caixa { container-type: inline-size; }
+.caixa > .se-largo { display: none; }
+@container (min-width: 680px) { .caixa > .se-largo { display: block; } .caixa > .se-estreito { display: none; } }
+.tabela { width: 100%; border-collapse: collapse; }
+.tabela caption { text-align: left; margin-bottom: var(--e-2); color: var(--tinta-2); }
+.tabela th { color: var(--tinta-2); font-size: var(--t-legenda); font-weight: 600; text-align: left; }
+.tabela a { font-weight: 600; }
+/* Tabela em coluna estreita: a reserva não quebra, as colunas ficam mais juntas e o cabeçalho pode quebrar */
+@container (min-width: 680px) {
+  .tabela .sem-quebra { white-space: nowrap; }
+  .tabela-justa .tabela th, .tabela-justa .tabela td { padding-right: var(--e-2); }
+  .tabela-justa .tabela th:last-child, .tabela-justa .tabela td:last-child { padding-right: 0; }
+  .tabela-justa .tabela thead th { white-space: normal; vertical-align: bottom; }
+}
+.tabela tfoot td, .tabela tfoot th { font-weight: 600; color: var(--tinta); font-size: inherit; }
+.tabela tfoot td:has(> .previsto) { font-weight: 400; border-top-style: dashed; border-top-color: var(--previsto); }
+@container (max-width: 679.98px) {
+  .tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tabela, .tabela tbody, .tabela tfoot, .tabela tr, .tabela td, .tabela tbody th, .tabela tfoot th { display: block; }
+  .tabela caption { display: block; }
+  .tabela a { display: inline-flex; align-items: center; min-height: 44px; }
+  .tabela tr { padding: var(--e-3) 0; border-top: 1px solid var(--linha); }
+  .tabela tbody tr:first-child { border-top: 0; padding-top: 0; }
+  .tabela tfoot tr { border-top: 1.5px solid var(--tinta); }
+  .tabela td, .tabela tbody th, .tabela tfoot th { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e-4); padding: 3px 0; text-align: right; }
+  .tabela td::before { content: attr(data-rotulo); color: var(--tinta-2); font-size: var(--t-menor); font-weight: 400; text-align: left; }
+  .tabela td.tabela__principal, .tabela tbody th { font-weight: 600; font-size: var(--t-base); text-align: left; color: var(--tinta); }
+  .tabela td.tabela__principal::before { display: none; }
+  /* Nome comprido sem espaço: quebra dentro do nome e o detalhe desce, em vez de ficar por cima */
+  .tabela td.tabela__principal { flex-wrap: wrap; }
+  .tabela td.tabela__principal > a, .tabela td.tabela__principal > b { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .tabela td.tabela__principal > a { min-width: min(44px, 100%); }
+}
+@container (min-width: 680px) {
+  .tabela th, .tabela td { padding: 12px var(--e-4) 12px 0; border-bottom: 1px solid var(--linha); vertical-align: baseline; }
+  .tabela th:last-child, .tabela td:last-child { padding-right: 0; }
+  .tabela thead th { padding-top: 0; padding-bottom: var(--e-2); border-bottom: 1.5px solid var(--tinta); white-space: nowrap; }
+  .tabela .num { text-align: right; white-space: nowrap; }
+  .tabela tbody th { color: var(--tinta); font-size: inherit; }
+  .tabela tfoot td, .tabela tfoot th { border-bottom: 0; border-top: 1.5px solid var(--tinta); }
+  .tabela tbody tr:last-child td, .tabela tbody tr:last-child th { border-bottom: 0; }
+}
+
+/* Como o dinheiro se divide */
+.divisao__barra { display: flex; height: 12px; overflow: hidden; border-radius: 3px; background: var(--papel-2); }
+.divisao__barra i { display: block; min-width: 2px; transition: flex-grow var(--suave); }
+.divisao__barra i + i { margin-left: 2px; }
+.divisao__legenda { margin-top: var(--e-3); }
+.divisao__legenda li { display: flex; align-items: baseline; gap: var(--e-2); padding: 7px 0; }
+.divisao__legenda li + li { border-top: 1px solid var(--linha); }
+.divisao__cor { width: 10px; height: 10px; flex: none; border-radius: 2px; transform: translateY(-1px); }
+.divisao__nome { flex: 1; min-width: 0; }
+.divisao__nome small { display: block; color: var(--tinta-3); font-size: var(--t-legenda); line-height: 1.3; }
+.divisao__valor { font-weight: 600; }
+.cor-dono { background: var(--marca); }
+.cor-gerenciador { background: #B98A2B; }
+.cor-plataforma { background: var(--linha-forte); }
+
+/* Agenda: dia com eventos */
+.dia + .dia { margin-top: var(--e-6); }
+.dia__data { display: flex; align-items: baseline; gap: var(--e-2); padding-bottom: var(--e-2); border-bottom: 1.5px solid var(--tinta); }
+.dia__data b { font: 600 var(--t-3)/1.2 var(--serifa); }
+.dia__data b::first-letter { text-transform: uppercase; }
+.dia__data small { color: var(--tinta-2); font-size: var(--t-menor); }
+.evento { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: var(--e-3); min-height: 64px; padding: var(--e-3) 0; color: inherit; text-decoration: none; }
+a.evento:hover .evento__titulo { text-decoration: underline; text-underline-offset: .2em; }
+.evento__tipo { font-size: var(--t-legenda); font-weight: 600; line-height: 1.2; color: var(--tinta-2); }
+.evento__tipo--entrada { color: var(--entrada); }
+.evento__tipo--saida { color: var(--saida); }
+.evento__tipo--repasse { color: var(--atencao); }
+.evento__titulo { display: block; min-width: 0; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.evento__detalhe { display: block; color: var(--tinta-2); font-size: var(--t-menor); line-height: 1.35; }
+.evento__lado { display: grid; justify-items: end; gap: 2px; text-align: right; font-weight: 600; }
+
+/* Números lado a lado (resumos pequenos) */
+.numeros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-4) var(--e-5); }
+.numeros dt { color: var(--tinta-2); font-size: var(--t-menor); }
+.numeros dd { font: 600 1.375rem/1.2 var(--serifa); }
+.numeros dd small { display: block; font: 400 var(--t-legenda)/1.3 var(--sans); color: var(--tinta-3); }
+
+/* Tabela larga: o nome que leva ao detalhe tem 44px de toque sem engordar a linha. */
+@container (min-width: 680px) {
+  .tabela td.tabela__principal > a { display: inline-flex; align-items: center; min-height: var(--toque); min-width: var(--toque); margin-block: -11px; }
+}

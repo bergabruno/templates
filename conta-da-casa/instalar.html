@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Instalar no celular · Conta da Casa</title>
+<meta name="description" content="Como pôr o Conta da Casa na tela do celular, no Android e no iPhone. Protótipo com dados de exemplo.">
+<meta name="theme-color" content="#F3EFE4">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Conta da Casa">
+<meta property="og:title" content="Instalar no celular · Conta da Casa">
+<meta property="og:description" content="Como pôr o Conta da Casa na tela do celular, no Android e no iPhone.">
+<meta property="og:image" content="https://bergabruno.github.io/templates/conta-da-casa/assets/previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fontes/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<main id="conteudo">
+  <div class="instalar">
+    <p class="apoio">O Conta da Casa abre pelo navegador, sem loja de aplicativos. Instalar só põe o ícone na tela do celular, para abrir com um toque.</p>
+
+    <div class="abas" role="tablist" aria-label="Seu celular">
+      <button type="button" role="tab" id="aba-android" aria-controls="painel-android" aria-selected="true">Android</button>
+      <button type="button" role="tab" id="aba-iphone" aria-controls="painel-iphone" aria-selected="false" tabindex="-1">iPhone</button>
+    </div>
+
+    <div class="instalar__sistemas">
+      <section class="instalar__sistema" id="painel-android" role="tabpanel" aria-labelledby="t-android">
+        <h2 id="t-android">No Android, pelo Chrome</h2>
+        <ol class="passos">
+          <li><b>Abra o Conta da Casa no Chrome.</b><p>Use o link que você recebeu ou o endereço do app.</p></li>
+          <li><b>Toque nos três pontinhos.</b><p>Ficam no canto de cima, à direita.</p></li>
+          <li><b>Toque em <span class="tecla">Adicionar à tela inicial</span>.</b><p>Em alguns aparelhos aparece como <span class="tecla">Instalar app</span>.</p></li>
+          <li><b>Confirme em <span class="tecla">Instalar</span>.</b><p>O ícone aparece junto dos outros aplicativos.</p></li>
+        </ol>
+        <p class="legenda">Em outro navegador o caminho é parecido: procure "Adicionar à tela inicial" no menu.</p>
+      </section>
+
+      <section class="instalar__sistema" id="painel-iphone" role="tabpanel" aria-labelledby="t-iphone" hidden>
+        <h2 id="t-iphone">No iPhone, pelo Safari</h2>
+        <ol class="passos">
+          <li><b>Abra o Conta da Casa no Safari.</b><p>No iPhone a instalação só aparece no Safari.</p></li>
+          <li><b>Toque em <span class="tecla">Compartilhar</span>.</b><p>É o quadrado com uma seta para cima, na barra de baixo.</p></li>
+          <li><b>Role e toque em <span class="tecla">Adicionar à Tela de Início</span>.</b><p>Se não achar, toque em "Editar ações" no fim da lista.</p></li>
+          <li><b>Toque em <span class="tecla">Adicionar</span>.</b><p>O ícone aparece na tela de início.</p></li>
+        </ol>
+        <p class="legenda">Abriu o link pelo WhatsApp? Toque antes em "Abrir no Safari".</p>
+      </section>
+    </div>
+
+    <div class="acoes acoes--bloco"><a class="botao botao--principal" id="pronto" href="index.html">Pronto, voltar</a></div>
+  </div>
+</main>
+<script src="assets/dados.js"></script>
+<script src="assets/formato.js"></script>
+<script src="assets/estado.js"></script>
+<script src="assets/contas.js"></script>
+<script src="assets/fechamentos.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pecas.js"></script>
+<script src="assets/folhas.js"></script>
+<script src="assets/formulario.js"></script>
+<script src="assets/casca.js"></script>
+<script>
+(function () {
+  // Volta para a página de onde a pessoa veio, se for do próprio protótipo.
+  var veio = document.referrer && document.referrer.indexOf(CC.raiz) === 0 && document.referrer.indexOf('instalar.html') < 0
+    ? document.referrer.slice(CC.raiz.length) : '';
+  var volta = veio && veio !== 'index.html' ? { href: veio, rotulo: 'Voltar' } : { href: 'index.html', rotulo: 'Início' };
+  CC.pagina({ visao: 'publica', titulo: 'Instalar no celular', largura: 'media', voltar: volta });
+  document.getElementById('pronto').setAttribute('href', CC.url(volta.href));
+
+  var abas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function escolher(aba, foco) {
+    abas.forEach(function (b) {
+      var ativa = b === aba;
+      b.setAttribute('aria-selected', ativa ? 'true' : 'false');
+      b.tabIndex = ativa ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !ativa;
+    });
+    if (foco) aba.focus();
+  }
+  abas.forEach(function (b, i) {
+    b.addEventListener('click', function () { escolher(b); });
+    b.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); escolher(abas[(i + 1) % abas.length], true); }
+    });
+  });
+  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) escolher(abas[1]);
+})();
+</script>
+</body>
+</html>

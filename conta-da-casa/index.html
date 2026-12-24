@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Conta da Casa · As contas dos seus imóveis alugados</title>
+<meta name="description" content="Quanto entrou, quanto saiu e quanto sobrou em cada imóvel alugado. Protótipo com dados de exemplo.">
+<meta name="theme-color" content="#F3EFE4">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Conta da Casa">
+<meta property="og:title" content="Conta da Casa · As contas dos seus imóveis alugados">
+<meta property="og:description" content="Quanto entrou, quanto saiu e quanto sobrou em cada imóvel alugado. Protótipo com dados de exemplo.">
+<meta property="og:image" content="https://bergabruno.github.io/templates/conta-da-casa/assets/previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fontes/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<main id="conteudo">
+  <noscript><p>Este protótipo precisa de JavaScript ligado para funcionar.</p></noscript>
+</main>
+<script src="assets/dados.js"></script>
+<script src="assets/formato.js"></script>
+<script src="assets/estado.js"></script>
+<script src="assets/contas.js"></script>
+<script src="assets/fechamentos.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pecas.js"></script>
+<script src="assets/folhas.js"></script>
+<script src="assets/formulario.js"></script>
+<script src="assets/casca.js"></script>
+<script>
+(function () {
+  var U = CC.ui, K = CC.contas;
+  CC.pagina({ visao: 'publica', inicio: true, semCabeca: true, largura: 'larga', topo: { href: 'entrar.html', rotulo: 'Entrar' } });
+
+  var visoes = [
+    { pessoa: 'helena', visao: 'dono', titulo: 'Sou dono', nota: 'Vejo quanto sobrou e confiro os fechamentos. Exemplo: Helena Prado.' },
+    { pessoa: 'caio', visao: 'gerenciador', titulo: 'Sou gerenciador', nota: 'Cuido das reservas e fecho o mês com cada dono. Exemplo: Caio Menezes.' },
+    { pessoa: 'livia', visao: null, titulo: 'Sou os dois', nota: 'Tenho imóvel meu e cuido do imóvel de outra pessoa. Exemplo: Lívia Rocha.' }
+  ];
+
+  // Folha de exemplo: sempre o fechamento de dezembro, calculado pelas contas comuns.
+  var exemplo = CC.comSituacao('andamento', function () {
+    var f = K.fechamento('2026-12-caio-helena');
+    return '<div class="papel-area"><article class="papel" aria-label="Exemplo de fechamento">' +
+      '<div class="papel__topo"><h2>Fechamento de ' + CC.mesNome(f.mes) + '</h2><span class="legenda">Exemplo</span></div>' +
+      '<p class="papel__de">De ' + f.gerenciador.nome + ' para ' + f.dono.nome + '. ' + f.imoveis.map(function (x) { return x.imovel.apelido; }).join(' e ') + '.</p>' +
+      U.extratoRepasse(f.total, { total: 'Repasse para ' + f.dono.primeiro, compacto: true }) +
+      '<p class="papel__pe">É assim que o mês chega ao dono: cada número aberto, do que o hóspede pagou até o repasse.</p></article></div>';
+  });
+
+  CC.conteudo('<div class="inicio">' +
+    '<div><h1 class="inicio__frase" id="titulo-pagina">Quanto entrou, quanto saiu e quanto sobrou em cada imóvel alugado.</h1>' +
+    '<p class="inicio__apoio">Para donos e para quem cuida dos imóveis. Cada um lança a sua parte e o fechamento do mês sai pronto, sem planilha.</p></div>' +
+    '<div class="inicio__lado">' +
+      '<section aria-labelledby="t-ver"><h2 id="t-ver">Como você quer ver?</h2>' +
+        '<ul class="escolhas inicio__escolhas">' + visoes.map(function (v, i) {
+          return '<li><a class="escolha escolha--sem-icone" href="#" data-ver="' + i + '"><span><b>' + v.titulo + '</b><small>' + v.nota + '</small></span>' + CC.icone('seta', 16) + '</a></li>';
+        }).join('') + '</ul>' +
+        '<a class="inicio__link" href="link/fechamento.html?id=2026-12-caio-helena">' + CC.icone('mensagem') + '<span><b>Recebi um fechamento pelo WhatsApp</b><small>Abra como o dono abre, sem entrar</small></span>' + CC.icone('seta', 16) + '</a>' +
+      '</section>' +
+      '<section class="situa" id="situacao" aria-labelledby="t-sit"><h2 id="t-sit">Situação do mês na demonstração</h2>' +
+        '<div class="tres" role="group" aria-labelledby="t-sit">' + CC.dados.situacoes.map(function (s) {
+          return '<button type="button" data-sit="' + s.id + '" aria-pressed="' + (s.id === CC.estado.situacao()) + '">' + s.nome + '</button>';
+        }).join('') + '</div><p class="legenda" data-sit-nota aria-live="polite"></p></section>' +
+    '</div>' +
+    exemplo +
+    '<p class="inicio__pe" style="order:6"><a href="entrar.html">Já tenho conta</a><a href="instalar.html">Instalar no celular</a></p>' +
+  '</div>');
+
+  // Os destinos dependem da situação, então são resolvidos no toque.
+  function destino(v) {
+    return v.visao ? CC.inicioDe(v.visao, v.pessoa) : 'os-dois/index.html';
+  }
+  function atualizarLinks() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ver]'), function (a) {
+      a.setAttribute('href', destino(visoes[+a.getAttribute('data-ver')]));
+    });
+  }
+  atualizarLinks();
+  document.getElementById('pagina').addEventListener('click', function (ev) {
+    var a = ev.target.closest('[data-ver]');
+    if (!a) return;
+    var v = visoes[+a.getAttribute('data-ver')];
+    CC.estado.definirPessoa(v.pessoa, v.visao);
+  });
+  // Situação do mês: três botões numa linha; a nota de baixo diz o que a escolhida mostra.
+  var sit = document.getElementById('situacao');
+  function marcarSituacao() {
+    var atual = CC.estado.situacao();
+    Array.prototype.forEach.call(sit.querySelectorAll('[data-sit]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sit') === atual)); });
+    sit.querySelector('[data-sit-nota]').textContent = CC.dados.situacoes.filter(function (s) { return s.id === atual; })[0].texto;
+  }
+  marcarSituacao();
+  sit.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-sit]');
+    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    CC.trocarSituacao(b.getAttribute('data-sit')).then(function (trocou) {
+      if (!trocou) return;
+      marcarSituacao(); atualizarLinks();
+      document.body.setAttribute('data-situacao', CC.estado.situacao());
+      document.querySelector('.proto [data-demo]').textContent = 'Situação: ' + CC.estado.situacaoNome();
+      CC.avisar('Situação: ' + CC.estado.situacaoNome());
+    });
+  });
+})();
+</script>
+</body>
+</html>

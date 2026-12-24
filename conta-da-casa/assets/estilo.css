@@ -1,0 +1,8 @@
+/* Conta da Casa: folha única para as páginas. Use só este arquivo no <link>. */
+@import url("css/tokens.css");
+@import url("css/casca.css");
+@import url("css/componentes.css");
+@import url("css/detalhes.css");
+@import url("css/formularios.css");
+@import url("css/entrada.css");
+@import url("css/movimento.css");

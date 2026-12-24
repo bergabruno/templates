@@ -1,0 +1,119 @@
+/* Conta da Casa: identidade. Papel, tinta e régua de caderneta. */
+@font-face {
+  font-family: "Source Serif 4"; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url("../fontes/source-serif-4.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url("../fontes/source-sans-3.woff2") format("woff2");
+}
+
+:root {
+  /* Papel */
+  --papel: #F3EFE4;        /* fundo da página */
+  --folha: #FCFAF5;        /* blocos e folhas */
+  --papel-2: #EAE4D4;      /* lateral, faixas, preenchimentos */
+  --linha: #D8CFBB;        /* réguas finas */
+  --linha-forte: #A89C82;  /* bordas de campo, régua de total */
+
+  /* Tinta */
+  --tinta: #1C2826;        /* texto e números */
+  --tinta-2: #4B5753;      /* texto de apoio */
+  --tinta-3: #5F6964;      /* legendas (AA sobre papel) */
+
+  /* Marca e sentidos */
+  --marca: #1F4D43;        /* verde garrafa: ação principal */
+  --marca-forte: #153830;
+  --marca-suave: #DDE7DD;
+  --entrada: #1B6247;      /* dinheiro que entrou */
+  --saida: #9A3F22;        /* dinheiro que saiu */
+  --atencao: #7A5600;      /* pendência */
+  --atencao-fundo: #F4E6BF;
+  --perigo: #9B2C1F;
+  --perigo-fundo: #F6E1DA;
+  --previsto: #5A5F7A;     /* ainda não recebido */
+  --sobre-marca: #FBF8F0;
+
+  /* Letras */
+  --serifa: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --t-heroi: clamp(2.5rem, 11vw, 3.5rem);
+  --t-1: 1.75rem;   /* título da página */
+  --t-2: 1.25rem;   /* título de seção */
+  --t-3: 1.0625rem; /* título de bloco */
+  --t-base: 1rem;
+  --t-menor: .9375rem;
+  --t-legenda: .8125rem;
+
+  /* Espaços (base 4) */
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 20px; --e-6: 24px; --e-8: 32px; --e-10: 40px; --e-12: 48px; --e-16: 64px;
+
+  --raio: 6px;
+  --raio-g: 12px;
+  --toque: 44px;
+  --lateral: 264px;
+  --largura: 1120px;
+  --sombra: 0 1px 0 rgba(28, 40, 38, .04), 0 12px 32px -12px rgba(28, 40, 38, .28);
+  --suave: 180ms cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 72px; }
+body {
+  margin: 0; min-height: 100dvh; overflow-x: hidden;
+  background: var(--papel); color: var(--tinta);
+  font: 400 var(--t-base)/1.5 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--serifa); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: var(--t-1); min-width: 0; overflow-wrap: anywhere; }
+h2 { font-size: var(--t-2); }
+h3 { font-size: var(--t-3); }
+p { text-wrap: pretty; }
+a { color: var(--marca); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--marca-forte); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+strong, b { font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--linha); margin: var(--e-6) 0; }
+[hidden] { display: none !important; }
+
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; border-radius: 3px; }
+
+/* Dinheiro: nunca quebra, algarismos alinhados */
+.valor { white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+.valor__rs { font-size: max(.72em, .75rem); font-weight: 500; letter-spacing: .02em; }
+.valor__cent { font-size: max(.72em, .75rem); }
+.valor--entrada { color: var(--entrada); }
+.valor--saida { color: var(--saida); }
+.valor--previsto { color: var(--previsto); }
+/* Previsto: ainda não recebido. Tinta acinzentada e peso normal, em qualquer lugar. */
+.previsto, .previsto .valor, .previsto b { color: var(--previsto); font-weight: 400; }
+.nq { white-space: nowrap; }
+
+/* Utilidades de texto e espaço */
+.apoio { color: var(--tinta-2); }
+.legenda { color: var(--tinta-3); font-size: var(--t-legenda); line-height: 1.4; }
+.menor { font-size: var(--t-menor); }
+.forte { font-weight: 600; }
+.direita { text-align: right; }
+.pilha > * + * { margin-top: var(--e-4); }
+.pilha-g > * + * { margin-top: var(--e-8); }
+.pilha-p > * + * { margin-top: var(--e-2); }
+.so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Link solto no meio do texto: área de toque de 44px sem mexer na linha */
+.toque { display: inline-flex; align-items: center; min-height: var(--toque); margin-block: -11px; }
+.so-computador { display: none; }
+@media (min-width: 1200px) {
+  .so-computador { display: revert; }
+  .so-celular { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, *::backdrop { animation-duration: .01ms !important; animation-delay: 0s !important; transition-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

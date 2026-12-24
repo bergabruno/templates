@@ -1,0 +1,116 @@
+/* Conta da Casa: formulários, folhas (diálogos), mensagem simulada e aviso rápido. */
+
+.form { display: grid; gap: var(--e-5); }
+.campo { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.campo__rotulo { font-weight: 600; line-height: 1.3; }
+.campo__rotulo small { font-weight: 400; color: var(--tinta-3); font-size: var(--t-menor); }
+.campo__ajuda { color: var(--tinta-3); font-size: var(--t-legenda); line-height: 1.35; }
+.campo input, .campo select, .campo textarea { width: 100%; min-height: 48px; padding: 0 var(--e-3); background: var(--folha); border: 1px solid var(--linha-forte); border-radius: var(--raio); font-size: 1rem; }
+.campo textarea { padding: var(--e-3); min-height: 96px; resize: vertical; line-height: 1.45; }
+.campo select { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%231C2826' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.campo input:hover, .campo select:hover, .campo textarea:hover { border-color: var(--tinta); }
+.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible { border-color: var(--tinta); outline: 2px solid var(--tinta); outline-offset: 1px; border-radius: var(--raio); }
+.campo input::placeholder, .campo textarea::placeholder { color: #69726C; }
+.campo input[type="date"] { min-width: 0; }
+
+/* Campo de dinheiro: R$ na frente, número à direita */
+.campo__dinheiro { position: relative; }
+.campo__dinheiro::before { content: "R$"; position: absolute; left: var(--e-3); top: 0; height: 48px; display: grid; place-items: center; color: var(--tinta-2); font-weight: 500; pointer-events: none; }
+.campo__dinheiro input { padding-left: 44px; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
+
+/* Erro: aponta o campo, mantém o que foi digitado */
+.campo__erro { display: none; align-items: baseline; gap: 6px; color: var(--perigo); font-size: var(--t-menor); font-weight: 600; line-height: 1.35; }
+.campo__erro::before { content: "!"; display: inline-grid; place-items: center; width: 16px; height: 16px; flex: none; border-radius: 50%; background: var(--perigo); color: #fff; font-size: .75rem; transform: translateY(-1px); }
+.campo--erro .campo__erro { display: flex; }
+.campo--erro .campo__erro:empty { display: none; } /* campo marcado sem repetir o texto (o aviso está em outro lugar) */
+.campo--erro input, .campo--erro select, .campo--erro textarea, .campo--erro .opcoes label { border-color: var(--perigo); box-shadow: inset 0 0 0 1px var(--perigo); }
+.form__erros { padding: var(--e-3) var(--e-4); background: var(--perigo-fundo); border-left: 3px solid var(--perigo); border-radius: 0 var(--raio) var(--raio) 0; color: #5C170F; }
+.form__erros b { display: block; }
+[data-conflito]:empty { display: none; } /* sem conflito, a caixa não ocupa lugar no formulário */
+.form__erros a { color: inherit; display: inline-flex; align-items: center; min-height: 32px; }
+
+.campos-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-5) var(--e-3); }
+.campos-3 { display: grid; gap: var(--e-5) var(--e-3); }
+@media (min-width: 560px) { .campos-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Lado a lado: rótulo, campo e erro de cada coluna ficam na mesma linha, mesmo se um rótulo quebrar */
+@supports (grid-template-rows: subgrid) {
+  .campos-2 { row-gap: 0; }
+  .campos-2 > .campo { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .campos-2 > .campo > * + * { margin-top: 6px; }
+  .campos-2 > .campo > .campo__rotulo { align-self: end; }
+  .campos-2 > .campo:nth-child(n+3) { margin-top: var(--e-5); }
+  @media (min-width: 560px) {
+    .campos-3 { row-gap: 0; }
+    .campos-3 > .campo { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+    .campos-3 > .campo > * + * { margin-top: 6px; }
+    .campos-3 > .campo > .campo__rotulo { align-self: end; }
+    .campos-3 > .campo:nth-child(n+4) { margin-top: var(--e-5); }
+  }
+}
+.form__acoes { display: flex; flex-wrap: wrap-reverse; gap: var(--e-3); padding-top: var(--e-2); }
+.form__acoes > * { flex: 1 1 100%; }
+@media (min-width: 560px) { .form__acoes { flex-wrap: wrap; } .form__acoes > * { flex: 0 1 auto; min-width: 160px; } }
+
+/* Opções (rádio ou caixa) em cartões de toque */
+.opcoes { display: grid; gap: var(--e-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+.opcoes--lado { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opcoes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opcoes label { position: relative; display: block; min-height: 48px; padding: 12px var(--e-3) 12px 44px; background: var(--folha); border: 1px solid var(--linha-forte); border-radius: var(--raio); font-weight: 600; line-height: 1.3; cursor: pointer; }
+.opcoes label small { display: block; font-weight: 400; color: var(--tinta-2); font-size: var(--t-menor); }
+.opcoes label::before { content: ""; position: absolute; left: 14px; top: 14px; width: 18px; height: 18px; border: 1.5px solid var(--tinta-2); border-radius: 50%; background: var(--folha); }
+.opcoes input[type="checkbox"] + label::before { border-radius: 4px; }
+.opcoes input:checked + label { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
+.opcoes input:checked + label::before { border-color: var(--marca); background: var(--marca); box-shadow: inset 0 0 0 3.5px var(--folha); }
+.opcoes input[type="checkbox"]:checked + label::before { box-shadow: none; background: var(--marca) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FBF8F0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E") center/14px no-repeat; }
+.opcoes input:focus-visible + label { outline: 2px solid var(--tinta); outline-offset: 2px; }
+
+/* Folha: sobe de baixo no celular, centro no computador */
+.folha { width: 100%; max-width: 100%; max-height: 90dvh; margin: auto 0 0; padding: 0; overflow: auto; background: var(--folha); color: var(--tinta); border: 0; border-radius: var(--raio-g) var(--raio-g) 0 0; box-shadow: var(--sombra); }
+.folha::backdrop { background: rgba(28, 40, 38, .5); }
+.folha[open] { animation: folha-sobe var(--suave); }
+.folha[open]::backdrop { animation: folha-fundo var(--suave); }
+@keyframes folha-sobe { from { transform: translateY(24px); opacity: 0; } }
+@keyframes folha-fundo { from { opacity: 0; } }
+.folha__cabeca { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); padding: var(--e-3) var(--e-2) var(--e-2) var(--e-5); background: var(--folha); }
+.folha__cabeca h2 { font-size: var(--t-2); }
+.folha__cabeca h2:focus-visible { outline: none; }
+.folha__fechar { display: grid; place-items: center; width: var(--toque); height: var(--toque); flex: none; background: none; border: 0; border-radius: var(--raio); color: var(--tinta-2); }
+.folha__fechar:hover { background: var(--papel-2); color: var(--tinta); }
+.folha__corpo { padding: var(--e-1) var(--e-5) calc(var(--e-6) + env(safe-area-inset-bottom, 0px)); }
+.folha__corpo > * + * { margin-top: var(--e-4); }
+.folha__acoes { display: flex; flex-wrap: wrap-reverse; gap: var(--e-3); padding-top: var(--e-2); }
+.folha__acoes > * { flex: 1 1 140px; }
+@media (max-width: 399.98px) { .folha__acoes { flex-direction: column-reverse; flex-wrap: nowrap; } .folha__acoes > * { flex: none; width: 100%; } }
+@media (min-width: 400px) and (max-width: 479.98px) { .folha__acoes { flex-wrap: nowrap; gap: var(--e-2); } .folha__acoes > .botao { flex: 1 1 0; min-width: 0; padding: 0 var(--e-2); gap: 6px; font-size: var(--t-menor); white-space: nowrap; } }
+@media (min-width: 720px) {
+  .folha { margin: auto; max-width: 480px; border-radius: var(--raio-g); }
+  .folha[open] { animation-name: folha-surge; }
+  @keyframes folha-surge { from { transform: translateY(8px) scale(.98); opacity: 0; } }
+}
+
+/* Lista de escolhas dentro da folha */
+.escolhas > li + li { border-top: 1px solid var(--linha); }
+.escolha { display: grid; grid-template-columns: 24px minmax(0, 1fr) 16px; align-items: center; gap: var(--e-3); width: 100%; min-height: 60px; padding: var(--e-2) 0; background: none; border: 0; color: var(--tinta); text-align: left; text-decoration: none; }
+.escolha--sem-icone { grid-template-columns: minmax(0, 1fr) 16px; }
+.escolha b { display: block; line-height: 1.3; }
+.escolha small { display: block; color: var(--tinta-2); font-size: var(--t-menor); line-height: 1.35; }
+.escolha:hover b { text-decoration: underline; text-underline-offset: .2em; }
+.escolha[aria-current="true"] { grid-template-columns: 24px minmax(0, 1fr) auto; }
+.escolha--sem-icone[aria-current="true"] { grid-template-columns: minmax(0, 1fr) auto; }
+.escolha__marca { color: var(--entrada); font-size: var(--t-menor); font-weight: 600; white-space: nowrap; }
+.escolha > svg:last-child { color: var(--tinta-3); }
+
+/* Mensagem de WhatsApp simulada */
+.zap__para { color: var(--tinta-2); font-size: var(--t-menor); }
+.zap__balao { position: relative; margin-top: var(--e-2); padding: var(--e-3) var(--e-4); background: #E3EEDD; border: 1px solid #C5D6BD; border-radius: 2px var(--raio-g) var(--raio-g) var(--raio-g); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; font-size: var(--t-menor); }
+.zap__link { display: block; margin-top: var(--e-2); color: var(--marca); text-decoration: underline; overflow-wrap: anywhere; }
+.zap__nota { color: var(--tinta-3); font-size: var(--t-legenda); }
+
+/* Aviso rápido */
+/* No celular fica no alto, logo abaixo da barra de cima (56px), para não cobrir a barra, botões nem o que acabou de mudar. */
+.rapido { position: fixed; inset: auto; margin: 0; border: 0; left: 50%; top: calc(56px + 8px + env(safe-area-inset-top, 0px)); z-index: 2147483000; display: flex; align-items: center; gap: var(--e-2); width: max-content; max-width: calc(100vw - 32px);
+  padding: 12px var(--e-4); background: var(--tinta); color: var(--papel); border-radius: var(--raio); box-shadow: var(--sombra); font-weight: 500; line-height: 1.35;
+  transform: translate(-50%, -12px); opacity: 0; transition: transform 140ms ease-in, opacity 140ms ease-in; pointer-events: none; }
+.rapido--visivel { transform: translate(-50%, 0); opacity: 1; transition: transform var(--suave), opacity var(--suave); }
+.rapido svg { width: 18px; height: 18px; flex: none; }
+@media (min-width: 960px) { .rapido { top: auto; bottom: 32px; transform: translate(-50%, 12px); } .rapido--visivel { transform: translate(-50%, 0); } }

@@ -1,0 +1,210 @@
+/* Conta da Casa: o que é só das páginas do gerenciador, de quem é os dois e do link do fechamento.
+   Usa as cores e medidas de assets/css/tokens.css. Nenhuma cor nova. */
+
+/* Calendário: um mês por imóvel. Dia livre é link; reserva é um bloco que abre. */
+.cal-grupo { display: grid; gap: var(--e-10) var(--e-6); grid-template-columns: minmax(0, 1fr); }
+/* Até 1199px, um imóvel por vez (abas). De 1200 em diante, todos lado a lado, sem linha pela metade. */
+.cal-abas { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: var(--e-5); padding: 3px; background: var(--papel-2); border-radius: 8px; }
+.cal-abas button { flex: 1 1 88px; min-width: 0; min-height: var(--toque); padding: 4px var(--e-2); border: 0; border-radius: 6px; background: none; color: var(--tinta-2); font-size: var(--t-menor); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; transition: transform 120ms ease-out, background-color 120ms ease-out; }
+.cal-abas button[aria-pressed="true"] { background: var(--folha); color: var(--tinta); box-shadow: 0 0 0 1px var(--linha); }
+.cal-abas button:active { transform: scale(.97); }
+@media (max-width: 1199.98px) {
+  .cal.cal--fora { display: none; }
+  .cal--entra { animation: cal-entra 200ms cubic-bezier(.2, .7, .2, 1) 1 both; }
+}
+@keyframes cal-entra { from { opacity: 0; transform: translateY(6px); } }
+@media (min-width: 720px) and (max-width: 1199.98px) {
+  .cal-abas { max-width: 560px; }
+  .cal { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 var(--e-8); align-items: start; }
+  .cal__cabeca { grid-column: 1 / -1; }
+}
+@media (min-width: 1200px) {
+  .cal-abas { display: none; }
+  .cal-grupo--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-10) var(--e-10); }
+  .cal-grupo--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Três lado a lado: nome numa linha só e o detalhe embaixo, para as três grades começarem na mesma altura */
+  .cal-grupo--3 .cal__cabeca { flex-direction: column; align-items: flex-start; gap: 0; }
+  .cal-grupo--3 .cal__cabeca h2 { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal-grupo--3 .cal__cabeca span { text-align: left; }
+  .cal-grupo--1 .cal { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 var(--e-10); align-items: start; }
+  .cal-grupo--1 .cal__cabeca { grid-column: 1 / -1; }
+}
+.cal { min-width: 0; }
+.cal__cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-3); padding-bottom: var(--e-2); border-bottom: 1.5px solid var(--tinta); }
+.cal__cabeca h2 { font-size: var(--t-3); }
+.cal__cabeca span { color: var(--tinta-2); font-size: var(--t-menor); text-align: right; }
+.cal__semana, .cal__linha { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal__semana { padding: var(--e-2) 0 2px; color: var(--tinta-3); font-size: var(--t-legenda); font-weight: 600; text-align: center; }
+.cal__linha { grid-template-rows: 58px; border-top: 1px solid var(--linha); }
+.cal__linha:last-of-type { border-bottom: 1px solid var(--linha); }
+.cal__dia { grid-row: 1; display: block; padding: 5px 0 0 7px; color: var(--tinta); font-size: var(--t-menor); font-weight: 500; line-height: 1.3; text-decoration: none; }
+.cal__dia + .cal__dia { border-left: 1px solid var(--linha); }
+.cal__dia--fora { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--papel-2) 5px 6px); }
+.cal__dia--passado { color: var(--tinta-3); }
+a.cal__dia:hover { background: var(--marca-suave); color: var(--tinta); }
+a.cal__dia:focus-visible, .cal__bloco:focus-visible { outline-offset: -2px; }
+.cal__dia--hoje b { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin: -3px 0 0 -5px; padding: 0 4px; border-radius: 12px; background: var(--tinta); color: var(--papel); font-weight: 600; }
+.cal__dia b { font-weight: inherit; }
+.cal__bloco { grid-row: 1; position: relative; z-index: 1; display: flex; align-items: flex-end; min-width: 0; padding: 0 2px 6px; text-decoration: none; }
+.cal__bloco span { display: block; width: 100%; min-width: 0; height: 24px; padding: 0 6px; overflow: hidden; border: 1.5px solid var(--marca); border-radius: 4px;
+  background: var(--marca); color: var(--sobre-marca); font-size: var(--t-legenda); font-weight: 600; line-height: 21px; white-space: nowrap; text-overflow: ellipsis; }
+.cal__bloco--previsto span { background: var(--folha); border-color: var(--previsto); color: var(--previsto); }
+.cal__bloco--antes { padding-left: 0; } .cal__bloco--antes span { border-left-width: 0; border-radius: 0 4px 4px 0; }
+.cal__bloco--depois { padding-right: 0; } .cal__bloco--depois span { border-right-width: 0; border-radius: 4px 0 0 4px; }
+.cal__bloco--antes.cal__bloco--depois span { border-radius: 0; }
+.cal__bloco:hover span { box-shadow: 0 0 0 2px var(--tinta); }
+.cal__legenda { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-5); color: var(--tinta-2); font-size: var(--t-menor); }
+.cal__legenda i { display: inline-block; width: 18px; height: 10px; margin-right: 6px; border: 1.5px solid var(--marca); border-radius: 3px; background: var(--marca); }
+.cal__legenda i.previsto { background: var(--folha); border-color: var(--previsto); }
+.cal .lista { margin-top: 0; }
+/* As reservas do mês repetem o que a grade mostra: ficam recolhidas em uma linha com a soma. */
+.cal__lista summary { display: flex; align-items: center; gap: var(--e-3); min-height: 48px; border-bottom: 1px solid var(--linha); color: var(--tinta); font-size: var(--t-menor); cursor: pointer; list-style: none; }
+.cal__lista summary::-webkit-details-marker { display: none; }
+.cal__lista summary > span { flex: 1 1 auto; min-width: 0; font-weight: 600; }
+.cal__lista summary svg { flex: none; color: var(--tinta-3); transform: rotate(90deg); transition: transform 160ms ease-out; }
+.cal__lista[open] summary svg { transform: rotate(-90deg); }
+.cal__lista summary:active { opacity: .6; }
+.cal__livre { padding-top: var(--e-3); }
+.cal__bloco--recem span { animation: cal-recem 1.8s ease-out 1 both; }
+@keyframes cal-recem { 0% { box-shadow: 0 0 0 0 var(--marca-suave); transform: scale(.9); } 12% { transform: scale(1.04); } 25%, 60% { box-shadow: 0 0 0 5px var(--marca-suave); transform: none; } 100% { box-shadow: 0 0 0 5px transparent; } }
+.cal .linha { min-height: 56px; padding: var(--e-2) 0; }
+/* Lista estreita (ao lado da grade ou no celular): datas numa linha, valor e situação embaixo, em vez de texto em três ou quatro linhas */
+@container (max-width: 419.98px) {
+  .cal a.linha { grid-template-columns: minmax(0, 1fr) 16px; gap: 2px var(--e-3); }
+  .cal a.linha .linha__lado { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--e-3); text-align: left; }
+  .cal a.linha .linha__seta { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* Cabeça de bloco com valor à direita (imóvel e seu repasse) */
+.topo-valor { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-3); margin-bottom: var(--e-2); }
+.topo-valor h2, .topo-valor h3 { margin: 0; }
+.topo-valor > span { font: 600 1.25rem/1.2 var(--serifa); white-space: nowrap; }
+.topo-valor small { display: block; font: 400 var(--t-legenda)/1.2 var(--sans); color: var(--tinta-3); text-align: right; }
+.bloco > .extrato { margin-top: var(--e-3); padding-top: var(--e-2); border-top: 1px solid var(--linha); }
+.bloco > .opcoes { margin-top: var(--e-4); }
+.pendencias li { position: relative; padding: 6px 0 6px 18px; }
+.pendencias li::before { content: ""; position: absolute; left: 0; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--atencao); }
+.pendencias a { font-weight: 600; }
+
+/* Comentários do fechamento */
+.comentarios > li { padding: var(--e-3) var(--e-4); background: var(--papel-2); border-radius: 2px var(--raio-g) var(--raio-g) var(--raio-g); }
+.comentarios > li + li { margin-top: var(--e-2); }
+.comentarios small { display: block; margin-top: 2px; color: var(--tinta-3); font-size: var(--t-legenda); }
+
+/* Os dois: as duas visões lado a lado */
+.visoes { display: grid; gap: var(--e-5); }
+@media (min-width: 720px) { .visoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-6); } }
+.visao { display: flex; flex-direction: column; gap: var(--e-4); padding: var(--e-5) var(--e-4); background: var(--folha); border: 1px solid var(--linha); border-top: 5px double var(--tinta); }
+.visao h2 { font-size: 1.5rem; }
+.visao__de { margin-top: 2px; color: var(--tinta-2); }
+.visao__fatos { display: grid; gap: var(--e-2); padding-top: var(--e-3); border-top: 1px solid var(--linha); font-size: var(--t-menor); }
+.visao__fatos li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--e-3); }
+.visao__fatos li > span:first-child { color: var(--tinta-2); }
+.visao .botao { margin-top: auto; }
+@media (min-width: 960px) { .visao { padding: var(--e-6); } }
+
+/* Link do fechamento: a folha que o dono abre */
+.folha-f { display: grid; gap: var(--e-8); }
+.folha-f .papel { padding-bottom: var(--e-5); }
+.folha-f__de { color: var(--tinta-2); margin-bottom: var(--e-5); }
+.folha-f .andamento { margin-top: var(--e-5); padding-top: var(--e-5); border-top: 1px solid var(--linha); }
+.folha-f__acao { display: grid; gap: var(--e-3); margin-top: var(--e-5); }
+.folha-f__imovel + .folha-f__imovel { margin-top: var(--e-8); }
+.folha-f__imovel .topo-valor { padding-bottom: var(--e-2); border-bottom: 1.5px solid var(--tinta); margin-bottom: var(--e-3); }
+.folha-f__conta { margin-top: var(--e-3); padding: var(--e-3) var(--e-4); background: var(--papel-2); border-radius: var(--raio); }
+.folha-f__convite { padding-top: var(--e-5); border-top: 1px solid var(--linha); color: var(--tinta-2); font-size: var(--t-menor); }
+.folha-f__convite a { display: inline-flex; align-items: center; min-height: var(--toque); font-weight: 600; }
+@media (min-width: 960px) {
+  .folha-f .papel { padding: var(--e-8) var(--e-8) var(--e-6); }
+  .folha-f__acao { grid-template-columns: auto 1fr; align-items: center; }
+}
+
+/* Link solto com área de toque */
+.elo { display: inline-flex; align-items: center; min-height: var(--toque); font-weight: 600; }
+.cal-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3) var(--e-6); margin-bottom: var(--e-6); }
+@media (max-width: 719.98px) { .cal-topo .mes { width: 100%; } }
+
+/* Fechar o mês. Até 1199px a página vira uma fila só: repasse, imóveis, total e por fim o envio.
+   Depois de enviado, o andamento e os comentários sobem para logo abaixo do repasse. */
+@media (max-width: 1199.98px) {
+  .fechar { display: flex; flex-direction: column; gap: var(--e-8); }
+  .fechar > * { display: contents; }
+  .fechar > * > * { order: 3; margin-top: 0; }
+  .fechar > aside > * { order: 4; }
+  .fechar > aside > .envio { order: 5; }
+  .fechar > aside > .secao { order: 6; }
+  .fechar > * > .heroi { order: 1; }
+  .fechar > * > .fechar__guia { order: 2; margin-top: calc(var(--e-4) * -1); }
+  .fechar > aside > .sobe { order: 2; }
+}
+.fechar__fica { margin-top: var(--e-3); }
+.envio__falta { font-weight: 600; }
+.pendencias a[data-ir] { display: inline-flex; align-items: center; min-height: var(--toque); margin: -10px 0; }
+
+/* Imóvel a conferir. Marcado, recolhe em uma linha: visto, nome e valor. O nome reabre. */
+.confere { overflow-anchor: none; scroll-margin-top: 72px; }
+.confere__cabeca { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 0 var(--e-3); }
+.confere--feito .confere__cabeca { grid-template-columns: 20px minmax(0, 1fr) auto 16px; gap: 0 var(--e-2); }
+.confere--simples .confere__cabeca { grid-template-columns: minmax(0, 1fr) auto; }
+.confere__cabeca h2 { margin: 0; overflow-wrap: anywhere; }
+.confere__visto { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--folha); box-shadow: inset 0 0 0 1.5px var(--linha-forte); color: var(--sobre-marca); }
+.confere__visto svg { width: 12px; height: 12px; stroke-width: 3; opacity: 0; }
+.confere--feito .confere__visto { background: var(--entrada); box-shadow: none; }
+.confere--feito .confere__visto svg { opacity: 1; }
+.confere--agora .confere__visto { animation: andamento-ponto 260ms cubic-bezier(.2, .7, .2, 1) 1 both; }
+.confere--agora .confere__visto svg { animation: andamento-visto 200ms ease-out 120ms 1 both; }
+.confere__valor { font: 600 1.25rem/1.2 var(--serifa); text-align: right; white-space: nowrap; }
+.confere__valor small { display: block; font: 400 var(--t-legenda)/1.2 var(--sans); color: var(--tinta-3); }
+.confere--feito:not(.confere--aberto) .confere__valor { font-size: 1.0625rem; }
+.confere--feito:not(.confere--aberto) .confere__valor small { display: none; }
+.confere__abre { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; display: inline-flex; align-items: center; min-height: var(--toque); margin: -10px 0; }
+.confere__abre::after { content: ""; position: absolute; inset: -12px -8px; }
+.confere__seta { display: grid; color: var(--tinta-3); transform: rotate(90deg); transition: transform 200ms cubic-bezier(.2, .7, .2, 1); }
+.confere--aberto .confere__seta { transform: rotate(-90deg); }
+.confere__cabeca:active .confere__abre { opacity: .6; }
+.confere__corpo { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 240ms cubic-bezier(.2, .7, .2, 1), opacity 200ms ease-out, visibility 0s; }
+.confere__dentro { min-height: 0; margin: 0 -8px; padding: var(--e-3) 8px 0; overflow: hidden; }
+.confere--feito:not(.confere--aberto) .confere__corpo { grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 240ms cubic-bezier(.2, .7, .2, 1), opacity 160ms ease-out, visibility 0s 240ms; }
+.confere__dentro > .extrato { margin-top: var(--e-3); padding-top: var(--e-2); border-top: 1px solid var(--linha); }
+.confere__dentro > .opcoes { margin-top: var(--e-4); }
+/* "Conferir o que falta": a caixa de marcar do imóvel é destacada uma vez, mesmo quando já estava na tela */
+.confere .opcoes label::after { content: ""; position: absolute; inset: -5px; border-radius: 10px; box-shadow: 0 0 0 2.5px var(--marca); opacity: 0; pointer-events: none; }
+.confere .opcoes .chamada + label::after { animation: confere-chama 1.8s ease-out 1 both; }
+@keyframes confere-chama { 0% { opacity: 0; transform: scale(1.03); } 12%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .confere .opcoes .chamada + label::after { animation: none; opacity: 1; } }
+
+/* Quantos imóveis já foram conferidos: um trecho por imóvel */
+.progresso__texto b { font: 600 1.25rem/1.2 var(--serifa); margin-right: 2px; }
+.progresso { display: flex; gap: 3px; height: 6px; margin-top: 6px; }
+.progresso i { position: relative; flex: 1 1 0; overflow: hidden; border-radius: 3px; background: var(--linha); }
+.progresso i::after { content: ""; position: absolute; inset: 0; background: var(--entrada); transform: scaleX(0); transform-origin: left center; }
+.progresso i.cheio::after { transform: none; }
+.progresso i.agora::after { animation: andamento-enche 380ms cubic-bezier(.3, .6, .2, 1) 1 both; }
+
+/* Convite: o combinado em poucas linhas, junto dos botões */
+.pontos { display: grid; gap: 6px; font-size: var(--t-menor); }
+.pontos li { position: relative; padding-left: 18px; }
+.pontos li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--marca); }
+.convite__passos > h2 { margin-bottom: var(--e-3); }
+.bloco__acao { margin-top: var(--e-4); }
+/* Aceitar e Recusar com a mesma largura, lado a lado ou um embaixo do outro */
+@media (min-width: 560px) { .acoes--iguais > * { flex: 1 1 140px; max-width: 280px; } }
+.saida__acoes { justify-content: center; margin-top: var(--e-5); }
+.aviso__acoes { margin-top: var(--e-3); }
+
+/* Os dois, de 720 a 959px: a página usa a largura para os dois lados ficarem lado a lado com folga */
+@media (min-width: 720px) and (max-width: 959.98px) {
+  .usa-largura .conteudo.conteudo--media, .usa-largura .proto.conteudo--media { max-width: 920px; }
+}
+.visoes__nota { margin-top: var(--e-6); }
+
+/* A folha do link chega uma vez, subindo de leve */
+.folha-f--chega .papel { animation: folha-chega 360ms cubic-bezier(.2, .7, .2, 1) 1 both; }
+@keyframes folha-chega { from { opacity: 0; transform: translateY(10px); } }
+.folha-f .tabela__principal { flex-wrap: wrap; }
+.folha-f .tabela__principal b { min-width: 0; overflow-wrap: anywhere; }
+.folha-f__quando { display: block; color: var(--tinta-2); font-weight: 400; }
+.folha-f__rotulo { font-weight: 600; }
+.folha-f__soma { margin-top: var(--e-2); }
+.folha-f__comentar { margin-top: var(--e-4); }
+.folha-f__partes > h2 { margin-bottom: var(--e-4); }

@@ -1,0 +1,4 @@
+Source Serif 4 e Source Sans 3
+Copyright Adobe (http://www.adobe.com/), com o nome reservado "Source".
+Licença: SIL Open Font License, versão 1.1. https://openfontlicense.org
+Arquivos woff2 variáveis, recorte latino, do projeto Fontsource.
