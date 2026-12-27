@@ -2,9 +2,9 @@
    Até 1199px aparece um imóvel por vez, escolhido nas abas; daí para cima, todos lado a lado. */
 (function () {
   var K = CC.contas, U = CC.ui, E = CC.estado, G = CC.ger, esc = CC.esc;
-  var ctx = CC.pagina({ visao: 'gerenciador', ativo: 'calendario', titulo: 'Calendário', sub: 'Toque em um dia livre para lançar uma reserva.' });
+  var ctx = CC.pagina({ visao: 'gerenciador', ativo: 'calendario', titulo: 'Calendário' });
   var eu = ctx.pessoa, meus = G.meus(eu);
-  if (!meus.length) { CC.titulo('Calendário', 'As reservas de cada imóvel, mês a mês.'); CC.conteudo(G.semImoveis('ver o calendário')); return; }
+  if (!meus.length) { CC.conteudo(G.semImoveis('ver o calendário')); return; }
 
   var ids = meus.map(function (i) { return i.id; });
   var reservas = CC.base().reservas.filter(function (r) { return ids.indexOf(r.imovel) >= 0 && !r.cancelada; });
@@ -38,8 +38,7 @@
     var doImovel = reservas.filter(function (r) { return r.imovel === im.id && r.entrada <= ultimoDia && r.saida > primeiroDia; })
       .sort(function (a, b) { return a.entrada < b.entrada ? -1 : 1; });
     function ocupado(dia) { return doImovel.some(function (r) { return r.entrada <= dia && dia < r.saida; }); }
-    var noites = 0, html = '';
-    for (var d = 1; d <= dias; d++) if (ocupado(iso(d))) noites++;
+    var html = '';
 
     for (var l = 0; l < linhas; l++) {
       var celulas = '', blocos = '';
@@ -64,20 +63,18 @@
       html += '<div class="cal__linha">' + celulas + blocos + '</div>';
     }
 
-    var soma = doImovel.reduce(function (t, r) { return t + K.divisao(r).bruto; }, 0);
-    var lista = doImovel.length ? '<details class="cal__lista"' + (listaAberta ? ' open' : '') + '><summary><span>' + CC.plural(doImovel.length, 'reserva', 'reservas') + ' em ' + CC.mesNome(mes) + '</span>' + CC.valor(soma) + CC.icone('seta', 16) + '</summary>' + U.lista(doImovel.map(function (r) {
+    var lista = doImovel.length ? '<details class="cal__lista"' + (listaAberta ? ' open' : '') + '><summary><span>' + CC.plural(doImovel.length, 'reserva', 'reservas') + ' em ' + CC.mesNome(mes) + '</span>' + CC.icone('seta', 16) + '</summary>' + U.lista(doImovel.map(function (r) {
       return U.linha({ href: CC.url('gerenciador/reserva.html?id=' + r.id + '&de=calendario'), titulo: r.hospede,
-        detalhe: CC.periodo(r.entrada, r.saida) + ', ' + CC.plural(CC.noites(r.entrada, r.saida), 'noite', 'noites') + '. ' + r.canal,
+        detalhe: CC.periodo(r.entrada, r.saida),
         lado: r.recebidaEm ? CC.valor(K.divisao(r).bruto) : '<span class="previsto">' + CC.valor(K.divisao(r).bruto) + '</span>', situacao: U.reservaSituacao(r), recem: r.id === nova });
-    })) + '</details>' : '<p class="apoio cal__livre">Nenhuma reserva em ' + CC.mesNome(mes) + '. Toque em um dia para lançar.</p>';
+    })) + '</details>' : '<p class="apoio cal__livre">Nenhuma reserva em ' + CC.mesNome(mes) + '.</p>';
 
-    return '<section class="cal' + (im.id === visto ? '' : ' cal--fora') + '" data-cal="' + im.id + '" id="cal-' + im.id + '" aria-label="' + esc(im.apelido) + ', ' + CC.mesNome(mes, true) + '"><div class="cal__cabeca">' + U.foto(im.id, null, true) + '<div><h2>' + esc(im.apelido) + '</h2><span>de ' + esc(G.dono(im).primeiro) + '. ' +
-      (noites ? CC.plural(noites, 'noite ocupada', 'noites ocupadas') : 'Mês livre') + '</span></div></div>' +
+    return '<section class="cal' + (im.id === visto ? '' : ' cal--fora') + '" data-cal="' + im.id + '" id="cal-' + im.id + '" aria-label="' + esc(im.apelido) + ', ' + CC.mesNome(mes, true) + '"><div class="cal__cabeca">' + U.foto(im.id, null, true) + '<div><h2>' + esc(im.apelido) + '</h2><span>de ' + esc(G.dono(im).primeiro) + '</span></div></div>' +
       '<div class="cal__grade"><div class="cal__semana" aria-hidden="true"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>' +
       html + '</div>' + lista + '</section>';
   }
 
-  CC.conteudo('<div class="cal-topo">' + U.seletorMes({ mes: mes, meses: meses, nota: mes === atual ? 'Mês atual' : mes > atual ? 'Mês futuro' : 'Mês que passou' }) +
+  CC.conteudo('<div class="cal-topo">' + U.seletorMes({ mes: mes, meses: meses }) +
     '<p class="cal__legenda"><span><i></i>Recebida</span><span><i class="previsto"></i>Ainda não recebida</span></p></div>' +
     abas + '<div class="cal-grupo cal-grupo--' + Math.min(meus.length, 3) + '">' + meus.map(grade).join('') + '</div>');
 

@@ -1,7 +1,7 @@
 /* Nova reserva lançada pelo gerenciador. Mostra a divisão enquanto digita e avisa se as datas batem com outra reserva. */
 (function () {
   var K = CC.contas, U = CC.ui, F = CC.form, E = CC.estado, G = CC.ger, esc = CC.esc;
-  var ctx = CC.pagina({ visao: 'gerenciador', ativo: null, titulo: 'Nova reserva', sub: 'Hóspede, datas e valores.', voltar: { href: 'gerenciador/agenda.html', rotulo: 'Agenda' } });
+  var ctx = CC.pagina({ visao: 'gerenciador', ativo: null, titulo: 'Nova reserva', voltar: { href: 'gerenciador/agenda.html', rotulo: 'Agenda' } });
   var eu = ctx.pessoa, imoveis = G.meus(eu);
   if (!imoveis.length) { CC.conteudo(G.semImoveis('lançar uma reserva')); return; }
 
@@ -19,11 +19,10 @@
       F.campo({ nome: 'saida', rotulo: 'Saída', tipo: 'data', valor: entrada ? CC.somarDias(entrada, 1) : '' }) + '</div>' +
     '<div data-conflito aria-live="polite"></div>' +
     F.opcoes({ nome: 'canal', rotulo: 'Por onde veio', lado: true, itens: CC.dados.canais.map(function (c) { return { valor: c, rotulo: c }; }) }) +
-    F.campo({ nome: 'diarias', rotulo: 'Diárias', tipo: 'dinheiro', ajuda: 'O total das diárias, sem a limpeza. A comissão é calculada só sobre este valor.', placeholder: '0,00' }) +
+    F.campo({ nome: 'diarias', rotulo: 'Diárias', tipo: 'dinheiro', ajuda: 'Sem a limpeza.', placeholder: '0,00' }) +
     '<div class="campos-2">' + F.campo({ nome: 'limpeza', rotulo: 'Limpeza cobrada', tipo: 'dinheiro', opcional: true, placeholder: '0,00' }) +
       F.campo({ nome: 'taxa', rotulo: 'Taxa da plataforma', tipo: 'dinheiro', opcional: true, placeholder: '0,00' }) + '</div>' +
     '<div class="so-celular">' + caixa + '</div>' +
-    '<p class="legenda">A reserva entra como prevista. Quando o dinheiro chegar, marque como recebida na tela da reserva.</p>' +
     '<div class="form__acoes"><a class="botao" href="' + CC.url(ctx.voltar.href) + '">Cancelar</a>' +
     '<button class="botao botao--principal" type="submit">Salvar reserva</button></div></form>' +
     '<aside class="so-computador colunas__fixa">' + caixa + '</aside></div>');
@@ -33,11 +32,10 @@
   function mostrar() {
     var v = F.ler(form), im = CC.imovel(v.imovel), html;
     var rascunho = { imovel: v.imovel, diarias: G.numero(v.diarias), limpeza: G.numero(v.limpeza), taxa: G.numero(v.taxa) };
-    if (!im || !rascunho.diarias) html = '<p class="apoio">Escolha o imóvel e digite as diárias. A divisão aparece aqui na hora.</p>';
+    if (!im || !rascunho.diarias) html = '<p class="apoio">Escolha o imóvel e digite as diárias.</p>';
     else {
       var d = K.divisao(rascunho), dono = G.dono(im);
-      html = U.divisao(d, { dono: dono.primeiro, gerenciador: 'Você' }) +
-        '<p class="legenda" style="margin-top:12px">O hóspede paga ' + CC.dinheiro(d.bruto) + '. Você repassa ' + CC.dinheiro(d.dono) + ' para ' + esc(dono.primeiro) + ' no fechamento do mês em que receber.</p>';
+      html = U.divisao(d, { dono: dono.primeiro, gerenciador: 'Você' });
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-divisao]'), function (el) { el.innerHTML = html; });
 

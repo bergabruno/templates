@@ -24,26 +24,25 @@
     var partes = [];
     if (s.bruto && s.aluguel) partes.push('Reservas ' + CC.dinheiro(s.bruto) + ' e aluguel ' + CC.dinheiro(s.aluguel));
     return U.extrato([
-      { rotulo: 'Recebido', valor: s.recebido, detalhe: partes[0] || (s.aluguel ? 'Aluguel do contrato' : s.bruto ? 'Diárias e limpeza pagas pelos hóspedes' : '') },
+      { rotulo: 'Recebido', valor: s.recebido, detalhe: partes[0] || '' },
       s.taxas ? { rotulo: 'Taxas das plataformas', valor: s.taxas, sinal: '-' } : null,
-      s.comissao ? { rotulo: 'Comissão' + (ger ? ' de ' + ger : ' do gerenciador'), valor: s.comissao, sinal: '-', detalhe: 'Só sobre as diárias' } : null,
-      s.limpeza ? { rotulo: 'Limpeza', valor: s.limpeza, sinal: '-', detalhe: 'Fica com ' + (ger || 'o gerenciador') + ', que paga a equipe' } : null,
+      s.comissao ? { rotulo: 'Comissão' + (ger ? ' de ' + ger : ' do gerenciador'), valor: s.comissao, sinal: '-' } : null,
+      s.limpeza ? { rotulo: 'Limpeza', valor: s.limpeza, sinal: '-' } : null,
       s.despesas ? { rotulo: 'Despesas', valor: s.despesas, sinal: '-',
-        detalhe: s.despesasGerenciador && s.despesasDono ? CC.dinheiro(s.despesasGerenciador) + ' descontados do repasse e ' + CC.dinheiro(s.despesasDono) + ' do seu bolso'
-          : s.despesasGerenciador ? 'Descontadas do repasse' : '' } : null,
+        detalhe: s.despesasGerenciador && s.despesasDono ? CC.dinheiro(s.despesasGerenciador) + ' no repasse e ' + CC.dinheiro(s.despesasDono) + ' do seu bolso' : '' } : null,
       { rotulo: o.total || 'Sobrou', valor: s.sobrou, tipo: 'total' }
     ]);
   };
 
-  /* Extrato do fechamento: do que os hóspedes pagaram ao repasse. o: { total: 'Repasse para Helena' } */
+  /* Extrato do fechamento: do que os hóspedes pagaram ao repasse. o: { total: 'Repasse para Helena', pct: 20 (comissão combinada) } */
   U.extratoRepasse = function (s, o) {
     o = o || {};
     return U.extrato([
       { rotulo: 'Diárias', valor: s.diarias },
       s.limpezaCobrada ? { rotulo: 'Limpeza cobrada', valor: s.limpezaCobrada } : null,
       s.taxas ? { rotulo: 'Taxas das plataformas', valor: s.taxas, sinal: '-' } : null,
-      { rotulo: 'Comissão', valor: s.comissao, sinal: '-', detalhe: 'Só sobre as diárias' },
-      s.limpeza ? { rotulo: 'Limpeza', valor: s.limpeza, sinal: '-', detalhe: 'Fica com quem administra' } : null,
+      { rotulo: 'Comissão' + (o.pct ? ' de ' + o.pct + '%' : ''), valor: s.comissao, sinal: '-', detalhe: 'Só sobre as diárias' },
+      s.limpeza ? { rotulo: 'Limpeza', valor: s.limpeza, sinal: '-' } : null,
       s.despesasGerenciador ? { rotulo: 'Despesas pagas', valor: s.despesasGerenciador, sinal: '-' } : null,
       { rotulo: o.total || 'Repasse', valor: s.repasse, tipo: 'total' }
     ], o);
@@ -54,14 +53,14 @@
     o = o || {};
     var total = div.bruto || 1;
     var partes = [
-      { classe: 'cor-dono', nome: o.dono || 'Dono', nota: 'Diárias menos taxa e comissão' + (div.temGerenciador ? '' : ', mais a limpeza'), valor: div.dono },
-      div.temGerenciador ? { classe: 'cor-gerenciador', nome: o.gerenciador || 'Gerenciador', nota: 'Comissão de ' + div.pct + '% (' + CC.dinheiro(div.comissao) + ') e limpeza', valor: div.gerenciador } : null,
-      div.taxa ? { classe: 'cor-plataforma', nome: 'Plataforma', nota: 'Taxa cobrada pelo canal', valor: div.taxa } : null
+      { classe: 'cor-dono', nome: o.dono || 'Dono', valor: div.dono },
+      div.temGerenciador ? { classe: 'cor-gerenciador', nome: o.gerenciador || 'Gerenciador', nota: div.pct + '% das diárias (' + CC.dinheiro(div.comissao) + ') e limpeza', valor: div.gerenciador } : null,
+      div.taxa ? { classe: 'cor-plataforma', nome: 'Plataforma', valor: div.taxa } : null
     ].filter(Boolean);
     return '<div class="divisao"><div class="divisao__barra" aria-hidden="true">' + partes.map(function (p) {
       return '<i class="' + p.classe + '" style="flex-grow:' + Math.max(p.valor, 0) / total + '"></i>';
     }).join('') + '</div><ul class="divisao__legenda">' + partes.map(function (p) {
-      return '<li><span class="divisao__cor ' + p.classe + '" aria-hidden="true"></span><span class="divisao__nome">' + esc(p.nome) + '<small>' + esc(p.nota) + '</small></span>' +
+      return '<li><span class="divisao__cor ' + p.classe + '" aria-hidden="true"></span><span class="divisao__nome">' + esc(p.nome) + (p.nota ? '<small>' + esc(p.nota) + '</small>' : '') + '</span>' +
         '<span class="divisao__valor">' + CC.valor(p.valor) + '</span></li>';
     }).join('') + '</ul></div>';
   };
@@ -106,7 +105,7 @@
   };
   U.conflito = function (bate, visao) {
     if (!bate || !bate.length) return '';
-    return U.aviso({ tipo: 'perigo', titulo: 'As datas batem com outra reserva', texto: K.textoConflito(bate) + ' Mude as datas ou confira a outra reserva.',
+    return U.aviso({ tipo: 'perigo', titulo: 'As datas batem com outra reserva', texto: K.textoConflito(bate),
       acao: { rotulo: 'Ver a reserva de ' + bate[0].hospede, href: CC.url((visao || 'dono') + '/reserva.html?id=' + bate[0].id) } });
   };
 

@@ -19,19 +19,17 @@
     var parcelas = b.parcelas.filter(daqui).sort(function (a, c) { return a.vencimento < c.vencimento ? 1 : -1; });
     var novo = im.tipo === 'temporada' && !b.reservas.some(daqui) && !b.despesas.some(daqui) && !parcelas.length;
 
-    CC.titulo(im.apelido, (anual ? 'Contrato anual' : 'Temporada') + ', ' + (ger ? 'com ' + ger.nome : 'você administra') + '.');
-    CC.acoes(novo ? '' : U.seletorMes({ mes: mes, meses: meses, nota: aberto ? 'Em andamento, até ' + CC.dataCurta(CC.HOJE) : 'Mês encerrado' }));
+    CC.titulo(im.apelido);
+    CC.acoes(novo ? '' : U.seletorMes({ mes: mes, meses: meses }));
 
     /* 1. Foto do imóvel e resultado do mês */
     var capa = U.temFoto(im.id) ? '<div class="capa">' + U.fotoLarga(im.id) + '</div>' : '';
     var resultado;
     if (novo) {
-      resultado = U.vazio({ titulo: 'Este imóvel ainda não tem lançamentos', texto: 'Lance a primeira reserva. Ela aparece aqui, na carteira e nas contas do mês.',
+      resultado = U.vazio({ titulo: 'Este imóvel ainda não tem lançamentos',
         acao: { rotulo: 'Lançar a primeira reserva', href: CC.url('dono/reserva-nova.html?imovel=' + im.id) } });
     } else {
-      var nota = s.vazio ? 'Nada recebido nem gasto em ' + nomeMes + ' até agora.'
-        : p.liquido ? 'Ainda há ' + CC.valor(p.liquido) + ' previstos para ' + nomeMes + '.'
-          : 'De ' + CC.valor(s.recebido) + ' recebidos' + (anual ? ' no aluguel.' : ' em ' + CC.plural(s.reservas.length, 'reserva', 'reservas') + '.');
+      var nota = p.liquido ? 'Mais ' + CC.valor(p.liquido) + ' previstos.' : s.vazio ? 'Nada lançado em ' + nomeMes + '.' : '';
       resultado = '<section class="pilha" aria-label="Resultado do mês">' +
         U.heroi({ rotulo: (aberto ? 'Sobrou até agora em ' : 'Sobrou em ') + nomeMes, valor: s.sobrou, nota: nota }) +
         (s.vazio ? '' : '<div class="bloco">' + U.extratoDono(s, { imoveis: [im], total: aberto ? 'Sobrou até agora' : 'Sobrou' }) + '</div>') + '</section>';
@@ -39,8 +37,7 @@
 
     /* 2. Alerta de repetição (o chuveiro do Mirante 204) */
     var alertas = K.alertas([im]).map(function (a) {
-      return U.aviso({ titulo: a.texto, texto: 'Foi em ' + a.ocorrencias.map(function (o) { return CC.dataCurta(o.data); }).join(', ').replace(/, ([^,]*)$/, ' e $1') +
-        '. Vale conversar sobre a troca, em vez de mais um conserto.', acao: { rotulo: 'Ver as ocorrências', href: '#ocorrencias' } });
+      return U.aviso({ titulo: a.texto, acao: { rotulo: 'Ver as ocorrências', href: '#ocorrencias' } });
     }).join('');
 
     /* 3. Reservas (temporada) ou contrato e parcelas (anual) */
@@ -60,50 +57,46 @@
       var lista = s.reservas.concat(p.reservas).sort(function (a, c) { return a.entrada < c.entrada ? -1 : 1; });
       entradas = U.secao('Reservas de ' + nomeMes, lista.length ? U.lista(lista.map(function (r) {
         return U.linha({ href: CC.url('dono/reserva.html?id=' + r.id), titulo: r.hospede,
-          detalhe: CC.periodo(r.entrada, r.saida) + ', ' + CC.plural(CC.noites(r.entrada, r.saida), 'noite', 'noites') + ', ' + r.canal,
+          detalhe: CC.periodo(r.entrada, r.saida) + ', ' + r.canal,
           lado: r.recebidaEm ? CC.valor(K.divisao(r).bruto) : '<span class="previsto">' + CC.valor(K.divisao(r).bruto) + '</span>', situacao: U.reservaSituacao(r), recem: CC.recem('reservas', r.id) });
-      }), 'fechada') + (p.reservas.length ? '<p class="legenda" style="margin-top:8px">Previsto para você: ' + CC.dinheiro(p.liquido) + '. Só entra na conta quando for recebido.</p>' : '')
+      }), 'fechada')
         : '<p class="apoio">Nenhuma reserva em ' + nomeMes + '.</p>',
-      { id: 'reservas', acao: novo ? null : { rotulo: 'Lançar reserva', href: CC.url('dono/reserva-nova.html?imovel=' + im.id) },
-        nota: lista.length ? 'Valor pago pelo hóspede: diárias e limpeza.' : '' });
+      { id: 'reservas', acao: novo ? null : { rotulo: 'Lançar reserva', href: CC.url('dono/reserva-nova.html?imovel=' + im.id) } });
     }
 
     /* 4. Despesas do mês */
     var despesas = U.secao('Despesas de ' + nomeMes, s.listaDespesas.length ? U.lista(s.listaDespesas.map(function (d) {
       return U.lancamento({ data: d.data, titulo: d.descricao || d.categoria, href: CC.url('dono/despesa.html?id=' + d.id), valor: -d.valor,
         recem: CC.recem('despesas', d.id),
-        detalhe: d.categoria + ', ' + (d.pagaPor === 'gerenciador' ? 'paga por ' + (ger ? ger.primeiro : 'quem cuida') + ', descontada do repasse' : 'paga por você') });
+        detalhe: d.categoria + ', ' + (d.pagaPor === 'gerenciador' ? 'paga por ' + (ger ? ger.primeiro : 'quem cuida') : 'paga por você') });
     })) : '<p class="apoio">Nenhuma despesa em ' + nomeMes + '.</p>', { id: 'despesas', acao: { rotulo: 'Lançar despesa', href: CC.url('dono/despesa-nova.html?imovel=' + im.id) } });
 
     /* 5. Quem cuida */
     var quem;
     if (ger || vinculo) {
       var f = ger ? K.fechamento(K.idFechamento(mes, ger.id, eu.id)) : null;
-      var limpezaCom = im.limpezaCom === 'dono' || (vinculo && vinculo.limpeza === 'dono') ? 'você' : (ger ? ger.primeiro : 'quem cuida');
       quem = U.lista([U.linha({ href: CC.url('dono/gerenciadores.html?id=' + im.id), titulo: ger ? ger.nome : (vinculo.nome || 'Convite enviado'),
-        detalhe: ger ? 'Comissão de ' + im.comissao + '% só sobre as diárias. A limpeza fica com ' + limpezaCom + '. Repasse até o dia ' + ((vinculo || {}).diaRepasse || 10) + '.'
-          : 'Convite enviado. Aguardando aceitar.' })].concat(f ? [U.linha({ href: CC.url('dono/fechamento.html?id=' + f.id), titulo: 'Fechamento de ' + CC.mesNome(f.mes),
+        detalhe: ger ? im.comissao + '% das diárias, repasse até o dia ' + ((vinculo || {}).diaRepasse || 10) : 'Aguardando aceitar' })].concat(f ? [U.linha({ href: CC.url('dono/fechamento.html?id=' + f.id), titulo: 'Fechamento de ' + CC.mesNome(f.mes),
         detalhe: f.imoveis.length > 1 ? f.imoveis.map(function (x) { return x.imovel.apelido; }).join(' e ') + ', total' : '',
         lado: CC.valor(f.total.repasse), situacao: K.estadoTexto(f, 'dono'), larga: true })] : []), 'fechada');
     } else {
-      quem = '<p class="apoio">Você administra este imóvel. Não há comissão, e a limpeza fica com você.</p>' +
+      quem = '<p class="apoio">Você administra este imóvel.</p>' +
         (anual ? '' : '<p style="margin-top:12px"><a class="botao botao--menor" href="' + CC.url('dono/gerenciadores.html?id=' + im.id) + '">Convidar quem cuida</a></p>');
     }
     var secQuem = U.secao('Quem cuida', quem, { id: 'quem-cuida' });
 
     /* 6. Ocorrências */
     var ocorrencias = b.ocorrencias.filter(daqui).sort(function (a, c) { return a.data < c.data ? 1 : -1; });
-    var secOcorr = U.secao('Ocorrências', ocorrencias.length ? U.lista(ocorrencias.map(function (o) {
+    var secOcorr = !ocorrencias.length ? '' : U.secao('Ocorrências', U.lista(ocorrencias.map(function (o) {
       var d = o.despesa ? CC.despesa(o.despesa) : null;
       return U.linha({ href: d ? CC.url('dono/despesa.html?id=' + d.id) : null, titulo: o.item + ', ' + CC.data(o.data), detalhe: o.descricao,
         lado: d ? CC.valor(d.valor) : '', nota: d ? 'conserto' : 'sem gasto lançado' });
-    }), 'fechada') : '<p class="apoio">Nenhuma ocorrência registrada. ' + (ger ? esc(ger.primeiro) + ' registra quando algo quebra.' : 'Quem cuida do imóvel registra quando algo quebra.') + '</p>',
-    { id: 'ocorrencias' });
+    }), 'fechada'), { id: 'ocorrencias' });
 
     CC.conteudo('<div class="ordenada"><div class="colunas"><div>' +
       '<div class="ordem-1">' + capa + resultado + '</div>' + (alertas ? '<div class="pilha ordem-2">' + alertas + '</div>' : '') +
       '<div class="ordem-3">' + entradas + '</div><div class="ordem-4">' + despesas + '</div>' +
-      '</div><aside><div class="ordem-5">' + secQuem + '</div><div class="ordem-6">' + secOcorr + '</div></aside></div></div>');
+      '</div><aside><div class="ordem-5">' + secQuem + '</div>' + (secOcorr ? '<div class="ordem-6">' + secOcorr + '</div>' : '') + '</aside></div></div>');
   }
 
   desenhar();

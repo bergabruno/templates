@@ -13,8 +13,8 @@
         { id: 'fechamentos', rotulo: 'Fechamentos', href: 'dono/fechamentos.html', icone: 'fechamentos' }
       ],
       mais: [
-        { rotulo: 'Reserva', nota: 'Hóspede, datas e valores', href: 'dono/reserva-nova.html', icone: 'calendario' },
-        { rotulo: 'Despesa', nota: 'Conserto, conta ou imposto', href: 'dono/despesa-nova.html', icone: 'despesa' }
+        { rotulo: 'Reserva', href: 'dono/reserva-nova.html', icone: 'calendario' },
+        { rotulo: 'Despesa', href: 'dono/despesa-nova.html', icone: 'despesa' }
       ]
     },
     gerenciador: {
@@ -25,9 +25,9 @@
         { id: 'fechamentos', rotulo: 'Fechamentos', href: 'gerenciador/fechamentos.html', icone: 'fechamentos' }
       ],
       mais: [
-        { rotulo: 'Reserva', nota: 'Hóspede, datas e valores', href: 'gerenciador/reserva-nova.html', icone: 'calendario' },
-        { rotulo: 'Despesa', nota: 'Gasto que você pagou pelo imóvel', href: 'gerenciador/despesa-nova.html', icone: 'despesa' },
-        { rotulo: 'Ocorrência', nota: 'Algo quebrou ou precisa de reparo', href: 'gerenciador/ocorrencia-nova.html', icone: 'ocorrencia' }
+        { rotulo: 'Reserva', href: 'gerenciador/reserva-nova.html', icone: 'calendario' },
+        { rotulo: 'Despesa', href: 'gerenciador/despesa-nova.html', icone: 'despesa' },
+        { rotulo: 'Ocorrência', href: 'gerenciador/ocorrencia-nova.html', icone: 'ocorrencia' }
       ]
     }
   };
@@ -130,24 +130,23 @@
   CC.lancar = function () {
     var m = MENUS[pagina.visao]; if (!m) return;
     CC.folha.abrir({ titulo: 'O que você quer lançar?', html: '<ul class="escolhas">' + m.mais.map(function (x) {
-      return '<li><a class="escolha" href="' + CC.url(x.href) + '">' + CC.icone(x.icone) + '<span><b>' + x.rotulo + '</b><small>' + x.nota + '</small></span>' + CC.icone('seta', 16) + '</a></li>';
+      return '<li><a class="escolha" href="' + CC.url(x.href) + '">' + CC.icone(x.icone) + '<span><b>' + x.rotulo + '</b></span>' + CC.icone('seta', 16) + '</a></li>';
     }).join('') + '</ul>' });
   };
 
   /* Folha da demonstração: quem está vendo, trocar visão, situação do mês, recomeçar. */
   CC.demonstracao = function () {
     var p = CC.estado.pessoa(), atual = CC.estado.situacao();
-    var quem = p && pagina.visao !== 'publica' ? '<p class="apoio">Você está vendo como <b>' + esc(p.nome) + '</b>, ' + esc(p.rotulo) + '. Os dados são de exemplo.</p>'
-      : '<p class="apoio">Protótipo com dados de exemplo. Nada aqui é real nem fica salvo.</p>';
+    var quem = p && pagina.visao !== 'publica' ? '<p class="apoio">Vendo como <b>' + esc(p.nome) + '</b>, ' + esc(p.rotulo) + '.</p>' : '';
     var d = CC.folha.abrir({ titulo: 'Demonstração', html: quem +
       '<h3>Situação do mês</h3><ul class="escolhas" style="margin-top:4px">' + CC.dados.situacoes.map(function (s) {
-        return '<li><button type="button" class="escolha escolha--sem-icone" data-situacao="' + s.id + '"' + (s.id === atual ? ' aria-current="true"' : '') + '><span><b>' + s.nome + '</b><small>' + s.texto + '</small></span>' +
+        return '<li><button type="button" class="escolha escolha--sem-icone" data-situacao="' + s.id + '"' + (s.id === atual ? ' aria-current="true"' : '') + '><span><b>' + s.nome + '</b></span>' +
           (s.id === atual ? '<span class="escolha__marca">Em uso</span>' : CC.icone('seta', 16)) + '</button></li>';
       }).join('') + '</ul><h3>Apresentação</h3><ul class="escolhas" style="margin-top:4px">' +
-      '<li><a class="escolha" href="' + CC.url('visoes.html') + '">' + CC.icone('trocar') + '<span><b>Trocar visão</b><small>Voltar ao início e escolher dono, gerenciador ou os dois</small></span>' + CC.icone('seta', 16) + '</a></li>' +
-      (pagina.apresentacao ? '' : '<li><a class="escolha" href="' + CC.url('index.html') + '">' + CC.icone('fechamentos') + '<span><b>Sobre o projeto</b><small>A apresentação: o que é e como funciona</small></span>' + CC.icone('seta', 16) + '</a></li>') +
-      '<li><a class="escolha" href="' + CC.url('instalar.html') + '">' + CC.icone('celular') + '<span><b>Instalar no celular</b><small>Passo a passo para Android e iPhone</small></span>' + CC.icone('seta', 16) + '</a></li>' +
-      '<li><button type="button" class="escolha" data-recomecar>' + CC.icone('recomecar') + '<span><b>Recomeçar demonstração</b><small>Apaga o que foi criado nesta apresentação</small></span>' + CC.icone('seta', 16) + '</button></li></ul>' });
+      '<li><a class="escolha" href="' + CC.url('visoes.html') + '">' + CC.icone('trocar') + '<span><b>Trocar visão</b></span>' + CC.icone('seta', 16) + '</a></li>' +
+      (pagina.apresentacao ? '' : '<li><a class="escolha" href="' + CC.url('index.html') + '">' + CC.icone('fechamentos') + '<span><b>Sobre o projeto</b></span>' + CC.icone('seta', 16) + '</a></li>') +
+      '<li><a class="escolha" href="' + CC.url('instalar.html') + '">' + CC.icone('celular') + '<span><b>Instalar no celular</b></span>' + CC.icone('seta', 16) + '</a></li>' +
+      '<li><button type="button" class="escolha" data-recomecar>' + CC.icone('recomecar') + '<span><b>Recomeçar demonstração</b></span>' + CC.icone('seta', 16) + '</button></li></ul>' });
     d.addEventListener('click', function (ev) {
       var s = ev.target.closest('button[data-situacao]'); /* o body também tem data-situacao */
       if (s) {
@@ -213,7 +212,7 @@
     corpo.insertBefore(casca, main);
     palco.appendChild(main);
     palco.appendChild(elemento('footer', 'proto' + (o.largura ? ' conteudo--' + o.largura : ''),
-      '<p class="proto__aviso">Protótipo com dados de exemplo. As fotos também são de exemplo, não dos imóveis.</p><div class="proto__links">' +
+      '<p class="proto__aviso">Protótipo com dados de exemplo.</p><div class="proto__links">' +
       (o.apresentacao ? '<a href="' + CC.url('visoes.html') + '">Abrir o protótipo</a>' : '<a href="' + CC.url('index.html') + '">Sobre o projeto</a>' + (o.inicio ? '' : '<a href="' + CC.url('visoes.html') + '">Trocar visão</a>')) +
       '<button type="button" data-demo>Situação: ' + CC.estado.situacaoNome() + '</button>' +
       '<button type="button" data-recomecar>Recomeçar demonstração</button></div>'));

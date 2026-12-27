@@ -1,15 +1,15 @@
 /* Nova reserva lançada pelo dono. Mostra como o dinheiro se divide enquanto digita. */
 (function () {
   var K = CC.contas, U = CC.ui, F = CC.form, E = CC.estado;
-  var ctx = CC.pagina({ visao: 'dono', ativo: null, titulo: 'Nova reserva', sub: 'Hóspede, datas e valores.', voltar: { href: 'dono/carteira.html', rotulo: 'Carteira' } });
+  var ctx = CC.pagina({ visao: 'dono', ativo: null, titulo: 'Nova reserva', voltar: { href: 'dono/carteira.html', rotulo: 'Carteira' } });
   var eu = ctx.pessoa;
   var todos = K.imoveisDoDono(eu.id), imoveis = todos.filter(function (i) { return i.tipo === 'temporada'; });
 
   if (!imoveis.length) {
     CC.conteudo(todos.length
-      ? U.vazio({ titulo: 'Reserva é só para imóvel de temporada', texto: 'No contrato anual o aluguel entra como parcela mensal. Para lançar reservas, cadastre um imóvel de temporada.',
+      ? U.vazio({ titulo: 'Reserva é só para imóvel de temporada',
         acao: { rotulo: 'Cadastrar imóvel', href: CC.url('dono/imovel-novo.html') } })
-      : U.vazio({ titulo: 'Cadastre um imóvel antes da reserva', texto: 'A reserva precisa de um imóvel. O cadastro pede só o apelido e o tipo.',
+      : U.vazio({ titulo: 'Cadastre um imóvel antes da reserva',
         acao: { rotulo: 'Cadastrar o primeiro imóvel', href: CC.url('dono/imovel-novo.html') } }));
     return;
   }
@@ -26,10 +26,10 @@
     '<div class="campos-2">' + F.campo({ nome: 'entrada', rotulo: 'Entrada', tipo: 'data' }) + F.campo({ nome: 'saida', rotulo: 'Saída', tipo: 'data' }) + '</div>' +
     '<div data-conflito aria-live="polite"></div>' +
     F.opcoes({ nome: 'canal', rotulo: 'Por onde veio', lado: true, itens: CC.dados.canais.map(function (c) { return { valor: c, rotulo: c }; }) }) +
-    F.campo({ nome: 'diarias', rotulo: 'Diárias', tipo: 'dinheiro', ajuda: 'O total das diárias, sem a limpeza.', placeholder: '0,00' }) +
+    F.campo({ nome: 'diarias', rotulo: 'Diárias', tipo: 'dinheiro', ajuda: 'Sem a limpeza.', placeholder: '0,00' }) +
     '<div class="campos-2">' + F.campo({ nome: 'limpeza', rotulo: 'Limpeza cobrada', tipo: 'dinheiro', opcional: true, placeholder: '0,00' }) +
       F.campo({ nome: 'taxa', rotulo: 'Taxa da plataforma', tipo: 'dinheiro', opcional: true, placeholder: '0,00' }) + '</div>' +
-    F.campo({ nome: 'recebidaEm', rotulo: 'Recebida em', tipo: 'data', opcional: true, ajuda: 'Deixe vazio se ainda não recebeu. Ela fica como prevista e não soma no recebido.' }) +
+    F.campo({ nome: 'recebidaEm', rotulo: 'Recebida em', tipo: 'data', opcional: true, ajuda: 'Deixe vazio se ainda não recebeu.' }) +
     '<div class="so-celular">' + caixa + '</div>' +
     '<div class="form__acoes"><a class="botao" href="' + CC.url(ctx.voltar.href) + '">Cancelar</a>' +
     '<button class="botao botao--principal" type="submit">Salvar reserva</button></div></form>' +
@@ -40,12 +40,10 @@
   function mostrarDivisao() {
     var v = F.ler(form), im = CC.imovel(v.imovel), html;
     var rascunho = { imovel: v.imovel, diarias: numero(v.diarias), limpeza: numero(v.limpeza), taxa: numero(v.taxa) };
-    if (!im || !rascunho.diarias) html = '<p class="apoio">Escolha o imóvel e digite as diárias. A divisão aparece aqui na hora.</p>';
+    if (!im || !rascunho.diarias) html = '<p class="apoio">Escolha o imóvel e digite as diárias.</p>';
     else {
       var ger = im.adm ? CC.pessoa(im.adm) : null;
-      html = U.divisao(K.divisao(rascunho), { dono: 'Você', gerenciador: ger ? ger.primeiro : '' }) +
-        '<p class="legenda" style="margin-top:12px">' + (ger ? ger.primeiro + ' cuida do ' + CC.esc(im.apelido) + '. A reserva entra no fechamento dele, com comissão de ' + im.comissao + '% só sobre as diárias.'
-          : 'Você administra o ' + CC.esc(im.apelido) + '. Não há comissão, e a limpeza fica com você.') + '</p>';
+      html = U.divisao(K.divisao(rascunho), { dono: 'Você', gerenciador: ger ? ger.primeiro : '' });
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-divisao]'), function (el) { el.innerHTML = html; });
   }

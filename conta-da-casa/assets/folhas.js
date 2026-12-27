@@ -76,7 +76,7 @@
       titulo: o.titulo || 'Mensagem para o WhatsApp',
       html: '<div class="zap"><p class="zap__para">Para <b>' + esc(o.para) + '</b></p>' +
         '<div class="zap__balao">' + esc(o.mensagem) + (o.link ? '<a class="zap__link" href="' + esc(o.link) + '">' + esc(o.link.replace(/^https?:\/\//, '')) + '</a>' : '') + '</div></div>' +
-        '<p class="zap__nota">Simulação. No app, esta mensagem abre pronta no WhatsApp. Aqui nada é enviado.</p>' +
+        '<p class="zap__nota">Simulação: nada é enviado.</p>' +
         '<div class="folha__acoes"><button type="button" class="botao" data-copiar>' + CC.icone('copiar', 20) + 'Copiar texto</button>' +
         '<button type="button" class="botao botao--principal" data-enviar>' + esc(o.enviar || 'Entendi') + '</button></div>'
     });

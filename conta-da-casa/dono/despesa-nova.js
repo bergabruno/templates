@@ -1,11 +1,11 @@
 /* Nova despesa lançada pelo dono: sai do bolso dele e não mexe no repasse. */
 (function () {
-  var K = CC.contas, U = CC.ui, F = CC.form, E = CC.estado, esc = CC.esc;
-  var ctx = CC.pagina({ visao: 'dono', ativo: null, titulo: 'Nova despesa', sub: 'Conserto, conta ou imposto que você pagou.', voltar: { href: 'dono/carteira.html', rotulo: 'Carteira' } });
+  var K = CC.contas, U = CC.ui, F = CC.form, E = CC.estado;
+  var ctx = CC.pagina({ visao: 'dono', ativo: null, titulo: 'Nova despesa', voltar: { href: 'dono/carteira.html', rotulo: 'Carteira' } });
   var eu = ctx.pessoa, imoveis = K.imoveisDoDono(eu.id);
 
   if (!imoveis.length) {
-    CC.conteudo(U.vazio({ titulo: 'Cadastre um imóvel antes da despesa', texto: 'A despesa precisa de um imóvel. O cadastro pede só o apelido e o tipo.',
+    CC.conteudo(U.vazio({ titulo: 'Cadastre um imóvel antes da despesa',
       acao: { rotulo: 'Cadastrar o primeiro imóvel', href: CC.url('dono/imovel-novo.html') } }));
     return;
   }
@@ -14,20 +14,16 @@
   var inicial = imoveis.some(function (i) { return i.id === pedido; }) ? pedido : imoveis.length === 1 ? imoveis[0].id : '';
   var noImovel = inicial && pedido ? CC.imovel(inicial) : null;
   if (noImovel) CC.voltar('dono/imovel.html?id=' + noImovel.id, noImovel.apelido);
-  var gerentes = K.gerenciadoresDoDono(eu.id).map(function (g) { return CC.pessoa(g).primeiro; });
+  var comGerenciador = K.gerenciadoresDoDono(eu.id).length > 0;
 
   CC.conteudo('<div class="colunas colunas--form"><form class="form" id="f">' +
     F.campo({ nome: 'imovel', rotulo: 'Imóvel', tipo: 'select', valor: inicial, opcoes: imoveis.map(function (i) { return { valor: i.id, rotulo: i.apelido }; }) }) +
     F.campo({ nome: 'categoria', rotulo: 'Tipo de despesa', tipo: 'select', opcoes: CC.dados.categorias }) +
-    F.campo({ nome: 'descricao', rotulo: 'O que foi', opcional: true, ajuda: 'Exemplo: troca do chuveiro.', atributos: 'maxlength="60" autocomplete="off"' }) +
-    '<div class="campos-2">' + F.campo({ nome: 'valor', rotulo: 'Valor', tipo: 'dinheiro', placeholder: '0,00' }) +
+    F.campo({ nome: 'descricao', rotulo: 'O que foi', opcional: true, atributos: 'maxlength="60" autocomplete="off"' }) +
+    '<div class="campos-2">' + F.campo({ nome: 'valor', rotulo: 'Valor', tipo: 'dinheiro', placeholder: '0,00', ajuda: comGerenciador ? 'Só o que você pagou.' : '' }) +
       F.campo({ nome: 'data', rotulo: 'Data do pagamento', tipo: 'data', valor: CC.HOJE }) + '</div>' +
     '<div class="form__acoes"><a class="botao" href="' + CC.url(ctx.voltar.href) + '">Cancelar</a>' +
-    '<button class="botao botao--principal" type="submit">Salvar despesa</button></div></form>' +
-    '<aside class="pilha"><div class="bloco"><h2>Como entra na conta</h2>' +
-    '<p>A despesa que você lança saiu do seu bolso. Ela diminui o que sobrou no mês e não mexe no repasse.</p>' +
-    (gerentes.length ? '<p style="margin-top:12px" class="apoio">O que ' + esc(gerentes.join(' ou ')) + ' pagar pelo imóvel, ' + (gerentes.length > 1 ? 'eles lançam' : 'ele mesmo lança') + '. Aí o valor é descontado do repasse.</p>' : '') +
-    '</div><p class="legenda">A despesa conta no mês da data do pagamento.</p></aside></div>');
+    '<button class="botao botao--principal" type="submit">Salvar despesa</button></div></form></div>');
 
   F.ligar(document.getElementById('f'), {
     imovel: { obrigatorio: 'Escolha o imóvel.' },

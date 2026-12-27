@@ -9,28 +9,27 @@
     return;
   }
   var im = CC.imovel(o.imovel), dono = G.dono(im), desp = o.despesa ? CC.despesa(o.despesa) : null;
-  CC.titulo(o.item, im.apelido + ', de ' + dono.primeiro + '. ' + CC.data(o.data) + '.');
+  CC.titulo(o.item);
 
   var item = String(o.item).toLowerCase();
   var alerta = K.alertas([im]).filter(function (a) { return String(a.item).toLowerCase() === item; })[0];
   var mesmas = CC.base().ocorrencias.filter(function (x) { return x.imovel === o.imovel && String(x.item).toLowerCase() === item; })
     .sort(function (a, b) { return a.data < b.data ? 1 : -1; });
 
-  var topo = alerta ? U.aviso({ titulo: alerta.texto, texto: 'Avise ' + dono.primeiro + '. Pode valer mais trocar do que consertar de novo.' }) : '';
+  var topo = alerta ? U.aviso({ titulo: alerta.texto }) : '';
   var conserto = desp
     ? '<div class="bloco"><h2>Despesa do conserto</h2>' + U.lista([U.linha({ href: CC.url('gerenciador/despesa.html?id=' + desp.id), titulo: desp.descricao || desp.categoria,
-      detalhe: CC.data(desp.data) + '. Descontada do repasse.', lado: CC.valor(desp.valor, { sinal: '-', classe: 'valor--saida' }), recem: CC.recem('despesas', desp.id) })]) + '</div>'
-    : '<div class="bloco"><h2>Despesa do conserto</h2><p class="apoio">Nenhuma despesa ligada a esta ocorrência. Se o conserto custou, lance aqui para descontar do repasse.</p>' +
+      detalhe: CC.data(desp.data), lado: CC.valor(desp.valor, { sinal: '-', classe: 'valor--saida' }), recem: CC.recem('despesas', desp.id) })]) + '</div>'
+    : '<div class="bloco"><h2>Despesa do conserto</h2><p class="apoio">Nenhuma despesa lançada.</p>' +
       '<p class="bloco__acao"><a class="botao botao--principal" href="' + CC.url('gerenciador/despesa-nova.html?ocorrencia=' + o.id) + '">Lançar despesa deste conserto</a></p></div>';
 
   var outras = mesmas.length > 1 ? U.secao(o.item + ' no ' + im.apelido, U.lista(mesmas.map(function (x) {
     return U.linha({ href: x.id === o.id ? null : CC.url('gerenciador/ocorrencia.html?id=' + x.id), titulo: CC.data(x.data) + (x.id === o.id ? ' (esta)' : ''), detalhe: x.descricao, recem: x.id === o.id && CC.recem('ocorrencias', x.id) });
-  }), 'fechada'), { nota: CC.plural(mesmas.length, 'ocorrência registrada', 'ocorrências registradas') + ' com este item.' }) : '';
+  }), 'fechada')) : '';
 
   CC.conteudo('<div class="colunas colunas--form"><div class="pilha-g">' + topo +
     '<div class="bloco"><h2>O que aconteceu</h2><p>' + esc(o.descricao) + '</p><div style="margin-top:16px">' +
-    U.fatos([['Imóvel', esc(im.apelido)], ['Dono', esc(dono.nome)], ['Item', esc(o.item)], ['Quando', CC.dataExtenso(o.data)]]) + '</div></div>' +
+    U.fatos([['Imóvel', esc(im.apelido)], ['Dono', esc(dono.nome)], ['Quando', CC.dataExtenso(o.data)]]) + '</div></div>' +
     conserto + outras +
-    '</div><aside class="pilha-g">' + U.secao('Histórico', G.historico('ocorrencias', o.id)) +
-    '<p>' + G.elo('gerenciador/ocorrencia-nova.html?imovel=' + im.id, 'Registrar outra ocorrência') + '</p></aside></div>');
+    '</div><aside class="pilha-g">' + U.secao('Histórico', G.historico('ocorrencias', o.id)) + '</aside></div>');
 })();

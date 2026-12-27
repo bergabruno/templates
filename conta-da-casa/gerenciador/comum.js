@@ -33,7 +33,7 @@
       return imoveis.map(function (i) { return { valor: i.id, rotulo: i.apelido + ', de ' + G.dono(i).primeiro }; });
     },
     semImoveis: function (oQue) {
-      return U.vazio({ titulo: 'Primeiro, aceite um convite', texto: 'Para ' + oQue + ', você precisa cuidar de pelo menos um imóvel. O dono envia o convite pelo WhatsApp.',
+      return U.vazio({ titulo: 'Primeiro, aceite um convite',
         acao: { rotulo: 'Abrir um convite', href: CC.url('gerenciador/convite.html') } });
     },
 

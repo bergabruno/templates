@@ -10,21 +10,17 @@
   }
   var im = CC.imovel(d.imovel), dono = G.dono(im), vinc = G.vinculo(im), minha = d.pagaPor === 'gerenciador';
   var f = minha ? G.fechamentoDe(im, CC.mesDe(d.data)) : null, oc = d.ocorrencia ? CC.ocorrencia(d.ocorrencia) : null;
-  CC.titulo(d.descricao || d.categoria, im.apelido + ', de ' + dono.primeiro + '. ' + CC.data(d.data) + '.');
+  CC.titulo(d.descricao || d.categoria);
 
   var aviso = '';
-  if (minha && d.valor > vinc.limiteGasto) aviso = U.aviso({ titulo: 'Acima do limite de ' + CC.dinheiro(vinc.limiteGasto),
-    texto: d.combinado ? 'Você marcou que combinou com ' + dono.primeiro + ' antes de gastar.' : 'Gastos acima do limite precisam ser combinados com ' + dono.primeiro + ' antes.' });
-  else if (f && G.jaEnviado(f)) aviso = U.aviso({ tipo: 'neutro', titulo: 'Já está no fechamento de ' + CC.mesNome(f.mes), texto: 'O fechamento foi enviado para ' + dono.primeiro + ' com esta despesa descontada.' });
+  if (minha && d.valor > vinc.limiteGasto) aviso = U.aviso({ titulo: 'Acima do limite de ' + CC.dinheiro(vinc.limiteGasto) + (d.combinado ? ', combinada com ' + dono.primeiro : '') });
+  else if (f && G.jaEnviado(f)) aviso = U.aviso({ tipo: 'neutro', titulo: 'Já está no fechamento enviado para ' + dono.primeiro });
 
   CC.conteudo('<div class="colunas colunas--form"><div class="pilha-g">' +
-    U.heroi({ rotulo: minha ? 'Você pagou' : dono.primeiro + ' pagou', valor: d.valor,
-      nota: minha ? 'Desconta do repasse de ' + CC.mesNome(CC.mesDe(d.data)) + ' para ' + esc(dono.primeiro) + '.' : 'Saiu do bolso de ' + esc(dono.primeiro) + '. Não mexe no repasse.' }) +
+    U.heroi({ rotulo: minha ? 'Desconta do repasse de ' + CC.mesNome(CC.mesDe(d.data)) : dono.primeiro + ' pagou', valor: d.valor }) +
     aviso +
     '<div class="bloco"><h2>Dados da despesa</h2>' + U.fatos([
       ['Imóvel', esc(im.apelido)], ['Dono', esc(dono.nome)], ['Categoria', esc(d.categoria)], ['Data', CC.dataExtenso(d.data)],
-      ['Quem pagou', minha ? 'Você' : esc(dono.primeiro)],
-      minha ? ['Limite sem avisar', CC.valor(vinc.limiteGasto)] : null,
       oc ? ['Ocorrência', '<span><a href="' + CC.url('gerenciador/ocorrencia.html?id=' + oc.id) + '">' + esc(oc.item) + ', ' + CC.dataCurta(oc.data) + '</a></span>'] : null,
       f ? ['Fechamento', '<span><a href="' + G.linkFechar(f) + '">' + CC.mesTitulo(f.mes) + ', para ' + esc(dono.primeiro) + '</a></span>'] : null
     ]) + '</div>' +

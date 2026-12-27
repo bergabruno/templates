@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Escolha a visão · Conta da Casa</title>
-<meta name="description" content="Veja o protótipo como dono, como quem cuida dos imóveis ou como os dois, e escolha a situação do mês. Dados de exemplo.">
+<meta name="description" content="Veja o protótipo como dono, como quem cuida dos imóveis ou como os dois. Dados de exemplo.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Conta da Casa">
 <meta property="og:title" content="Escolha a visão · Conta da Casa">
-<meta property="og:description" content="Veja o protótipo como dono, como quem cuida dos imóveis ou como os dois, e escolha a situação do mês. Dados de exemplo.">
+<meta property="og:description" content="Veja o protótipo como dono, como quem cuida dos imóveis ou como os dois. Dados de exemplo.">
 <meta property="og:image" content="https://bergabruno.github.io/templates/conta-da-casa/assets/previa.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,42 +38,29 @@
 <script src="assets/casca.js"></script>
 <script>
 (function () {
-  var U = CC.ui, K = CC.contas;
   CC.pagina({ visao: 'publica', inicio: true, semCabeca: true, largura: 'larga', topo: { href: 'entrar.html', rotulo: 'Entrar' } });
 
   var visoes = [
-    { pessoa: 'helena', visao: 'dono', titulo: 'Sou dono', nota: 'Vejo quanto sobrou e confiro os fechamentos. Exemplo: Helena Prado.' },
-    { pessoa: 'caio', visao: 'gerenciador', titulo: 'Sou gerenciador', nota: 'Cuido das reservas e fecho o mês com cada dono. Exemplo: Caio Menezes.' },
-    { pessoa: 'livia', visao: null, titulo: 'Sou os dois', nota: 'Tenho imóvel meu e cuido do imóvel de outra pessoa. Exemplo: Lívia Rocha.' }
+    { pessoa: 'helena', visao: 'dono', titulo: 'Sou dono', nota: 'Exemplo: Helena Prado' },
+    { pessoa: 'caio', visao: 'gerenciador', titulo: 'Sou gerenciador', nota: 'Exemplo: Caio Menezes' },
+    { pessoa: 'livia', visao: null, titulo: 'Sou os dois', nota: 'Exemplo: Lívia Rocha' }
   ];
 
-  // Folha de exemplo: sempre o fechamento de dezembro, calculado pelas contas comuns.
-  var exemplo = CC.comSituacao('andamento', function () {
-    var f = K.fechamento('2026-12-caio-helena');
-    return '<div class="papel-area"><article class="papel" aria-label="Exemplo de fechamento">' +
-      '<div class="papel__topo"><h2>Fechamento de ' + CC.mesNome(f.mes) + '</h2><span class="legenda">Exemplo</span></div>' +
-      '<p class="papel__de">De ' + f.gerenciador.nome + ' para ' + f.dono.nome + '. ' + f.imoveis.map(function (x) { return x.imovel.apelido; }).join(' e ') + '.</p>' +
-      U.extratoRepasse(f.total, { total: 'Repasse para ' + f.dono.primeiro, compacto: true }) +
-      '<p class="papel__pe">É assim que o mês chega ao dono: cada número aberto, do que o hóspede pagou até o repasse.</p></article></div>';
-  });
-
   CC.conteudo('<div class="inicio">' +
-    '<div><h1 class="inicio__frase" id="titulo-pagina">Quanto entrou, quanto saiu e quanto sobrou em cada imóvel alugado.</h1>' +
-    '<p class="inicio__apoio">Para donos e para quem cuida dos imóveis. Cada um lança a sua parte e o fechamento do mês sai pronto, sem planilha.</p></div>' +
+    '<div><h1 class="inicio__frase" id="titulo-pagina">Como você quer ver?</h1></div>' +
     '<div class="inicio__lado">' +
-      '<section aria-labelledby="t-ver"><h2 id="t-ver">Como você quer ver?</h2>' +
+      '<section aria-labelledby="titulo-pagina">' +
         '<ul class="escolhas inicio__escolhas">' + visoes.map(function (v, i) {
           return '<li><a class="escolha escolha--sem-icone" href="#" data-ver="' + i + '"><span><b>' + v.titulo + '</b><small>' + v.nota + '</small></span>' + CC.icone('seta', 16) + '</a></li>';
         }).join('') + '</ul>' +
-        '<a class="inicio__link" href="link/fechamento.html?id=2026-12-caio-helena">' + CC.icone('mensagem') + '<span><b>Recebi um fechamento pelo WhatsApp</b><small>Abra como o dono abre, sem entrar</small></span>' + CC.icone('seta', 16) + '</a>' +
+        '<a class="inicio__link" href="link/fechamento.html?id=2026-12-caio-helena">' + CC.icone('mensagem') + '<span><b>Recebi um fechamento pelo WhatsApp</b></span>' + CC.icone('seta', 16) + '</a>' +
       '</section>' +
-      '<section class="situa" id="situacao" aria-labelledby="t-sit"><h2 id="t-sit">Situação do mês na demonstração</h2>' +
+      '<section class="situa" id="situacao" aria-labelledby="t-sit"><h2 id="t-sit">Situação do mês</h2>' +
         '<div class="tres" role="group" aria-labelledby="t-sit">' + CC.dados.situacoes.map(function (s) {
           return '<button type="button" data-sit="' + s.id + '" aria-pressed="' + (s.id === CC.estado.situacao()) + '">' + s.nome + '</button>';
-        }).join('') + '</div><p class="legenda" data-sit-nota aria-live="polite"></p></section>' +
+        }).join('') + '</div></section>' +
     '</div>' +
-    exemplo +
-    '<p class="inicio__pe" style="order:6"><a href="entrar.html">Já tenho conta</a><a href="instalar.html">Instalar no celular</a></p>' +
+    '<p class="inicio__pe"><a href="entrar.html">Já tenho conta</a><a href="instalar.html">Instalar no celular</a></p>' +
   '</div>');
 
   // Os destinos dependem da situação, então são resolvidos no toque.
@@ -92,12 +79,11 @@
     var v = visoes[+a.getAttribute('data-ver')];
     CC.estado.definirPessoa(v.pessoa, v.visao);
   });
-  // Situação do mês: três botões numa linha; a nota de baixo diz o que a escolhida mostra.
+  // Situação do mês: três botões numa linha.
   var sit = document.getElementById('situacao');
   function marcarSituacao() {
     var atual = CC.estado.situacao();
     Array.prototype.forEach.call(sit.querySelectorAll('[data-sit]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sit') === atual)); });
-    sit.querySelector('[data-sit-nota]').textContent = CC.dados.situacoes.filter(function (s) { return s.id === atual; })[0].texto;
   }
   marcarSituacao();
   sit.addEventListener('click', function (ev) {

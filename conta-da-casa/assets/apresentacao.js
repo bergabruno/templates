@@ -1,35 +1,14 @@
-/* Conta da Casa: apresentação (index.html). Os números vêm das contas comuns, nunca digitados.
-   Movimento: seções entram ao rolar, a folha de dezembro se monta uma vez e os passos trocam de tela no toque.
+/* Conta da Casa: apresentação (index.html).
+   Movimento: seções entram ao rolar e os passos trocam de tela no toque.
    Sem IntersectionObserver ou com "reduzir movimento", nada fica escondido. */
 (function () {
-  var U = CC.ui, K = CC.contas, esc = CC.esc, doc = document, raiz = doc.documentElement;
+  var doc = document, raiz = doc.documentElement;
   var FECH = '2026-12-caio-helena';
   CC.pagina({ visao: 'publica', apresentacao: true, semCabeca: true, largura: 'larga', topo: { href: 'visoes.html', rotulo: 'Abrir o protótipo' } });
 
   function todos(sel, de) { return Array.prototype.slice.call((de || doc).querySelectorAll(sel)); }
-  function por(sel, html) { todos(sel).forEach(function (e) { e.innerHTML = html; }); }
-  function lista(nomes) { return nomes.length > 1 ? nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1] : nomes[0] || ''; }
 
-  /* Exemplo fixo: dezembro, como fica na situação "Mês em andamento", seja qual for a situação escolhida. */
-  CC.comSituacao('andamento', function () {
-    var f = K.fechamento(FECH), ger = f.gerenciador, dono = f.dono, mes = CC.mesNome(f.mes);
-    var apelidos = f.imoveis.map(function (x) { return x.imovel.apelido; });
-    por('[data-folha]', '<article class="papel" aria-label="Exemplo de fechamento">' +
-      '<div class="papel__topo"><h2>Fechamento de ' + mes + '</h2><span class="legenda">Exemplo</span></div>' +
-      '<p class="papel__de">De ' + esc(ger.nome) + ' para ' + esc(dono.nome) + '. ' + esc(lista(apelidos)) + '.</p>' +
-      U.extratoRepasse(f.total, { total: 'Repasse para ' + dono.primeiro, compacto: true }) +
-      '<p class="papel__pe">Assim o mês chega ao dono, com cada número aberto.</p></article>');
-    por('[data-dono]', esc(dono.primeiro));
-    por('[data-mes]', mes);
-    por('[data-repasse]', CC.valor(f.total.repasse));
-    por('[data-por-imovel]', lista(f.imoveis.map(function (x) { return esc(x.imovel.apelido) + ' com ' + CC.valor(x.resumo.repasse); })));
-    var imoveis = K.imoveisDoGerenciador(ger.id), donos = K.donosDoGerenciador(ger.id);
-    por('[data-cuida]', 'No exemplo, ' + esc(ger.primeiro) + ' cuida de ' + imoveis.length + ' imóveis de ' + donos.length + ' donos.');
-  });
-  var sits = CC.dados.situacoes.map(function (s) { return s.nome.toLowerCase(); });
-  por('[data-situacoes]', esc(sits.slice(0, -1).join(', ') + ' ou ' + sits[sits.length - 1]));
-
-  /* Entradas das visões: o mesmo destino de visoes.html, resolvido na situação em uso. */
+  /* Entradas das visões: o mesmo destino de visoes.html, resolvido na situação em uso. O link não força a situação. */
   var VISOES = {
     dono: { pessoa: 'helena', visao: 'dono' },
     gerenciador: { pessoa: 'caio', visao: 'gerenciador' },
@@ -41,11 +20,6 @@
     a.setAttribute('href', v.href || CC.inicioDe(v.visao, v.pessoa));
     if (v.pessoa) a.addEventListener('click', function () { CC.estado.definirPessoa(v.pessoa, v.visao); });
   });
-  /* O link não força a situação. Quando o destino difere da foto, a legenda avisa o que vem na próxima tela. */
-  var nota = doc.querySelector('[data-nota-link]'), fl = K.fechamento(FECH), aviso = '';
-  if (CC.estado.situacao() === 'primeiro') aviso = 'No primeiro uso ainda não existe fechamento enviado. A próxima tela mostra um exemplo.';
-  else if (fl && fl.estado === 'a_enviar') aviso = 'Nesta situação, ' + fl.gerenciador.primeiro + ' ainda não enviou. Na próxima tela, toque em Simular o envio de ' + fl.gerenciador.primeiro + '.';
-  if (nota && aviso) { nota.textContent = aviso; nota.hidden = false; }
 
   /* Passos: abas. Um toque mostra a tela do passo; setas do teclado andam entre eles. */
   var passos = doc.querySelector('[data-passos]');
@@ -78,7 +52,7 @@
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!window.IntersectionObserver || calmo) return;
   try {
-    var alvos = todos('[data-entra], [data-folha]');
+    var alvos = todos('[data-entra]');
     var ver = function (e) { e.classList.add('ap-vista'); olheiro.unobserve(e); };
     var olheiro = new IntersectionObserver(function (vistos) {
       vistos.forEach(function (v) {

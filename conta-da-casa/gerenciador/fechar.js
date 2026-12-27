@@ -35,31 +35,29 @@
     var im = x.imovel, aEnviar = f.estado === 'a_enviar', marcado = aEnviar && !!f.marcas[im.id];
     var itens = x.reservas.map(function (y) {
       var r = y.reserva;
-      return U.lancamento({ data: r.recebidaEm, titulo: 'Reserva de ' + r.hospede, detalhe: CC.periodo(r.entrada, r.saida) + ', ' + r.canal, valor: y.divisao.bruto,
+      return U.lancamento({ data: r.recebidaEm, titulo: 'Reserva de ' + r.hospede, detalhe: CC.periodo(r.entrada, r.saida), valor: y.divisao.bruto,
         href: CC.url('gerenciador/reserva.html?id=' + r.id) });
     }).concat(x.despesas.map(function (d) {
-      return U.lancamento({ data: d.data, titulo: d.descricao || d.categoria, detalhe: 'Despesa paga por você', valor: -d.valor, href: CC.url('gerenciador/despesa.html?id=' + d.id), recem: CC.recem('despesas', d.id) });
+      return U.lancamento({ data: d.data, titulo: d.descricao || d.categoria, detalhe: 'Despesa', valor: -d.valor, href: CC.url('gerenciador/despesa.html?id=' + d.id), recem: CC.recem('despesas', d.id) });
     }));
     return '<section class="bloco confere' + (marcado ? ' confere--feito' : '') + (aEnviar ? '' : ' confere--simples') + '" data-imovel="' + im.id + '">' +
       '<div class="confere__cabeca">' + cabeca(x, marcado, false, aEnviar) + '</div>' +
       '<div class="confere__corpo" id="itens-' + im.id + '"><div class="confere__dentro">' +
-      (itens.length ? U.lista(itens) + U.extratoRepasse(x.resumo, { total: 'Repasse do ' + im.apelido, compacto: true })
-        : '<p class="apoio">Nenhuma reserva recebida nem despesa em ' + CC.mesNome(mes) + '. Entra no fechamento com zero.</p>') +
+      (itens.length ? U.lista(itens) : '<p class="apoio">Nada recebido nem gasto em ' + CC.mesNome(mes) + '.</p>') +
       (aEnviar ? '<div class="opcoes"><div><input type="checkbox" id="c-' + im.id + '" data-conferi="' + im.id + '"' + (marcado ? ' checked' : '') + '>' +
         '<label for="c-' + im.id + '">Conferi os itens do ' + esc(im.apelido) + '</label></div></div>' : '') + '</div></div></section>';
   }
 
   /* Bloco do envio: quantos imóveis já foram conferidos, o que falta e o botão da vez. */
   function envio(f, novo) {
-    var dono = f.dono, total = f.imoveis.length;
+    var total = f.imoveis.length;
     var falta = f.imoveis.filter(function (x) { return !f.marcas[x.imovel.id]; }), feitos = total - falta.length;
     var semReceber = K.previsto(doDono, mes).reservas;
     var fora = semReceber.map(function (r) {
-      return '<li><a href="' + CC.url('gerenciador/reserva.html?id=' + r.id) + '">Reserva de ' + esc(r.hospede) + '</a> no ' + esc(CC.imovel(r.imovel).apelido) + ', ' + CC.periodo(r.entrada, r.saida) +
-        ': ainda sem recebimento. Fica fora deste fechamento.</li>';
+      return '<li><a href="' + CC.url('gerenciador/reserva.html?id=' + r.id) + '">Reserva de ' + esc(r.hospede) + '</a>: sem recebimento, fica fora.</li>';
     });
     if (f.estado === 'aberto') return '<h2>Envio</h2>' + (fora.length ? '<ul class="pendencias">' + fora.join('') + '</ul>' : '') +
-      U.aviso({ tipo: 'neutro', titulo: CC.mesTitulo(mes) + ' ainda está em andamento', texto: 'Esta é a parcial até hoje. O envio abre quando o mês terminar.' });
+      U.aviso({ tipo: 'neutro', titulo: CC.mesTitulo(mes) + ' ainda está em andamento' });
     var pend = falta.map(function (x) { return '<li><a href="#c-' + x.imovel.id + '" data-ir="' + x.imovel.id + '">Conferir o ' + esc(x.imovel.apelido) + '</a></li>'; }).concat(fora);
     return '<h2>Envio</h2>' +
       '<div><p class="progresso__texto"><b>' + feitos + ' de ' + total + '</b> ' + (total === 1 ? 'imóvel conferido' : 'imóveis conferidos') + '</p>' +
@@ -67,19 +65,16 @@
         return '<i class="' + (f.marcas[x.imovel.id] ? 'cheio' : '') + (novo === x.imovel.id ? ' agora' : '') + '"></i>';
       }).join('') + '</div></div>' +
       (pend.length ? '<div><p class="envio__falta">' + (falta.length ? 'O que falta' : 'Atenção') + '</p><ul class="pendencias">' + pend.join('') + '</ul></div>' : '') +
-      (falta.length ? '<button type="button" class="botao botao--principal botao--bloco" data-ir="' + falta[0].imovel.id + '">Conferir o que falta (' + falta.length + ')</button>' +
-          '<p class="legenda">O envio pelo WhatsApp abre quando ' + (total === 1 ? 'o imóvel estiver conferido' : 'os ' + total + ' imóveis estiverem conferidos') + '.</p>'
+      (falta.length ? '<button type="button" class="botao botao--principal botao--bloco" data-ir="' + falta[0].imovel.id + '">Conferir o que falta (' + falta.length + ')</button>'
         : '<button type="button" class="botao botao--principal botao--bloco" data-enviar>' + CC.icone('mensagem', 20) + 'Enviar pelo WhatsApp</button>' +
-          '<p class="legenda">' + esc(dono.primeiro) + ' recebe o link, confere e comenta sem instalar nada. Repasse até ' + CC.data(f.prazoRepasse) + '.</p>');
+          '<p class="legenda">Repasse até ' + CC.data(f.prazoRepasse) + '.</p>');
   }
 
   function andamento(f, novo) {
     var dono = f.dono, fora = K.previsto(doDono, mes).reservas.length;
-    return '<h2>Andamento</h2>' + U.trilha(f, 'gerenciador', novo) +
-      '<p class="apoio">' + (f.estado === 'repassado' ? esc(dono.primeiro) + ' marcou o repasse como recebido em ' + CC.data(f.repasseEm) + '. Mês encerrado.'
-        : f.estado === 'conferido' ? esc(dono.primeiro) + ' conferiu. Faça o repasse até ' + CC.data(f.prazoRepasse) + '. É ' + esc(dono.primeiro) + ' quem marca quando receber.'
-          : 'Aguardando ' + esc(dono.primeiro) + ' conferir. Repasse até ' + CC.data(f.prazoRepasse) + '.') +
-      (fora ? ' ' + (fora === 1 ? 'Uma reserva sem recebimento ficou' : fora + ' reservas sem recebimento ficaram') + ' fora.' : '') + '</p>' +
+    var nota = [f.estado === 'conferido' ? esc(dono.primeiro) + ' marca quando receber.' : '',
+      fora ? (fora === 1 ? 'Uma reserva sem recebimento ficou' : fora + ' reservas sem recebimento ficaram') + ' fora.' : ''].filter(Boolean).join(' ');
+    return '<h2>Andamento</h2>' + U.trilha(f, 'gerenciador', novo) + (nota ? '<p class="apoio">' + nota + '</p>' : '') +
       '<div class="acoes"><a class="botao" href="' + CC.textos.linkFechamento(f) + '">Ver como ' + esc(dono.primeiro) + ' vê</a>' +
       '<button type="button" class="botao botao--texto" data-reenviar>Ver a mensagem enviada</button></div>';
   }
@@ -87,18 +82,17 @@
   function desenhar(novo) {
     var f = K.fechamento(id), dono = f.dono, sit = G.situacaoFechamento(f);
     var aEnviar = f.estado === 'a_enviar', enviado = G.jaEnviado(f);
-    CC.titulo('Fechamento de ' + CC.mesNome(mes), 'Para ' + dono.nome + '. ' + f.imoveis.map(function (x) { return x.imovel.apelido; }).join(' e ') + '.');
+    CC.titulo('Fechamento de ' + CC.mesNome(mes));
 
     var lado = '<div class="bloco bloco--destaque pilha ' + (enviado ? 'sobe' : 'envio') + '" data-envio>' + (enviado ? andamento(f, novo) : envio(f)) + '</div>' +
-      (enviado ? '<div class="bloco sobe"><h2>Comentários de ' + esc(dono.primeiro) + '</h2>' + G.comentarios(f, 'Nenhum comentário até agora.') + '</div>' : '') +
+      (enviado ? '<div class="bloco sobe"><h2>Comentários de ' + esc(dono.primeiro) + '</h2>' + G.comentarios(f, 'Nenhum comentário.') + '</div>' : '') +
       '<div class="bloco"><h2>Total do fechamento</h2>' + U.extratoRepasse(f.total, { total: 'Repasse para ' + dono.primeiro }) +
       '<p class="legenda fechar__fica">Fica com você: ' + CC.dinheiro(f.total.gerenciador) + ' de comissão e limpeza' +
       (f.total.despesasGerenciador ? ', mais ' + CC.dinheiro(f.total.despesasGerenciador) + ' de volta pelas despesas que pagou' : '') + '.</p></div>' +
-      U.secao('Histórico', G.historico('fechamentos', id));
+      (CC.historicoDe('fechamentos', id).length ? U.secao('Histórico', G.historico('fechamentos', id)) : '');
 
     var pagina = CC.conteudo('<div class="colunas fechar' + (enviado ? ' fechar--enviado' : '') + '"><div class="pilha-g">' +
       U.heroi({ rotulo: 'Repasse para ' + dono.primeiro, valor: f.total.repasse, nota: '<span data-sit>' + U.situacao(sit.tipo, sit.texto, novo === 'enviado') + '</span>' }) +
-      (aEnviar ? '<p class="apoio fechar__guia">Confira os itens de cada imóvel e marque. O conferido recolhe, e você reabre tocando no nome.</p>' : '') +
       f.imoveis.map(function (x) { return bloco(x, f); }).join('') +
       '</div><aside class="pilha-g">' + lado + '</aside></div>');
 

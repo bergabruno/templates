@@ -15,14 +15,14 @@
   function desenhar(agora) {
     var r = CC.reserva(id), im = CC.imovel(r.imovel), dono = G.dono(im), d = K.divisao(r), sit = U.reservaSituacao(r);
     var f = G.fechamentoDe(im, K.mesDaReserva(r)), enviado = r.recebidaEm && G.jaEnviado(f);
-    CC.titulo('Reserva de ' + r.hospede, im.apelido + ', de ' + dono.primeiro + '. ' + CC.periodo(r.entrada, r.saida) + '.');
+    CC.titulo('Reserva de ' + r.hospede);
 
     var avisos = '';
-    if (r.cancelada) avisos += U.aviso({ tipo: 'perigo', titulo: 'Reserva cancelada', texto: 'Ela não entra na agenda, no calendário nem nas contas.' + (r.motivo ? ' Motivo: ' + r.motivo : '') });
-    else if (enviado) avisos += U.aviso({ titulo: 'Já está no fechamento de ' + CC.mesNome(f.mes) + ', enviado para ' + dono.primeiro,
-      texto: 'Se você corrigir ou cancelar, o total do fechamento muda. Avise ' + dono.primeiro + '.', acao: { rotulo: 'Abrir o fechamento', href: G.linkFechar(f) } });
-    else if (!r.recebidaEm && r.entrada <= CC.HOJE) avisos += U.aviso({ titulo: 'O hóspede já entrou e o valor ainda não foi marcado',
-      texto: 'Enquanto não for marcada como recebida, a reserva fica como prevista e não entra no fechamento.' });
+    if (r.cancelada) avisos += U.aviso({ tipo: 'perigo', titulo: 'Reserva cancelada', texto: r.motivo ? 'Motivo: ' + r.motivo : '' });
+    else if (enviado) avisos += U.aviso({ titulo: 'Já está no fechamento enviado para ' + dono.primeiro,
+      texto: 'Corrigir ou cancelar muda o total.', acao: { rotulo: 'Abrir o fechamento', href: G.linkFechar(f) } });
+    else if (!r.recebidaEm && r.entrada <= CC.HOJE) avisos += U.aviso({ titulo: 'O hóspede já entrou',
+      texto: 'Só entra no fechamento depois de marcada como recebida.' });
 
     var acoes = r.cancelada || corrigindo ? '' : '<div class="acoes acoes--bloco">' +
       (r.recebidaEm ? '' : '<button type="button" class="botao botao--principal" data-receber>Marcar como recebida</button>') +
@@ -30,29 +30,25 @@
       '<button type="button" class="botao botao--texto" data-cancelar>Cancelar reserva</button></div>';
 
     var formulario = corrigindo ? '<form class="form bloco bloco--destaque" id="f"><h2>Corrigir valores</h2>' +
-      '<p class="apoio">A correção fica no histórico, com os valores de antes e o motivo.</p>' +
       F.campo({ nome: 'diarias', rotulo: 'Diárias', tipo: 'dinheiro', valor: G.campoValor(r.diarias), ajuda: 'Sem a limpeza.' }) +
       '<div class="campos-2">' + F.campo({ nome: 'limpeza', rotulo: 'Limpeza cobrada', tipo: 'dinheiro', valor: G.campoValor(r.limpeza), opcional: true, placeholder: '0,00' }) +
         F.campo({ nome: 'taxa', rotulo: 'Taxa da plataforma', tipo: 'dinheiro', valor: G.campoValor(r.taxa), opcional: true, placeholder: '0,00' }) + '</div>' +
-      F.campo({ nome: 'motivo', rotulo: 'Motivo da correção', tipo: 'area', ajuda: 'Exemplo: o hóspede ficou uma noite a mais.' }) +
+      F.campo({ nome: 'motivo', rotulo: 'Motivo da correção', tipo: 'area' }) +
       '<p class="legenda" data-previa aria-live="polite"></p>' +
       '<div class="form__acoes"><button type="button" class="botao" data-desistir>Desistir</button><button class="botao botao--principal" type="submit">Salvar correção</button></div></form>' : '';
 
-    var mesConta = K.mesDaReserva(r);
     CC.conteudo('<div class="colunas colunas--form"><div class="pilha-g">' + avisos +
-      U.heroi({ rotulo: 'O hóspede ' + (r.recebidaEm ? 'pagou' : 'paga'), valor: d.bruto, nota: U.situacao(sit.tipo, sit.texto, agora === true) +
-        (r.cancelada ? '' : '<span class="heroi__mais">' + (r.recebidaEm ? 'Conta em ' + CC.mesNome(mesConta) + '.' : 'Ainda não soma no recebido.') + '</span>') }) +
+      U.heroi({ rotulo: 'O hóspede ' + (r.recebidaEm ? 'pagou' : 'paga'), valor: d.bruto, nota: U.situacao(sit.tipo, sit.texto, agora === true) }) +
       acoes + formulario +
-      (corrigindo ? '' : U.secao('Como o dinheiro se divide', U.divisao(d, { dono: dono.primeiro, gerenciador: 'Você' }) +
-        '<div style="margin-top:16px">' + U.extrato([
+      (corrigindo ? '' : U.secao('Conta da reserva', '<div class="bloco">' + U.extrato([
           { rotulo: 'Diárias', valor: d.diarias }, d.limpezaCobrada ? { rotulo: 'Limpeza cobrada', valor: d.limpezaCobrada } : null,
           d.taxa ? { rotulo: 'Taxa da plataforma', valor: d.taxa, sinal: '-' } : null,
-          { rotulo: 'Sua comissão de ' + d.pct + '%', valor: d.comissao, sinal: '-', detalhe: 'Só sobre as diárias' },
-          d.limpeza ? { rotulo: 'Limpeza', valor: d.limpeza, sinal: '-', detalhe: 'Fica com você, para pagar a equipe' } : null,
-          { rotulo: 'Vai para ' + dono.primeiro, valor: d.dono, tipo: r.recebidaEm ? 'total' : 'previsto-total' }], { compacto: true }) + '</div>')) +
+          { rotulo: 'Sua comissão de ' + d.pct + '%', valor: d.comissao, sinal: '-' },
+          d.limpeza ? { rotulo: 'Limpeza', valor: d.limpeza, sinal: '-' } : null,
+          { rotulo: 'Vai para ' + dono.primeiro, valor: d.dono, tipo: r.recebidaEm ? 'total' : 'previsto-total' }]) + '</div>')) +
       '</div><aside class="pilha-g"><div class="bloco"><h2>Dados da reserva</h2>' + U.fatos([
-        ['Imóvel', esc(im.apelido)], ['Dono', esc(dono.nome)], ['Entrada', CC.dataExtenso(r.entrada)], ['Saída', CC.dataExtenso(r.saida)],
-        ['Noites', String(CC.noites(r.entrada, r.saida))], ['Canal', esc(r.canal)],
+        ['Imóvel', esc(im.apelido)], ['Dono', esc(dono.nome)],
+        ['Datas', CC.data(r.entrada) + ' a ' + CC.data(r.saida) + ', ' + CC.plural(CC.noites(r.entrada, r.saida), 'noite', 'noites')], ['Canal', esc(r.canal)],
         f && !r.cancelada ? ['Fechamento', '<span><a href="' + G.linkFechar(f) + '">' + CC.mesTitulo(f.mes) + ', para ' + esc(dono.primeiro) + '</a></span>'] : null
       ]) + '</div>' + U.secao('Histórico', G.historico('reservas', r.id)) + '</aside></div>');
     ligar(r, d, dono);

@@ -44,7 +44,7 @@
   var paraConvite = !!voltar && voltar.indexOf('convite') >= 0;
   var email = CC.estado.obter('email', '');
 
-  CC.pagina({ visao: 'publica', titulo: 'Entrar', sub: 'Sem senha. Você recebe um link no e-mail e entra por ele.',
+  CC.pagina({ visao: 'publica', titulo: 'Entrar',
     voltar: { href: voltar || 'visoes.html', rotulo: paraConvite ? 'Convite' : 'Início' } });
 
   function destino() {
@@ -56,13 +56,10 @@
 
   function formulario() {
     var el = CC.conteudo('<div class="entrar">' +
-      (paraConvite ? CC.ui.aviso({ tipo: 'neutro', titulo: 'Você veio de um convite', texto: 'Depois de entrar, você volta para o convite e decide se aceita.' }) : '') +
       '<form class="form" id="entrar">' +
-        CC.form.campo({ nome: 'email', rotulo: 'Seu e-mail', tipo: 'email', valor: email, placeholder: 'nome@email.com',
-          ajuda: 'Use o mesmo e-mail em que você recebeu o convite ou criou a conta.' }) +
+        CC.form.campo({ nome: 'email', rotulo: 'Seu e-mail', tipo: 'email', valor: email, placeholder: 'nome@email.com' }) +
         '<div class="form__acoes"><button class="botao botao--principal" type="submit">Receber link de entrada</button></div>' +
-      '</form>' +
-      '<p class="legenda">Primeira vez aqui? É o mesmo caminho. A conta é criada quando você abre o link.</p></div>');
+      '</form></div>');
     CC.form.ligar(el.querySelector('form'), { email: { obrigatorio: 'Digite seu e-mail para receber o link.', email: true } }, function (v) {
       email = v.email;
       CC.estado.guardar('email', email);
@@ -71,24 +68,21 @@
   }
 
   function enviado() {
-    CC.titulo('Veja seu e-mail', 'Enviamos um link de entrada.');
+    CC.titulo('Veja seu e-mail');
     var el = CC.conteudo('<div class="entrar__enviado">' +
       '<div class="carta" role="status"><span class="carta__de">Para ' + CC.esc(email) + '</span>' +
-        '<span class="carta__assunto">Seu link para entrar no Conta da Casa</span>' +
-        '<span class="apoio">O link é pessoal e só funciona uma vez.</span></div>' +
-      '<ol class="passos"><li><b>Abra o e-mail no celular ou no computador.</b><p>Se não achar, olhe a caixa de spam.</p></li>' +
-        '<li><b>Toque em "Entrar no Conta da Casa".</b><p>' + (paraConvite ? 'Você volta direto para o convite.' : 'Você entra direto, sem digitar senha.') + '</p></li></ol>' +
+        '<span class="carta__assunto">Seu link para entrar no Conta da Casa</span></div>' +
       '<div class="acoes acoes--bloco"><button type="button" class="botao botao--principal" data-seguir>Abrir o link do e-mail</button>' +
         '<button type="button" class="botao" data-reenviar>Enviar de novo</button></div>' +
       '<p><button type="button" class="botao botao--texto" data-trocar>Usar outro e-mail</button></p>' +
-      '<p class="legenda">Neste protótipo nenhum e-mail é enviado. O botão acima faz o papel do link.</p></div>');
+      '<p class="legenda">Simulação: nenhum e-mail é enviado.</p></div>');
     el.querySelector('[data-seguir]').addEventListener('click', function () {
       CC.estado.marcarEntrada(email);
       CC.irCom(destino(), paraConvite ? 'Você entrou. Confira o convite.' : 'Você entrou');
     });
     el.querySelector('[data-reenviar]').addEventListener('click', function () { CC.avisar('Link enviado de novo para ' + email); });
     el.querySelector('[data-trocar]').addEventListener('click', function () {
-      CC.titulo('Entrar', 'Sem senha. Você recebe um link no e-mail e entra por ele.');
+      CC.titulo('Entrar');
       formulario();
       document.getElementById('f-email').focus();
     });

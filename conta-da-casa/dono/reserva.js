@@ -15,24 +15,20 @@
     var podeMexer = !r.cancelada && (!ger || lancouEu);
     var noites = CC.noites(r.entrada, r.saida);
 
-    CC.titulo('Reserva de ' + r.hospede, im.apelido + ', ' + CC.periodo(r.entrada, r.saida) + '.');
+    CC.titulo('Reserva de ' + r.hospede);
     CC.voltar('dono/imovel.html?id=' + im.id, im.apelido);
 
     var rotulo = r.cancelada ? 'Ficaria para você' : r.recebidaEm ? 'Ficou para você' : 'Previsto para você';
     var heroi = '<section class="pilha" aria-label="Resumo da reserva">' +
-      (r.cancelada ? U.aviso({ tipo: 'perigo', titulo: 'Reserva cancelada', texto: (r.motivo ? 'Motivo: ' + r.motivo + '. ' : '') + 'Ela não entra nas contas do mês.' }) : '') +
-      U.heroi({ rotulo: rotulo, valor: d.dono, nota: r.recebidaEm ? 'De ' + CC.valor(d.bruto) + ' pagos pelo hóspede.'
-        : r.cancelada ? 'O hóspede pagaria ' + CC.valor(d.bruto) + '.' : 'O hóspede vai pagar ' + CC.valor(d.bruto) + '. Só entra na conta quando for recebida.' }) +
-      '<div class="bloco"><h2>Como o dinheiro se divide</h2>' + U.divisao(d, { dono: 'Você', gerenciador: ger ? ger.primeiro : '' }) +
-      '<p class="legenda" style="margin-top:12px">' + (ger ? 'A comissão de ' + esc(ger.primeiro) + ' é de ' + d.pct + '% só sobre as diárias.' + (d.limpeza ? ' A limpeza fica com ele, que paga a equipe.' : '')
-        : 'Sem gerenciador não há comissão, e a limpeza fica com você.') + '</p></div></section>';
+      (r.cancelada ? U.aviso({ tipo: 'perigo', titulo: 'Reserva cancelada', texto: r.motivo ? 'Motivo: ' + r.motivo + '.' : '' }) : '') +
+      U.heroi({ rotulo: rotulo, valor: d.dono }) + '</section>';
 
     var conta = U.secao('Conta da reserva', '<div class="bloco">' + U.extrato([
-      { rotulo: 'Diárias', valor: d.diarias, detalhe: CC.plural(noites, 'noite', 'noites') },
+      { rotulo: 'Diárias', valor: d.diarias },
       d.limpezaCobrada ? { rotulo: 'Limpeza cobrada', valor: d.limpezaCobrada } : null,
-      d.taxa ? { rotulo: 'Taxa da plataforma', valor: d.taxa, sinal: '-', detalhe: r.canal } : null,
+      d.taxa ? { rotulo: 'Taxa da plataforma', valor: d.taxa, sinal: '-' } : null,
       d.comissao ? { rotulo: 'Comissão de ' + ger.primeiro, valor: d.comissao, sinal: '-', detalhe: d.pct + '% das diárias' } : null,
-      d.limpeza ? { rotulo: 'Limpeza', valor: d.limpeza, sinal: '-', detalhe: 'Fica com ' + ger.primeiro } : null,
+      d.limpeza ? { rotulo: 'Limpeza', valor: d.limpeza, sinal: '-' } : null,
       { rotulo: 'Para você', valor: d.dono, tipo: r.recebidaEm ? 'total' : 'previsto-total' }]) + '</div>');
 
     var acoes = '';
@@ -40,22 +36,19 @@
       acoes = '<div class="acoes acoes--bloco">' + (r.recebidaEm ? '' : '<button type="button" class="botao botao--principal" data-receber>Marcar como recebida</button>') +
         '<button type="button" class="botao botao--perigo" data-cancelar>Cancelar reserva</button></div>';
     } else if (ger && !r.cancelada) {
-      acoes = '<p class="legenda">' + esc(ger.primeiro) + ' cuida desta reserva. Para corrigir algum valor, fale com ' + esc(ger.primeiro) + '. Toda mudança fica no histórico.</p>';
+      acoes = '<p class="legenda">Para corrigir, fale com ' + esc(ger.primeiro) + '.</p>';
     }
 
     var fatos = U.secao('Dados da reserva', U.fatos([
       ['Imóvel', '<a class="toque" href="' + CC.url('dono/imovel.html?id=' + im.id) + '">' + esc(im.apelido) + '</a>'],
-      ['Hóspede', esc(r.hospede)],
-      ['Datas', CC.data(r.entrada) + ' a ' + CC.data(r.saida)],
-      ['Noites', String(noites)],
+      ['Datas', CC.data(r.entrada) + ' a ' + CC.data(r.saida) + ', ' + CC.plural(noites, 'noite', 'noites')],
       ['Canal', esc(r.canal)],
-      ['Situação', U.situacao(sit.tipo, sit.texto, agora)],
-      ['Quem cuida', ger ? esc(ger.nome) : 'Você']]));
+      ['Situação', U.situacao(sit.tipo, sit.texto, agora)]]));
     var hist = U.secao('Histórico', U.historico(CC.historicoDe('reservas', r.id)));
 
     CC.conteudo('<div class="ordenada"><div class="colunas"><div>' +
-      '<div class="ordem-1">' + heroi + '</div>' + (acoes ? '<div class="ordem-2">' + acoes + '</div>' : '') + '<div class="ordem-4">' + conta + '</div>' +
-      '</div><aside><div class="ordem-3">' + fatos + '</div><div class="ordem-5">' + hist + '</div></aside></div></div>');
+      '<div class="ordem-1">' + heroi + '</div>' + (acoes ? '<div class="ordem-2">' + acoes + '</div>' : '') + '<div class="ordem-3">' + conta + '</div>' +
+      '</div><aside><div class="ordem-4">' + fatos + '</div><div class="ordem-5">' + hist + '</div></aside></div></div>');
   }
 
   desenhar();
