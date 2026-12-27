@@ -108,7 +108,7 @@
 
     var el = CC.conteudo('<div class="ordenada"><div class="colunas"><div>' +
       '<div class="ordem-2">' + U.secao(n === 1 ? 'O imóvel' : 'Os imóveis', U.lista(imoveis.map(function (im) {
-        return U.linha({ titulo: im.apelido, detalhe: im.tipo === 'anual' ? 'Contrato anual' : 'Aluguel por temporada', nota: v.comissao + '% de comissão' });
+        return U.linha({ foto: U.foto(im.id, null, true), titulo: im.apelido, detalhe: im.tipo === 'anual' ? 'Contrato anual' : 'Aluguel por temporada', nota: v.comissao + '% de comissão' });
       }), 'fechada')) + '</div><div class="ordem-3">' +
       U.secao('O combinado', U.fatos([
         ['Sua comissão', '<b>' + v.comissao + '%</b> sobre as diárias'],

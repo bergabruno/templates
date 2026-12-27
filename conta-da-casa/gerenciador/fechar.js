@@ -25,8 +25,8 @@
   function cabeca(x, marcado, aberto, conferivel) {
     var im = x.imovel, nome = esc(im.apelido);
     return (conferivel ? '<span class="confere__visto" aria-hidden="true">' + CC.icone('ok', 12) + '</span>' : '') +
-      '<h2>' + (conferivel && marcado ? '<button type="button" class="confere__abre" data-abre="' + im.id + '" aria-expanded="' + (aberto ? 'true' : 'false') + '" aria-controls="itens-' + im.id + '">' +
-        nome + '<span class="so-leitor">, conferido. ' + (aberto ? 'Recolher' : 'Ver') + ' os itens</span></button>' : nome) + '</h2>' +
+      '<h2 class="com-foto">' + U.foto(im.id, null, true) + (conferivel && marcado ? '<button type="button" class="confere__abre" data-abre="' + im.id + '" aria-expanded="' + (aberto ? 'true' : 'false') + '" aria-controls="itens-' + im.id + '">' +
+        nome + '<span class="so-leitor">, conferido. ' + (aberto ? 'Recolher' : 'Ver') + ' os itens</span></button>' : '<span>' + nome + '</span>') + '</h2>' +
       '<span class="confere__valor">' + CC.valor(x.resumo.repasse) + '<small>repasse</small></span>' +
       (conferivel && marcado ? '<span class="confere__seta" aria-hidden="true">' + CC.icone('seta', 16) + '</span>' : '');
   }

@@ -34,13 +34,16 @@
   var notaHeroi = c.total.vazio ? 'Nenhum recebimento nem despesa neste mês.'
     : aberto ? (c.previsto.liquido ? 'Ainda há ' + CC.valor(c.previsto.liquido) + ' previstos para ' + nomeMes + '.' : 'Tudo o que estava previsto já foi recebido.')
       : 'De ' + CC.valor(c.total.recebido) + ' recebidos em ' + CC.plural(c.total.reservas.length, 'reserva', 'reservas') + (c.total.aluguel ? ' e no aluguel.' : '.');
-  /* Faixa do mês: o que já entrou e o que ainda está previsto, na mesma medida (o que os hóspedes pagam) */
-  var faixa = aberto && c.total.recebido > 0 && c.previsto.bruto > 0 ? '<div><div class="faixa" aria-hidden="true"><i style="flex:' + Math.round(c.total.recebido) + '"></i>' +
-    '<i class="faixa__previsto" style="flex:' + Math.round(c.previsto.bruto) + '"></i></div><p class="faixa__legenda"><span>Recebido ' + CC.dinheiro(c.total.recebido) + '</span>' +
-    '<span>Previsto ' + CC.dinheiro(c.previsto.bruto) + '</span></p></div>' : '';
-  var heroi = '<section class="pilha ordem-1" aria-label="Resumo do mês">' +
-    U.heroi({ rotulo: aberto ? 'Sobrou até agora em ' + nomeMes : 'Sobrou em ' + nomeMes, valor: c.total.sobrou, nota: notaHeroi }) + faixa +
-    (c.total.vazio ? '' : '<div class="bloco">' + U.extratoDono(c.total, { imoveis: imoveis, total: aberto ? 'Sobrou até agora' : 'Sobrou' }) + '</div>') + '</section>';
+  /* Mês a mês: uma barra por mês que tem dado (os últimos seis), na mesma medida. Sobrou cheio, previsto listrado. */
+  var barras = meses.length > 1 ? U.meses(meses.slice(-6).map(function (m) {
+    var x = m === mes ? c : K.carteira(eu.id, m);
+    return { nome: CC.mesNome(m), href: 'carteira.html?mes=' + m, atual: m === mes, sobrou: x.total.sobrou, previsto: x.previsto.liquido,
+      valor: CC.valor(x.total.sobrou) + (x.previsto.liquido ? ' <small>e ' + CC.dinheiro(x.previsto.liquido) + ' previstos</small>' : '') };
+  })) : '';
+  var heroi = '<section class="ordem-1" aria-label="Resumo do mês">' +
+    U.heroi({ rotulo: aberto ? 'Sobrou até agora em ' + nomeMes : 'Sobrou em ' + nomeMes, valor: c.total.sobrou, nota: notaHeroi }) + '</section>';
+  var conta = c.total.vazio ? '' : '<div class="bloco ordem-3"><h2>A conta de ' + nomeMes + '</h2>' + U.extratoDono(c.total, { imoveis: imoveis, total: aberto ? 'Sobrou até agora' : 'Sobrou' }) + '</div>';
+  var secMeses = barras ? '<div class="ordem-6">' + U.secao('Mês a mês', barras) + '</div>' : '';
 
   /* Avisos que pedem ação */
   var fechamentos = K.fechamentosDoDono(eu.id);
@@ -52,12 +55,12 @@
     return U.aviso({ titulo: a.texto, texto: 'Vale conversar sobre a troca, em vez de mais um conserto.',
       acao: { rotulo: 'Ver o ' + a.imovel.apelido, href: CC.url('dono/imovel.html?id=' + a.imovel.id) } });
   }));
-  var blocoAvisos = avisos.length ? '<div class="pilha ordem-2">' + avisos.join('') + '</div>' : '';
+  var blocoAvisos = avisos.length ? '<div class="pilha ordem-4">' + avisos.join('') + '</div>' : '';
 
   /* Previsto: nunca entra no recebido */
   var previsto = '';
   if (c.previsto.reservas.length) {
-    previsto = '<div class="ordem-3">' + U.secao('Ainda previsto para ' + nomeMes, '<div class="bloco bloco--liso">' + U.extrato(c.previsto.reservas.map(function (r) {
+    previsto = '<div class="ordem-5">' + U.secao('Ainda previsto para ' + nomeMes, '<div class="bloco">' + U.extrato(c.previsto.reservas.map(function (r) {
       var im = CC.imovel(r.imovel);
       return { rotulo: r.hospede + ', ' + im.apelido, detalhe: CC.periodo(r.entrada, r.saida) + ', ' + r.canal + (r.entrada <= CC.HOJE ? '. Já entrou, falta receber' : ''),
         valor: K.divisao(r).dono, tipo: 'previsto', href: CC.url('dono/reserva.html?id=' + r.id) };
@@ -70,10 +73,10 @@
     var quem = i.adm ? 'com ' + CC.pessoa(i.adm).primeiro : 'você administra';
     return (i.tipo === 'anual' ? 'Contrato anual' : 'Temporada') + ', ' + quem;
   }
-  var listaImoveis = U.lista(c.porImovel.map(function (x) {
-    return U.linha({ href: CC.url('dono/imovel.html?id=' + x.imovel.id + qMes), titulo: x.imovel.apelido, detalhe: tipoTexto(x.imovel),
-      lado: CC.valor(x.resumo.sobrou), nota: x.previsto.liquido ? 'e ' + CC.dinheiro(x.previsto.liquido) + ' previstos' : 'sobrou' });
-  }), 'fechada');
+  var cartoesImoveis = U.fileira(c.porImovel.map(function (x) {
+    return U.cartaoImovel({ href: CC.url('dono/imovel.html?id=' + x.imovel.id + qMes), id: x.imovel.id, titulo: x.imovel.apelido, detalhe: tipoTexto(x.imovel),
+      valor: CC.valor(x.resumo.sobrou), nota: 'sobrou', previsto: x.previsto.liquido ? 'e ' + CC.dinheiro(x.previsto.liquido) + ' previstos' : '' });
+  }));
   var tabelaImoveis = U.tabela({
     colunas: [{ rotulo: 'Imóvel' }, { rotulo: 'Recebido', num: true }, { rotulo: 'Taxas, comissão e limpeza', num: true }, { rotulo: 'Despesas', num: true }, { rotulo: 'Sobrou', num: true }, { rotulo: 'Previsto', num: true }],
     linhas: c.porImovel.map(function (x) {
@@ -86,10 +89,11 @@
     rodape: ['Todos os imóveis', CC.valor(c.total.recebido), CC.valor(c.total.taxas + c.total.comissao + c.total.limpeza, { sinal: '-', classe: 'valor--saida' }),
       CC.valor(c.total.despesas, { sinal: '-', classe: 'valor--saida' }), CC.valor(c.total.sobrou), '<span class="previsto">' + CC.valor(c.previsto.liquido) + '</span>']
   });
-  var secImoveis = '<div class="ordem-4">' + U.secao('Imóveis', '<div class="caixa"><div class="se-estreito">' + listaImoveis + '</div><div class="se-largo">' + tabelaImoveis + '</div></div>',
-    { id: 'imoveis', acao: { rotulo: 'Cadastrar imóvel', href: CC.url('dono/imovel-novo.html') } }) + '</div>';
+  var secImoveis = '<div class="ordem-2">' + U.secao('Imóveis', cartoesImoveis, { id: 'imoveis', acao: { rotulo: 'Cadastrar imóvel', href: CC.url('dono/imovel-novo.html') } }) + '</div>';
+  /* A conta lado a lado, imóvel por imóvel, só quando cabe uma tabela de verdade. No celular, cada cartão já diz o que sobrou. */
+  var secTabela = '<div class="caixa caixa--antes"><div class="se-largo">' + U.secao('A conta por imóvel', tabelaImoveis) + '</div></div>';
 
-  var secLanc = '<div class="ordem-5">' + U.secao('Lançamentos de ' + nomeMes, U.lancamentosDoMes(c.lancamentos, 'dono')) + '</div>';
+  var secLanc = '<div class="ordem-8">' + secTabela + U.secao('Lançamentos de ' + nomeMes, U.lancamentosDoMes(c.lancamentos, 'dono')) + '</div>';
 
   /* Coluna ao lado: fechamentos, quem cuida, mês anterior, imposto */
   var passados = fechamentos.filter(function (f) { return f.estado !== 'aberto'; });
@@ -115,8 +119,9 @@
   var imposto = '<p class="legenda">Imposto: a estimativa do Carnê-Leão entra depois de conferida com contador.</p>';
 
   CC.conteudo('<div class="ordenada">' +
-    '<div class="colunas"><div>' + heroi + blocoAvisos + previsto + '</div><aside><div class="ordem-6">' + secFech + '</div><div class="ordem-7">' + secQuem + '</div>' +
-      (anterior ? '<div class="ordem-8">' + anterior + '</div>' : '') + '</aside></div>' +
-    secImoveis + secLanc + '<div class="ordem-9">' + imposto + '</div>' +
+    '<div class="abre"><div class="abre__lado">' + heroi + secMeses + '</div>' + secImoveis + '</div>' +
+    '<div class="colunas"><div>' + conta + blocoAvisos + previsto + '</div><aside><div class="ordem-9">' + secFech + '</div><div class="ordem-10">' + secQuem + '</div>' +
+      (anterior ? '<div class="ordem-11">' + anterior + '</div>' : '') + '</aside></div>' +
+    secLanc + '<div class="ordem-12">' + imposto + '</div>' +
   '</div>');
 })();

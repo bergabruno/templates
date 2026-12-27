@@ -31,7 +31,7 @@
   var mq = window.matchMedia ? window.matchMedia('(min-width: 720px)').matches && (meus.length === 1 || !window.matchMedia('(min-width: 1200px)').matches) : false;
   var listaAberta = mq;
   var abas = meus.length > 1 ? '<div class="cal-abas" role="group" aria-label="Imóvel">' + meus.map(function (im) {
-    return '<button type="button" data-ver="' + im.id + '" aria-pressed="' + (im.id === visto ? 'true' : 'false') + '">' + esc(im.apelido) + '</button>';
+    return '<button type="button" data-ver="' + im.id + '" aria-pressed="' + (im.id === visto ? 'true' : 'false') + '">' + U.foto(im.id, null, true) + '<span>' + esc(im.apelido) + '</span></button>';
   }).join('') + '</div>' : '';
 
   function grade(im) {
@@ -57,7 +57,7 @@
         var a = r.entrada > iso(d1) ? r.entrada : iso(d1), b = ultimaNoite < iso(d2) ? ultimaNoite : iso(d2);
         if (a > b) return;
         var colA = (inicio + +a.slice(8) - 1) % 7 + 1, tam = +b.slice(8) - +a.slice(8) + 1, sit = U.reservaSituacao(r);
-        blocos += '<a class="cal__bloco' + (r.id === nova ? ' cal__bloco--recem' : '') + (r.recebidaEm ? '' : ' cal__bloco--previsto') + (a > r.entrada ? ' cal__bloco--antes' : '') + (b < ultimaNoite ? ' cal__bloco--depois' : '') +
+        blocos += '<a class="cal__bloco' + (r.id === nova ? ' cal__bloco--recem' : '') + (r.recebidaEm ? '' : ' cal__bloco--previsto') + (a > r.entrada ? ' cal__bloco--antes' : '') + (b < ultimaNoite ? ' cal__bloco--depois' : '') + (tam === 1 ? ' cal__bloco--um' : '') +
           '" style="grid-column:' + colA + ' / span ' + tam + '" href="' + CC.url('gerenciador/reserva.html?id=' + r.id + '&de=calendario') + '" aria-label="Reserva de ' + esc(r.hospede) + ', ' +
           CC.periodo(r.entrada, r.saida) + '. ' + esc(sit.texto) + '"><span>' + esc(r.hospede) + '</span></a>';
       });
@@ -71,8 +71,8 @@
         lado: r.recebidaEm ? CC.valor(K.divisao(r).bruto) : '<span class="previsto">' + CC.valor(K.divisao(r).bruto) + '</span>', situacao: U.reservaSituacao(r), recem: r.id === nova });
     })) + '</details>' : '<p class="apoio cal__livre">Nenhuma reserva em ' + CC.mesNome(mes) + '. Toque em um dia para lançar.</p>';
 
-    return '<section class="cal' + (im.id === visto ? '' : ' cal--fora') + '" data-cal="' + im.id + '" id="cal-' + im.id + '" aria-label="' + esc(im.apelido) + ', ' + CC.mesNome(mes, true) + '"><div class="cal__cabeca"><h2>' + esc(im.apelido) + '</h2><span>de ' + esc(G.dono(im).primeiro) + '. ' +
-      (noites ? CC.plural(noites, 'noite ocupada', 'noites ocupadas') : 'Mês livre') + '</span></div>' +
+    return '<section class="cal' + (im.id === visto ? '' : ' cal--fora') + '" data-cal="' + im.id + '" id="cal-' + im.id + '" aria-label="' + esc(im.apelido) + ', ' + CC.mesNome(mes, true) + '"><div class="cal__cabeca">' + U.foto(im.id, null, true) + '<div><h2>' + esc(im.apelido) + '</h2><span>de ' + esc(G.dono(im).primeiro) + '. ' +
+      (noites ? CC.plural(noites, 'noite ocupada', 'noites ocupadas') : 'Mês livre') + '</span></div></div>' +
       '<div class="cal__grade"><div class="cal__semana" aria-hidden="true"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>' +
       html + '</div>' + lista + '</section>';
   }

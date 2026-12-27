@@ -4,9 +4,10 @@
 /* Calendário: um mês por imóvel. Dia livre é link; reserva é um bloco que abre. */
 .cal-grupo { display: grid; gap: var(--e-10) var(--e-6); grid-template-columns: minmax(0, 1fr); }
 /* Até 1199px, um imóvel por vez (abas). De 1200 em diante, todos lado a lado, sem linha pela metade. */
-.cal-abas { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: var(--e-5); padding: 3px; background: var(--papel-2); border-radius: 8px; }
-.cal-abas button { flex: 1 1 88px; min-width: 0; min-height: var(--toque); padding: 4px var(--e-2); border: 0; border-radius: 6px; background: none; color: var(--tinta-2); font-size: var(--t-menor); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; transition: transform 120ms ease-out, background-color 120ms ease-out; }
-.cal-abas button[aria-pressed="true"] { background: var(--folha); color: var(--tinta); box-shadow: 0 0 0 1px var(--linha); }
+.cal-abas { display: flex; flex-wrap: wrap; gap: var(--e-2); margin-bottom: var(--e-5); }
+.cal-abas button { flex: 1 1 88px; display: grid; justify-items: center; align-content: start; gap: 6px; min-width: 0; min-height: var(--toque); padding: var(--e-2) 6px; border: 0; border-radius: var(--raio-g); background: var(--papel-2); color: var(--tinta-2); font-size: var(--t-menor); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; transition: transform 120ms ease-out, background-color 120ms ease-out; }
+.cal-abas .foto { width: 44px; height: 44px; border-radius: 12px; }
+.cal-abas button[aria-pressed="true"] { background: var(--folha); color: var(--tinta); font-weight: 700; box-shadow: var(--sombra-cartao), inset 0 0 0 1.5px var(--tinta); }
 .cal-abas button:active { transform: scale(.97); }
 @media (max-width: 1199.98px) {
   .cal.cal--fora { display: none; }
@@ -23,16 +24,22 @@
   .cal-grupo--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-10) var(--e-10); }
   .cal-grupo--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* Três lado a lado: nome numa linha só e o detalhe embaixo, para as três grades começarem na mesma altura */
-  .cal-grupo--3 .cal__cabeca { flex-direction: column; align-items: flex-start; gap: 0; }
   .cal-grupo--3 .cal__cabeca h2 { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cal-grupo--3 .cal__cabeca span { text-align: left; }
+  /* Um cartão por imóvel */
+  .cal { padding: var(--e-5); background: var(--folha); border-radius: var(--raio-g); box-shadow: var(--sombra-cartao); }
+  .cal-grupo--2, .cal-grupo--3 { align-items: start; }
+  /* Três lado a lado: a grade vai de borda a borda do cartão, para cada dia ter 44px */
+  .cal-grupo--3 .cal__semana, .cal-grupo--3 .cal__linha { margin-inline: calc(var(--e-5) * -1); }
   .cal-grupo--1 .cal { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 var(--e-10); align-items: start; }
   .cal-grupo--1 .cal__cabeca { grid-column: 1 / -1; }
 }
 .cal { min-width: 0; }
-.cal__cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-3); padding-bottom: var(--e-2); border-bottom: 1.5px solid var(--tinta); }
+.cal__cabeca { display: flex; align-items: center; gap: var(--e-3); padding-bottom: var(--e-2); }
+.cal__cabeca > div { min-width: 0; }
+.cal__cabeca .foto { width: 44px; height: 44px; border-radius: 12px; }
 .cal__cabeca h2 { font-size: var(--t-3); }
-.cal__cabeca span { color: var(--tinta-2); font-size: var(--t-menor); text-align: right; }
+.cal__cabeca span { display: block; color: var(--tinta-2); font-size: var(--t-menor); }
+@media (max-width: 1199.98px) { .cal-abas ~ .cal-grupo .cal__cabeca .foto { display: none; } } /* com abas, a miniatura já está na aba */
 .cal__semana, .cal__linha { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .cal__semana { padding: var(--e-2) 0 2px; color: var(--tinta-3); font-size: var(--t-legenda); font-weight: 600; text-align: center; }
 .cal__linha { grid-template-rows: 58px; border-top: 1px solid var(--linha); }
@@ -41,20 +48,21 @@
 .cal__dia + .cal__dia { border-left: 1px solid var(--linha); }
 .cal__dia--fora { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--papel-2) 5px 6px); }
 .cal__dia--passado { color: var(--tinta-3); }
-a.cal__dia:hover { background: var(--marca-suave); color: var(--tinta); }
+a.cal__dia:hover { background: var(--papel-2); color: var(--tinta); }
 a.cal__dia:focus-visible, .cal__bloco:focus-visible { outline-offset: -2px; }
 .cal__dia--hoje b { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin: -3px 0 0 -5px; padding: 0 4px; border-radius: 12px; background: var(--tinta); color: var(--papel); font-weight: 600; }
 .cal__dia b { font-weight: inherit; }
 .cal__bloco { grid-row: 1; position: relative; z-index: 1; display: flex; align-items: flex-end; min-width: 0; padding: 0 2px 6px; text-decoration: none; }
-.cal__bloco span { display: block; width: 100%; min-width: 0; height: 24px; padding: 0 6px; overflow: hidden; border: 1.5px solid var(--marca); border-radius: 4px;
+.cal__bloco span { display: block; width: 100%; min-width: 0; height: 24px; padding: 0 8px; overflow: hidden; border: 1.5px solid var(--marca); border-radius: 12px;
   background: var(--marca); color: var(--sobre-marca); font-size: var(--t-legenda); font-weight: 600; line-height: 21px; white-space: nowrap; text-overflow: ellipsis; }
+.cal__bloco--um span { padding: 0 4px; font-size: .8125rem; text-align: center; text-overflow: clip; }
 .cal__bloco--previsto span { background: var(--folha); border-color: var(--previsto); color: var(--previsto); }
-.cal__bloco--antes { padding-left: 0; } .cal__bloco--antes span { border-left-width: 0; border-radius: 0 4px 4px 0; }
-.cal__bloco--depois { padding-right: 0; } .cal__bloco--depois span { border-right-width: 0; border-radius: 4px 0 0 4px; }
+.cal__bloco--antes { padding-left: 0; } .cal__bloco--antes span { border-left-width: 0; border-radius: 0 12px 12px 0; }
+.cal__bloco--depois { padding-right: 0; } .cal__bloco--depois span { border-right-width: 0; border-radius: 12px 0 0 12px; }
 .cal__bloco--antes.cal__bloco--depois span { border-radius: 0; }
 .cal__bloco:hover span { box-shadow: 0 0 0 2px var(--tinta); }
 .cal__legenda { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-5); color: var(--tinta-2); font-size: var(--t-menor); }
-.cal__legenda i { display: inline-block; width: 18px; height: 10px; margin-right: 6px; border: 1.5px solid var(--marca); border-radius: 3px; background: var(--marca); }
+.cal__legenda i { display: inline-block; width: 22px; height: 12px; margin-right: 6px; border: 1.5px solid var(--marca); border-radius: 6px; vertical-align: -1px; background: var(--marca); }
 .cal__legenda i.previsto { background: var(--folha); border-color: var(--previsto); }
 .cal .lista { margin-top: 0; }
 /* As reservas do mês repetem o que a grade mostra: ficam recolhidas em uma linha com a soma. */
@@ -62,6 +70,7 @@ a.cal__dia:focus-visible, .cal__bloco:focus-visible { outline-offset: -2px; }
 .cal__lista summary::-webkit-details-marker { display: none; }
 .cal__lista summary > span { flex: 1 1 auto; min-width: 0; font-weight: 600; }
 .cal__lista summary svg { flex: none; color: var(--tinta-3); transform: rotate(90deg); transition: transform 160ms ease-out; }
+.cal-grupo .cal__lista:not([open]) summary { border-bottom-color: transparent; }
 .cal__lista[open] summary svg { transform: rotate(-90deg); }
 .cal__lista summary:active { opacity: .6; }
 .cal__livre { padding-top: var(--e-3); }
@@ -78,7 +87,7 @@ a.cal__dia:focus-visible, .cal__bloco:focus-visible { outline-offset: -2px; }
 /* Cabeça de bloco com valor à direita (imóvel e seu repasse) */
 .topo-valor { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-3); margin-bottom: var(--e-2); }
 .topo-valor h2, .topo-valor h3 { margin: 0; }
-.topo-valor > span { font: 600 1.25rem/1.2 var(--serifa); white-space: nowrap; }
+.topo-valor > span { font: 700 1.25rem/1.2 var(--sans); letter-spacing: -.01em; white-space: nowrap; }
 .topo-valor small { display: block; font: 400 var(--t-legenda)/1.2 var(--sans); color: var(--tinta-3); text-align: right; }
 .bloco > .extrato { margin-top: var(--e-3); padding-top: var(--e-2); border-top: 1px solid var(--linha); }
 .bloco > .opcoes { margin-top: var(--e-4); }
@@ -87,14 +96,14 @@ a.cal__dia:focus-visible, .cal__bloco:focus-visible { outline-offset: -2px; }
 .pendencias a { font-weight: 600; }
 
 /* Comentários do fechamento */
-.comentarios > li { padding: var(--e-3) var(--e-4); background: var(--papel-2); border-radius: 2px var(--raio-g) var(--raio-g) var(--raio-g); }
+.comentarios > li { padding: var(--e-3) var(--e-4); background: var(--papel-2); border-radius: 4px var(--raio-g) var(--raio-g) var(--raio-g); }
 .comentarios > li + li { margin-top: var(--e-2); }
 .comentarios small { display: block; margin-top: 2px; color: var(--tinta-3); font-size: var(--t-legenda); }
 
 /* Os dois: as duas visões lado a lado */
 .visoes { display: grid; gap: var(--e-5); }
 @media (min-width: 720px) { .visoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-6); } }
-.visao { display: flex; flex-direction: column; gap: var(--e-4); padding: var(--e-5) var(--e-4); background: var(--folha); border: 1px solid var(--linha); border-top: 5px double var(--tinta); }
+.visao { display: flex; flex-direction: column; gap: var(--e-4); padding: var(--e-5) var(--e-4); background: var(--folha); border-radius: var(--raio-gg); box-shadow: var(--sombra-cartao); }
 .visao h2 { font-size: 1.5rem; }
 .visao__de { margin-top: 2px; color: var(--tinta-2); }
 .visao__fatos { display: grid; gap: var(--e-2); padding-top: var(--e-3); border-top: 1px solid var(--linha); font-size: var(--t-menor); }
@@ -109,8 +118,8 @@ a.cal__dia:focus-visible, .cal__bloco:focus-visible { outline-offset: -2px; }
 .folha-f__de { color: var(--tinta-2); margin-bottom: var(--e-5); }
 .folha-f .andamento { margin-top: var(--e-5); padding-top: var(--e-5); border-top: 1px solid var(--linha); }
 .folha-f__acao { display: grid; gap: var(--e-3); margin-top: var(--e-5); }
-.folha-f__imovel + .folha-f__imovel { margin-top: var(--e-8); }
-.folha-f__imovel .topo-valor { padding-bottom: var(--e-2); border-bottom: 1.5px solid var(--tinta); margin-bottom: var(--e-3); }
+.folha-f__imovel + .folha-f__imovel { margin-top: var(--e-4); }
+.folha-f__imovel .topo-valor { align-items: center; margin-bottom: var(--e-3); }
 .folha-f__conta { margin-top: var(--e-3); padding: var(--e-3) var(--e-4); background: var(--papel-2); border-radius: var(--raio); }
 .folha-f__convite { padding-top: var(--e-5); border-top: 1px solid var(--linha); color: var(--tinta-2); font-size: var(--t-menor); }
 .folha-f__convite a { display: inline-flex; align-items: center; min-height: var(--toque); font-weight: 600; }
@@ -153,10 +162,11 @@ a.cal__dia:focus-visible, .cal__bloco:focus-visible { outline-offset: -2px; }
 .confere--feito .confere__visto svg { opacity: 1; }
 .confere--agora .confere__visto { animation: andamento-ponto 260ms cubic-bezier(.2, .7, .2, 1) 1 both; }
 .confere--agora .confere__visto svg { animation: andamento-visto 200ms ease-out 120ms 1 both; }
-.confere__valor { font: 600 1.25rem/1.2 var(--serifa); text-align: right; white-space: nowrap; }
+.confere__valor { font: 700 1.25rem/1.2 var(--sans); letter-spacing: -.01em; text-align: right; white-space: nowrap; }
 .confere__valor small { display: block; font: 400 var(--t-legenda)/1.2 var(--sans); color: var(--tinta-3); }
 .confere--feito:not(.confere--aberto) .confere__valor { font-size: 1.0625rem; }
 .confere--feito:not(.confere--aberto) .confere__valor small { display: none; }
+.confere--feito:not(.confere--aberto) .com-foto > .foto { width: 32px; height: 32px; border-radius: 8px; }
 .confere__abre { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; display: inline-flex; align-items: center; min-height: var(--toque); margin: -10px 0; }
 .confere__abre::after { content: ""; position: absolute; inset: -12px -8px; }
 .confere__seta { display: grid; color: var(--tinta-3); transform: rotate(90deg); transition: transform 200ms cubic-bezier(.2, .7, .2, 1); }
@@ -174,7 +184,7 @@ a.cal__dia:focus-visible, .cal__bloco:focus-visible { outline-offset: -2px; }
 @media (prefers-reduced-motion: reduce) { .confere .opcoes .chamada + label::after { animation: none; opacity: 1; } }
 
 /* Quantos imóveis já foram conferidos: um trecho por imóvel */
-.progresso__texto b { font: 600 1.25rem/1.2 var(--serifa); margin-right: 2px; }
+.progresso__texto b { font: 700 1.25rem/1.2 var(--sans); margin-right: 2px; }
 .progresso { display: flex; gap: 3px; height: 6px; margin-top: 6px; }
 .progresso i { position: relative; flex: 1 1 0; overflow: hidden; border-radius: 3px; background: var(--linha); }
 .progresso i::after { content: ""; position: absolute; inset: 0; background: var(--entrada); transform: scaleX(0); transform-origin: left center; }

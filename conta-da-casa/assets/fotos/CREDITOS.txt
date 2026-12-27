@@ -1,0 +1,41 @@
+Conta da Casa: fotos de exemplo
+
+As fotos desta pasta são fotos de exemplo. Elas não mostram os imóveis citados
+no protótipo, que são fictícios, assim como as pessoas e os valores.
+
+Cada foto foi recortada e reduzida a partir do original. Arquivo "nome.webp" é a
+miniatura; "nome-grande.webp" é a versão larga.
+
+mirante.webp, mirante-grande.webp
+  Página: https://unsplash.com/photos/jm0xDXPJURc
+  Autor: David Kuvaev
+  Licença: Unsplash License (https://unsplash.com/license)
+
+jardim.webp, jardim-grande.webp
+  Página: https://unsplash.com/photos/o495X7K82bM
+  Autor: william f. santos
+  Licença: Unsplash License (https://unsplash.com/license)
+
+cais.webp, cais-grande.webp
+  Página: https://unsplash.com/photos/EHzBMgjMvd0
+  Autor: Nubelson Fernandes
+  Licença: Unsplash License (https://unsplash.com/license)
+
+patio.webp, patio-grande.webp
+  Página: https://unsplash.com/photos/nq24NfTPU8c
+  Autor: Alef Morais
+  Licença: Unsplash License (https://unsplash.com/license)
+
+quintal.webp, quintal-grande.webp
+  Página: https://www.pexels.com/photo/charming-rural-house-in-ms-brazil-41227784/
+  Autor: laraargento
+  Licença: Pexels License (https://www.pexels.com/license/)
+
+varanda.webp, varanda-grande.webp
+  Página: https://unsplash.com/photos/AgK_XAqSbfk
+  Autor: Danilo Rios
+  Licença: Unsplash License (https://unsplash.com/license)
+
+As duas licenças permitem uso comercial e edição, sem exigir crédito. Elas não
+garantem a autorização do dono do imóvel fotografado; por isso as fotos ficam
+só como exemplo e devem ser trocadas pelas fotos reais de cada imóvel.

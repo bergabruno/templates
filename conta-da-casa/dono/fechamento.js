@@ -21,7 +21,7 @@
     var despesas = x.despesas.length ? '<h3 style="margin:20px 0 4px">Despesas descontadas</h3>' + U.lista(x.despesas.map(function (d) {
       return U.lancamento({ data: d.data, titulo: d.descricao || d.categoria, detalhe: d.categoria + ', paga por ' + f.gerenciador.primeiro, valor: -d.valor, href: CC.url('dono/despesa.html?id=' + d.id) });
     })) : '';
-    return '<section class="bloco"><div class="secao__cabeca"><h2>' + esc(im.apelido) + '</h2><a class="secao__acao" href="' + CC.url('dono/imovel.html?id=' + im.id + '&mes=' + f.mes) + '">Ver o imóvel</a></div>' +
+    return '<section class="bloco"><div class="secao__cabeca"><h2 class="com-foto">' + U.foto(im.id, null, true) + '<span>' + esc(im.apelido) + '</span></h2><a class="secao__acao" href="' + CC.url('dono/imovel.html?id=' + im.id + '&mes=' + f.mes) + '">Ver o imóvel</a></div>' +
       reservas + despesas + '<h3 style="margin:20px 0 4px">Conta do ' + esc(im.apelido) + '</h3>' + U.extratoRepasse(s, { compacto: true, total: 'Repasse do ' + im.apelido }) + '</section>';
   }
 

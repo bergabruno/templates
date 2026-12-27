@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Conta da Casa · As contas dos imóveis alugados</title>
 <meta name="description" content="As contas dos imóveis alugados, claras para o dono e para quem cuida. Veja as quatro visões do protótipo, com dados de exemplo.">
-<meta name="theme-color" content="#F3EFE4">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icone-180.png">
@@ -20,7 +20,6 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fontes/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fontes/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/estilo.css">
 <link rel="stylesheet" href="assets/css/apresentacao.css">
 </head>
@@ -56,7 +55,7 @@
             <h3 id="h-visao-dono">Dono do imóvel</h3>
             <p class="ap-visao__quem">Exemplo: Helena Prado</p>
           </div>
-          <figure class="ap-tela ap-tela--corte"><img src="assets/telas/visao-dono.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carteira da Helena em janeiro: R$ 3.160,00 que sobraram até agora e a faixa do que já foi recebido e do que está previsto."></figure>
+          <figure class="ap-tela ap-tela--corte"><img src="assets/telas/visao-dono.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carteira da Helena em janeiro: R$ 3.160,00 que sobraram até agora, R$ 3.620,00 ainda previstos e, logo abaixo, os imóveis com foto."></figure>
           <ul class="ap-ganhos">
             <li>Vê quanto entrou, quanto saiu e quanto sobrou no mês</li>
             <li>Tem a conta separada por imóvel</li>
@@ -73,7 +72,7 @@
             <h3 id="h-visao-gerenciador">Quem cuida dos imóveis</h3>
             <p class="ap-visao__quem">Exemplo: Caio Menezes</p>
           </div>
-          <figure class="ap-tela ap-tela--corte"><img src="assets/telas/visao-gerenciador.webp" width="360" height="450" loading="lazy" decoding="async" alt="Agenda do Caio: saída no Pátio 22, entrada no Jardim 31 e hóspede na casa no Mirante 204, com o valor de cada reserva."></figure>
+          <figure class="ap-tela ap-tela--corte"><img src="assets/telas/visao-gerenciador.webp" width="360" height="450" loading="lazy" decoding="async" alt="Agenda do Caio: hoje, a saída do Rui no Pátio 22, com R$ 2.400,00 já recebidos, e a entrada do Téo no Jardim 31."></figure>
           <ul class="ap-ganhos">
             <li>Vê a agenda de entradas e saídas e o calendário</li>
             <li>Lança reserva, despesa e problema no imóvel</li>
@@ -89,7 +88,7 @@
             <h3 id="h-visao-os-dois">Quem é os dois</h3>
             <p class="ap-visao__quem">Exemplo: Lívia Rocha, que tem imóvel e cuida do imóvel de outra pessoa</p>
           </div>
-          <figure class="ap-tela ap-tela--corte"><img src="assets/telas/visao-os-dois.webp" width="360" height="450" loading="lazy" decoding="async" alt="Tela da Lívia: de um lado, dona do Varanda 15, com R$ 1.800,00 que sobraram em dezembro; do outro, quem cuida do imóvel de outra pessoa."></figure>
+          <figure class="ap-tela ap-tela--corte"><img src="assets/telas/visao-os-dois.webp" width="360" height="450" loading="lazy" decoding="async" alt="Cartão Como dona, da Lívia: R$ 1.800,00 que sobraram em dezembro, R$ 1.530,00 previstos em janeiro, o imóvel Varanda 15 e o botão Entrar como dona."></figure>
           <ul class="ap-ganhos">
             <li>Entra uma vez só para os dois lados</li>
             <li>Troca de lado quando quiser</li>
@@ -104,7 +103,7 @@
             <h3 id="h-visao-link">Dono que recebe o fechamento pelo link</h3>
             <p class="ap-visao__quem">Exemplo: Helena, sem entrar no aplicativo</p>
           </div>
-          <figure class="ap-tela ap-tela--corte"><img src="assets/telas/visao-link.webp" width="360" height="450" loading="lazy" decoding="async" alt="Fechamento aberto pelo link: repasse de dezembro de R$ 6.430,00, o andamento Enviado, Conferido e Repasse, e a conta de cada imóvel."></figure>
+          <figure class="ap-tela ap-tela--corte"><img src="assets/telas/visao-link.webp" width="360" height="450" loading="lazy" decoding="async" alt="Fechamento aberto pelo link: repasse de dezembro de R$ 6.430,00, recebido em 07/01/2027, o andamento Enviado, Conferido e Repasse e o aviso de mês encerrado."></figure>
           <ul class="ap-ganhos">
             <li>Abre o fechamento pelo link que chegou no WhatsApp</li>
             <li>Vê cada reserva e cada desconto</li>
@@ -154,7 +153,7 @@
               <h3 id="h-passo-3">As contas do mês ficam prontas.</h3>
               <p>Ninguém soma nada. No exemplo, o repasse de <span data-mes></span> para <span data-dono></span> é de <span data-repasse></span>: <span data-por-imovel></span>.</p>
             </div>
-            <figure class="ap-tela"><img src="assets/telas/passo-contas.webp" width="360" height="600" loading="lazy" decoding="async" alt="Tela do fechamento de dezembro para Helena Prado, com o repasse de R$ 6.430,00 e a lista de imóveis para conferir."></figure>
+            <figure class="ap-tela"><img src="assets/telas/passo-contas.webp" width="360" height="600" loading="lazy" decoding="async" alt="Tela do fechamento de dezembro para Helena Prado: repasse de R$ 6.430,00, o aviso Falta conferir e o pedido para conferir cada imóvel."></figure>
           </article>
           <article class="ap-passo" id="passo-4" aria-labelledby="h-passo-4">
             <div class="ap-passo__texto">

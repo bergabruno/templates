@@ -27,7 +27,7 @@
 
     var imoveis = f.imoveis.map(function (x) {
       var s = x.resumo;
-      return '<section class="folha-f__imovel"><div class="topo-valor"><h3>' + esc(x.imovel.apelido) + '</h3><span>' + CC.valor(s.repasse) + '</span></div>' + tabela(x) +
+      return '<section class="folha-f__imovel bloco"><div class="topo-valor"><h3 class="com-foto">' + U.foto(x.imovel.id, null, true) + '<span>' + esc(x.imovel.apelido) + '</span></h3><span>' + CC.valor(s.repasse) + '</span></div>' + tabela(x) +
         (x.despesas.length ? '<div class="folha-f__conta"><p class="folha-f__rotulo">Despesas pagas por ' + esc(ger.primeiro) + '</p>' + U.extrato(x.despesas.map(function (d) {
           return { rotulo: (d.descricao || d.categoria) + ', ' + CC.dataCurta(d.data), valor: d.valor, sinal: '-' };
         }), { compacto: true }) + '</div>' : '') +
@@ -43,7 +43,7 @@
       U.heroi({ rotulo: 'Seu repasse de ' + CC.mesNome(f.mes, true), valor: f.total.repasse,
         nota: f.repasseEm ? 'Recebido em ' + CC.data(f.repasseEm) + '.' : esc(ger.primeiro) + ' repassa até ' + CC.data(f.prazoRepasse) + '.' }) +
       U.trilha(f, 'link', novo) + acao + '</article>' +
-      '<section><h2>Como chegamos neste valor</h2>' + U.extratoRepasse(f.total, { total: 'Repasse para você' }) + '</section>' +
+      '<section class="bloco"><h2>Como chegamos neste valor</h2>' + U.extratoRepasse(f.total, { total: 'Repasse para você' }) + '</section>' +
       '<section class="folha-f__partes"><h2>Por imóvel e por reserva</h2>' + imoveis + '</section>' +
       (modo === 'exemplo' ? '' : '<section><h2>Comentários</h2>' + G.comentarios(f, vivo ? 'Nenhum comentário. Se tiver dúvida, escreva aqui.' : 'Os comentários abrem quando o fechamento for enviado.', novo === 'comentario') + comentar + '</section>') +
       '<p class="folha-f__convite">Quer ver todos os meses e todos os imóveis no mesmo lugar? <a href="' + CC.url('entrar.html') + '">Entrar no Conta da Casa</a></p></div>';

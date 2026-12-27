@@ -22,7 +22,8 @@
     CC.titulo(im.apelido, (anual ? 'Contrato anual' : 'Temporada') + ', ' + (ger ? 'com ' + ger.nome : 'você administra') + '.');
     CC.acoes(novo ? '' : U.seletorMes({ mes: mes, meses: meses, nota: aberto ? 'Em andamento, até ' + CC.dataCurta(CC.HOJE) : 'Mês encerrado' }));
 
-    /* 1. Resultado do mês */
+    /* 1. Foto do imóvel e resultado do mês */
+    var capa = U.temFoto(im.id) ? '<div class="capa">' + U.fotoLarga(im.id) + '</div>' : '';
     var resultado;
     if (novo) {
       resultado = U.vazio({ titulo: 'Este imóvel ainda não tem lançamentos', texto: 'Lance a primeira reserva. Ela aparece aqui, na carteira e nas contas do mês.',
@@ -100,7 +101,7 @@
     { id: 'ocorrencias' });
 
     CC.conteudo('<div class="ordenada"><div class="colunas"><div>' +
-      '<div class="ordem-1">' + resultado + '</div>' + (alertas ? '<div class="pilha ordem-2">' + alertas + '</div>' : '') +
+      '<div class="ordem-1">' + capa + resultado + '</div>' + (alertas ? '<div class="pilha ordem-2">' + alertas + '</div>' : '') +
       '<div class="ordem-3">' + entradas + '</div><div class="ordem-4">' + despesas + '</div>' +
       '</div><aside><div class="ordem-5">' + secQuem + '</div><div class="ordem-6">' + secOcorr + '</div></aside></div></div>');
   }

@@ -24,7 +24,7 @@
   var f = doRepasse && ger ? K.fechamento(K.idFechamento(mes, ger.id, eu.id)) : null;
   if (f) linhas.push(U.linha({ href: CC.url('dono/fechamento.html?id=' + f.id), titulo: 'Fechamento de ' + nomeMes + ', de ' + f.gerenciador.primeiro,
     lado: CC.valor(f.total.repasse), situacao: K.estadoTexto(f, 'dono'), larga: true }));
-  linhas.push(U.linha({ href: CC.url('dono/imovel.html?id=' + im.id + '&mes=' + mes), titulo: im.apelido + ' em ' + nomeMes,
+  linhas.push(U.linha({ href: CC.url('dono/imovel.html?id=' + im.id + '&mes=' + mes), foto: U.foto(im.id, null, true), titulo: im.apelido + ' em ' + nomeMes,
     detalhe: 'Despesas do mês: ' + CC.dinheiro(s.despesas), lado: CC.valor(s.sobrou), nota: mes === CC.mesAtual() ? 'sobrou até agora' : 'sobrou' }));
   var onde = U.secao('Onde aparece', U.lista(linhas, 'fechada'));
 

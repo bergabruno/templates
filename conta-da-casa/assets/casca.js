@@ -213,7 +213,7 @@
     corpo.insertBefore(casca, main);
     palco.appendChild(main);
     palco.appendChild(elemento('footer', 'proto' + (o.largura ? ' conteudo--' + o.largura : ''),
-      '<p class="proto__aviso">Protótipo com dados de exemplo</p><div class="proto__links">' +
+      '<p class="proto__aviso">Protótipo com dados de exemplo. As fotos também são de exemplo, não dos imóveis.</p><div class="proto__links">' +
       (o.apresentacao ? '<a href="' + CC.url('visoes.html') + '">Abrir o protótipo</a>' : '<a href="' + CC.url('index.html') + '">Sobre o projeto</a>' + (o.inicio ? '' : '<a href="' + CC.url('visoes.html') + '">Trocar visão</a>')) +
       '<button type="button" data-demo>Situação: ' + CC.estado.situacaoNome() + '</button>' +
       '<button type="button" data-recomecar>Recomeçar demonstração</button></div>'));

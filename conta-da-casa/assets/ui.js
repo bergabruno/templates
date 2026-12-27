@@ -33,6 +33,9 @@
   };
   CC.marcaSvg = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 14.2 16 5l11 9.2V27H5z"/><path d="M11.5 17.2h9M11.5 21.6h9"/></svg>';
 
+  /* Fotos de exemplo dos imóveis de exemplo (créditos em assets/fotos/CREDITOS.txt). O texto é o alt, curto. */
+  var FOTOS = { mirante: 'Varanda com vista do mar', jardim: 'Casa amarela com plantas', cais: 'Canto de sala com planta', patio: 'Pátio coberto com sofás',
+    quintal: 'Casa com quintal florido', varanda: 'Sala com varanda' };
   var MES_CURTO = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   function envolver(href, classe, dentro) {
     return href ? '<a class="' + classe + '" href="' + esc(href) + '">' + dentro + '</a>' : '<div class="' + classe + '">' + dentro + '</div>';
@@ -72,16 +75,56 @@
         '<span class="lanc__lado">' + lado + '</span>');
     },
 
-    /* linha({ href, titulo, detalhe, lado (HTML), nota, situacao: { tipo, texto, agora }, larga, recem }) : item que abre.
+    /* foto(idDoImovel, icone, muda) : miniatura do imóvel (assets/fotos/<id>.webp). Sem foto, um quadro neutro com desenho.
+       muda: true quando o nome do imóvel já está escrito ao lado (alt vazio, para o leitor de tela não repetir). */
+    temFoto: function (id) { return !!FOTOS[id]; },
+    foto: function (id, icone, muda) {
+      return FOTOS[id] ? '<img class="foto" src="' + CC.url('assets/fotos/' + id + '.webp') + '" alt="' + (muda ? '' : FOTOS[id]) + '" width="64" height="64" loading="lazy" decoding="async">'
+        : '<span class="foto" aria-hidden="true">' + CC.icone(icone || 'imoveis', 24) + '</span>';
+    },
+
+    /* fotoLarga(idDoImovel) : a foto grande do imóvel, 4 por 3 (assets/fotos/<id>-grande.webp). Sem foto, um quadro neutro com desenho. */
+    fotoLarga: function (id) {
+      return FOTOS[id] ? '<img class="foto-larga" src="' + CC.url('assets/fotos/' + id + '-grande.webp') + '" alt="' + FOTOS[id] + '" width="800" height="600" loading="lazy" decoding="async">'
+        : '<span class="foto-larga" aria-hidden="true">' + CC.icone('imoveis', 32) + '</span>';
+    },
+
+    /* cartaoImovel({ href, id, titulo, detalhe, valor (HTML), nota, previsto (texto) }) : foto larga, nome e a conta do imóvel. Vai dentro de U.fileira. */
+    cartaoImovel: function (o) {
+      return '<a class="imovel-cartao" href="' + esc(o.href) + '">' + U.fotoLarga(o.id) + '<span class="imovel-cartao__nome">' + esc(o.titulo) + '</span>' +
+        (o.detalhe ? '<span class="imovel-cartao__detalhe">' + esc(o.detalhe) + '</span>' : '') +
+        '<span class="imovel-cartao__conta"><b>' + o.valor + '</b>' + (o.nota ? ' ' + esc(o.nota) : '') + '</span>' +
+        (o.previsto ? '<span class="imovel-cartao__previsto">' + esc(o.previsto) + '</span>' : '') + '</a>';
+    },
+
+    /* fileira(['<a ...>', ...]) : cartões lado a lado. No celular desliza com o dedo e o próximo aparece na borda; com espaço, vira grade. */
+    fileira: function (itens) {
+      return '<ul class="fileira">' + itens.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>';
+    },
+
+    /* meses([{ nome, href, atual, valor (HTML), sobrou, previsto }]) : uma barra por mês que tem dado, na mesma medida.
+       Cheia é o que sobrou; listrada é o que ainda está previsto. Só recebe números já calculados por CC.contas. */
+    meses: function (itens) {
+      var maior = Math.max.apply(null, itens.map(function (m) { return Math.max(m.sobrou, 0) + Math.max(m.previsto || 0, 0); })) || 1;
+      function parte(v) { return Math.max(v, 0) / maior * 100; }
+      return '<ul class="meses">' + itens.map(function (m) {
+        return '<li><a class="meses__item" href="' + esc(m.href) + '"' + (m.atual ? ' aria-current="true"' : '') + '><span class="meses__nome">' + esc(m.nome) + '</span>' +
+          '<span class="meses__valor">' + m.valor + '</span><span class="meses__trilho" aria-hidden="true">' +
+          (m.sobrou > 0 ? '<i style="width:' + parte(m.sobrou).toFixed(2) + '%"></i>' : '') +
+          (m.previsto > 0 ? '<i class="meses__previsto" style="width:' + parte(m.previsto).toFixed(2) + '%"></i>' : '') + '</span></a></li>';
+      }).join('') + '</ul>';
+    },
+
+    /* linha({ href, titulo, detalhe, lado (HTML), nota, situacao: { tipo, texto, agora }, larga, recem, foto (HTML de U.foto) }) : item que abre.
        recem: true pinta o fundo de verde claro uma vez (item recém-salvo). */
     linha: function (l) {
       var lado = (l.lado || '') + (l.nota ? '<small>' + esc(l.nota) + '</small>' : '') + (l.situacao ? U.situacao(l.situacao.tipo, l.situacao.texto, l.situacao.agora) : '');
-      return envolver(l.href, 'linha' + (l.href ? '' : ' linha--parada') + (l.larga ? ' linha--larga' : '') + (l.recem ? ' recem' : ''),
-        '<span class="linha__corpo"><span class="linha__titulo">' + esc(l.titulo) + '</span>' + (l.detalhe ? '<span class="linha__detalhe">' + esc(l.detalhe) + '</span>' : '') + '</span>' +
+      return envolver(l.href, 'linha' + (l.href ? '' : ' linha--parada') + (l.larga ? ' linha--larga' : '') + (l.foto ? ' linha--foto' : '') + (l.recem ? ' recem' : ''),
+        (l.foto || '') + '<span class="linha__corpo"><span class="linha__titulo">' + esc(l.titulo) + '</span>' + (l.detalhe ? '<span class="linha__detalhe">' + esc(l.detalhe) + '</span>' : '') + '</span>' +
         '<span class="linha__lado">' + lado + '</span>' + (l.href ? '<span class="linha__seta">' + CC.icone('seta', 16) + '</span>' : ''));
     },
 
-    /* lista(['<a ...>', ...], 'fechada') : põe réguas entre os itens. */
+    /* lista(['<a ...>', ...], 'fechada' | 'cartoes') : divisória clara entre os itens; 'cartoes' separa por espaço, sem divisória. */
     lista: function (itens, variante) {
       return '<ul class="lista' + (variante ? ' lista--' + variante : '') + '">' + itens.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>';
     },

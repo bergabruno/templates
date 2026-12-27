@@ -16,7 +16,7 @@
       '<li><b>Lance as reservas</b><p>O app mostra na hora como o dinheiro se divide.</p></li>' +
       '<li><b>Lance despesas e ocorrências</b><p>O que você pagar é descontado do repasse.</p></li>' +
       '<li><b>Feche o mês e envie</b><p>O dono confere pelo WhatsApp, sem instalar nada.</p></li></ol>' +
-      '<p>' + G.elo('gerenciador/primeiro-acesso.html', 'Ver o passo a passo') + '</p></aside></div>');
+      '<p style="margin-top:16px">' + G.elo('gerenciador/primeiro-acesso.html', 'Ver o passo a passo') + '</p></aside></div>');
     return;
   }
 
@@ -46,15 +46,17 @@
         : '<span class="previsto">' + CC.valor(d.bruto) + '</span>' + U.situacao('previsto', r.entrada <= CC.HOJE ? 'A receber' : 'Prevista');
       href = CC.url('gerenciador/reserva.html?id=' + r.id);
     }
-    return '<a class="evento' + (recem ? ' recem' : '') + '" href="' + href + '"><span class="evento__tipo evento__tipo--' + ev.tipo + '">' + TIPOS[ev.tipo] + '</span>' +
-      '<span><span class="evento__titulo">' + esc(titulo) + '</span><span class="evento__detalhe">' + esc(detalhe) + '</span></span>' +
-      '<span class="evento__lado">' + lado + '</span></a>';
+    /* Um cartão por evento: foto do imóvel, o que acontece, quem e onde, datas, e o valor com um estado só. */
+    return '<a class="evento' + (recem ? ' recem' : '') + '" href="' + href + '">' + (ev.tipo === 'repasse' ? U.foto(null, 'fechamentos') : U.foto(ev.imovel.id)) +
+      '<span class="evento__corpo"><span class="evento__tipo evento__tipo--' + ev.tipo + '">' + TIPOS[ev.tipo] + '</span>' +
+      '<span class="evento__titulo">' + esc(titulo) + '</span><span class="evento__detalhe">' + esc(detalhe) + '</span>' +
+      '<span class="evento__lado">' + lado + '</span></span></a>';
   }
   function dia(data, eventos, hoje) {
     var falta = CC.diasEntre(CC.HOJE, data);
-    return '<section class="dia"><h3 class="dia__data"><b>' + (hoje ? 'Hoje' : CC.dataExtenso(data)) + '</b><small>' +
+    return '<section class="dia' + (hoje ? ' dia--hoje' : '') + '"><h3 class="dia__data"><b>' + (hoje ? 'Hoje' : CC.dataExtenso(data)) + '</b><small>' +
       (hoje ? CC.dataExtenso(data) : falta === 1 ? 'amanhã' : 'em ' + falta + ' dias') + '</small></h3>' +
-      (eventos.length ? U.lista(eventos.map(evento)) : '<p class="apoio" style="padding:16px 0">Nenhuma entrada ou saída hoje.</p>') + '</section>';
+      (eventos.length ? U.lista(eventos.map(evento), 'cartoes') : '<p class="apoio">Nenhuma entrada ou saída hoje.</p>') + '</section>';
   }
 
   /* Primeiro uso, convite já aceito e nenhuma reserva: o próximo passo vem antes da agenda vazia. */
