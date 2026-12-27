@@ -16,13 +16,11 @@
     <form novalidate id="form">
       <div class="coluna">
         <h1 class="titulo">Aparência</h1>
-        <p class="apoio">As cores, a letra e as fotos da sua página.</p>
 
         <!-- Celular: a prévia acompanha a rolagem, para o dono ver o efeito de cada toque. No computador largo ela vai para o lado. -->
         <div class="previa-fixa">
           <div class="vitrine"><div class="miniatura" id="mini" style="--escala:0.3;--altura:132px"></div></div>
           <div>
-            <p class="miudo">Sua página, com o que você escolher aqui.</p>
             <button type="button" class="botao botao-menor" id="ver-maior">Ver maior</button>
           </div>
         </div>
@@ -35,11 +33,11 @@
         </fieldset>
         <details class="cores" id="cada-cor">
           <summary>Escolher cada cor</summary>
-          <label class="cor"><input type="color" data-cor="primaria"><b>Cor principal</b><small>Fundo do letreiro e do botão do WhatsApp.</small></label>
-          <label class="cor"><input type="color" data-cor="destaque"><b>Cor de destaque</b><small>A faixa do letreiro e o selo de aberto.</small></label>
-          <label class="cor"><input type="color" data-cor="fundo"><b>Cor do fundo</b><small>O fundo da página.</small></label>
+          <label class="cor"><input type="color" data-cor="primaria"><b>Cor principal</b></label>
+          <label class="cor"><input type="color" data-cor="destaque"><b>Cor de destaque</b></label>
+          <label class="cor"><input type="color" data-cor="fundo"><b>Cor do fundo</b></label>
           <!-- Contraste do texto com o fundo abaixo de 4,5: avisa aqui na hora e não deixa salvar. -->
-          <label class="cor" id="cor-texto"><input type="color" data-cor="texto" aria-describedby="cor-texto-dica"><b>Cor do texto</b><small id="cor-texto-dica">As letras e as linhas da página.</small></label>
+          <label class="cor" id="cor-texto"><input type="color" data-cor="texto" aria-describedby="cor-texto-dica"><b>Cor do texto</b><small id="cor-texto-dica"></small></label>
         </details>
 
         <!-- Letra: lista fechada de cinco. O dono escolhe pelo jeito, vendo o nome dele escrito. -->
@@ -74,7 +72,6 @@
           </div>
           <p class="dica" role="status"></p>
         </div>
-        <p class="miudo" style="margin-top:16px">Vale foto PNG, JPEG ou WebP. Se ela for grande, o painel reduz sozinho.</p>
       </div>
 
       <div class="barra-salvar" id="barra">
@@ -155,7 +152,7 @@
 
     var ruim = fraco(), claro = Painel.contraste(r.tema.fundo, "#000000") > Painel.contraste(r.tema.fundo, "#ffffff");
     $("cor-texto").toggleAttribute("data-erro", ruim);
-    $("cor-texto-dica").textContent = ruim ? "Difícil de ler nesse fundo. Escolha um texto mais " + (claro ? "escuro." : "claro.") : "As letras e as linhas da página.";
+    $("cor-texto-dica").textContent = ruim ? "Difícil de ler nesse fundo. Escolha um texto mais " + (claro ? "escuro." : "claro.") : "";
 
     ["logo", "capa"].forEach(function (tipo) {
       var campo = $("foto-" + tipo), amostra = campo.querySelector(".foto-amostra"), tem = !!r[tipo];
@@ -234,7 +231,7 @@
   });
 
   $("ver-maior").addEventListener("click", function () {
-    $("maior-nota").textContent = mudou() ? "Com o que você escolheu. Ainda não está salvo." : "É assim que sua página está hoje.";
+    $("maior-nota").textContent = mudou() ? "Ainda não está salvo." : "";
     Painel.abrir($("maior"));
     // A prévia usa a largura que sobra na tela: 32 de respiro e 8 da moldura. Nunca passa do tamanho real.
     var cabe = ($("grande").closest(".folha-miolo").clientWidth - 40) / 360;

@@ -15,13 +15,11 @@
   <main class="tela" id="conteudo">
     <div class="coluna">
       <h1 class="titulo" id="titulo" tabindex="-1">Horário</h1>
-      <p class="apoio">Os dias e as horas em que você atende.</p>
       <p class="so-leitor" role="status" id="recado"></p>
 
       <!-- Vazio: um toque abre a segunda-feira já com "usar também de terça a sexta" marcado. -->
       <div class="vazio" id="vazio" hidden>
         <strong>Sua página ainda não mostra horário.</strong>
-        <p>Sem ele, o cliente não sabe se você está aberto.</p>
         <button type="button" class="botao-principal" id="cadastrar">Cadastrar horário</button>
       </div>
 
@@ -30,7 +28,6 @@
         <p class="agora">Agora a página mostra <span class="selo" id="agora"></span></p>
         <!-- De segunda a domingo, como na tabela da página. Tocar no dia abre a folha dele. -->
         <ul class="linhas linhas-fechadas" id="lista"></ul>
-        <p class="miudo" style="margin-top:12px">Toque em um dia para mudar.</p>
       </div>
     </div>
   </main>
@@ -51,11 +48,11 @@
     <div class="folha-miolo">
       <fieldset class="grupo">
         <legend class="so-leitor">Como é esse dia</legend>
-        <label class="opcao"><input type="radio" name="tipo" value="aberto"><span>Aberto<small>Com hora de abrir e de fechar.</small></span></label>
+        <label class="opcao"><input type="radio" name="tipo" value="aberto"><span>Aberto</span></label>
         <!-- Os horários só aparecem com "Aberto" marcado. O segundo horário é a volta da pausa. -->
         <div class="periodos" id="periodos" hidden></div>
         <!-- "Aberto 24 horas": o dono não digita hora nenhuma. -->
-        <label class="opcao"><input type="radio" name="tipo" value="24h"><span>Aberto 24 horas<small>O dia inteiro, sem fechar.</small></span></label>
+        <label class="opcao"><input type="radio" name="tipo" value="24h"><span>Aberto 24 horas</span></label>
         <label class="opcao"><input type="radio" name="tipo" value="fechado"><span>Fechado</span></label>
       </fieldset>
 

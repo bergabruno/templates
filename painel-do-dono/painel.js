@@ -50,8 +50,8 @@
 
   // Descrição de cada extra.
   var MODULOS = {
-    catalogo: { nome: "Cardápio ou catálogo", texto: "Seus produtos com foto e preço, na própria página." },
-    agenda: { nome: "Agenda online", texto: "O cliente marca um horário sozinho, sem precisar chamar." }
+    catalogo: { nome: "Cardápio ou catálogo" },
+    agenda: { nome: "Agenda online" }
   };
 
   var CENARIOS = [

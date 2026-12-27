@@ -16,19 +16,18 @@
     <form novalidate id="form">
       <div class="coluna">
         <h1 class="titulo">Dados da página</h1>
-        <p class="apoio">O que o cliente lê assim que abre.</p>
 
         <div class="campo" id="campo-frase">
           <label for="frase">Frase da capa</label>
-          <textarea id="frase" rows="2" aria-describedby="frase-dica"></textarea>
-          <p class="dica" id="frase-dica"><span data-texto>Fica logo abaixo do nome. Diga em uma linha o que você faz.</span></p>
+          <textarea id="frase" rows="2" placeholder="O que você faz, em uma linha" aria-describedby="frase-dica"></textarea>
+          <p class="dica" id="frase-dica"><span data-texto></span></p>
         </div>
 
         <!-- Até 60 letras. O contador avisa antes; passar do limite vira erro no lugar da dica. -->
         <div class="campo" id="campo-servicos">
           <label for="servicos">Serviços</label>
-          <input id="servicos" autocomplete="off" aria-describedby="servicos-dica">
-          <p class="dica" id="servicos-dica"><span data-texto>Uma linha curta com o que você oferece.</span><span class="conta" id="servicos-conta">0/60</span></p>
+          <input id="servicos" autocomplete="off" placeholder="Ex.: Pães · Doces · Encomendas" aria-describedby="servicos-dica">
+          <p class="dica" id="servicos-dica"><span data-texto></span><span class="conta" id="servicos-conta">0/60</span></p>
           <!-- O ponto do meio não existe no teclado do celular: este botão põe um onde o cursor está. -->
           <button type="button" class="elo" id="ponto">Separar com ·</button>
         </div>
@@ -36,18 +35,17 @@
         <div class="campo" id="campo-endereco">
           <label for="endereco">Endereço</label>
           <textarea id="endereco" rows="2" autocomplete="street-address" aria-describedby="endereco-dica"></textarea>
-          <p class="dica dica-dupla" id="endereco-dica"><span data-texto>Com ele, a página ganha o botão “Como chegar”. Se você não recebe cliente no local, deixe vazio.</span></p>
+          <p class="dica dica-dupla" id="endereco-dica"><span data-texto>Opcional. Cria o botão “Como chegar”.</span></p>
         </div>
 
         <!-- As três opções. Cada uma muda também a mensagem que o cliente manda. -->
         <fieldset class="grupo">
           <legend>Texto do botão do WhatsApp</legend>
-          <p class="miudo">A mensagem do cliente já chega escrita, e muda com a sua escolha.</p>
-          <label class="opcao"><input type="radio" name="botao" value="pedir"><span>Pedir pelo WhatsApp<small>Para quem vende. O cliente chega dizendo “quero fazer um pedido”.</small></span></label>
-          <label class="opcao"><input type="radio" name="botao" value="agendar"><span>Agendar pelo WhatsApp<small>Para quem atende com hora marcada: “quero agendar um horário”.</small></span></label>
-          <label class="opcao"><input type="radio" name="botao" value="chamar"><span>Chamar no WhatsApp<small>Para os outros casos: “quero mais informações”.</small></span></label>
+          <label class="opcao"><input type="radio" name="botao" value="pedir"><span>Pedir pelo WhatsApp</span></label>
+          <label class="opcao"><input type="radio" name="botao" value="agendar"><span>Agendar pelo WhatsApp</span></label>
+          <label class="opcao"><input type="radio" name="botao" value="chamar"><span>Chamar no WhatsApp</span></label>
           <div class="nota" id="sem-whatsapp" hidden>
-            Sua página ainda não tem WhatsApp. O botão só aparece depois que você puser o número.
+            Sua página ainda não tem WhatsApp.
             <a class="elo" href="links.html?abrir=whatsapp" data-ir="links.html?abrir=whatsapp">Pôr meu WhatsApp</a>
           </div>
         </fieldset>
