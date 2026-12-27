@@ -1,0 +1,243 @@
+/* Estilos da prévia da página do cliente, com o prefixo "pg-" nas classes para não brigar com as classes do painel. */
+/* Um esqueleto só para todas as lojas: aqui não entra cor nem fonte, só as variáveis do tema (page.pg-tsx). */
+.pg-pagina {
+  min-height: 100dvh;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+.pg-pagina h1,
+.pg-pagina h2 {
+  font-family: var(--fonte-titulos);
+  font-weight: var(--peso-dos-titulos);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.pg-pagina h2 {
+  margin: 36px 0 12px;
+  font-size: 22px;
+}
+.pg-pagina a:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 3px;
+}
+.pg-coluna {
+  max-width: 512px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.pg-foto {
+  position: relative;
+  height: clamp(140px, 22vw, 260px);
+}
+.pg-foto img {
+  object-fit: cover;
+}
+.pg-letreiro {
+  padding: 20px 0 24px;
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+  border-bottom: 8px solid var(--destaque);
+}
+.pg-letreiro h1 {
+  font-size: var(--corpo-do-nome);
+}
+.pg-letreiro h1 + p {
+  margin-top: 6px;
+}
+.pg-letreiro .pg-servicos {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+/* Logo de fundo branco vira um selo redondo, e não uma caixa solta. 78 px é o maior quadrado
+   que cabe no círculo sem perder os cantos.
+   Largura e altura automáticas: foto que não carrega fica com tamanho zero, sem o ícone de imagem quebrada. */
+.pg-logo {
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 16px;
+  background: #fff;
+  border: 4px solid var(--destaque);
+  border-radius: 50%;
+}
+.pg-logo img {
+  width: auto;
+  height: auto;
+  max-width: 78px;
+  max-height: 78px;
+  object-fit: contain;
+}
+.pg-foto + .pg-letreiro .pg-logo {
+  position: relative;
+  margin-top: -80px;
+}
+.pg-selo {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 2px 8px;
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+/* Guarda o lugar até o navegador saber a hora, para a página não pular. */
+.pg-selo[data-pronto="false"] {
+  visibility: hidden;
+}
+
+.pg-whatsapp,
+.pg-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  padding: 4px 12px;
+  /* Cor que sempre aparece no fundo da página: a principal ou, se ela some nele, a do texto (cores.pg-ts). */
+  border: 2px solid var(--borda);
+  border-radius: 8px;
+  font-weight: 700;
+  text-align: center;
+}
+.pg-whatsapp {
+  min-height: 56px;
+  margin-top: 16px;
+  background: var(--primaria);
+  color: var(--sobre-primaria);
+  font-size: 18px;
+  box-shadow: 0 4px 0 var(--texto);
+}
+.pg-whatsapp:active {
+  transform: translateY(4px);
+  /* Mesma cor, sem deslocamento: na transição a base encolhe em vez de desbotar. */
+  box-shadow: 0 0 0 var(--texto);
+}
+.pg-coluna > .pg-whatsapp + * {
+  margin-top: 14px;
+}
+.pg-botao {
+  min-height: 48px;
+  /* Nome longo quebra em vez de ser cortado, com respiro até a borda. */
+  padding-block: 8px;
+  overflow-wrap: anywhere;
+}
+.pg-botao:active {
+  transform: scale(0.96);
+}
+.pg-redes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+/* Zoom de 200% no celular: dois nomes lado a lado não cabem. O limite serve às 5 fontes (a Poppins pede 242 px). */
+@media (max-width: 18em) {
+  .pg-redes {
+    grid-template-columns: 1fr;
+  }
+}
+.pg-redes .pg-botao {
+  margin-top: 0;
+}
+.pg-redes .pg-botao:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.pg-lista li {
+  border-bottom: 1px solid var(--texto);
+}
+.pg-lista a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  font-weight: 700;
+}
+/* Seta de enfeite, para a linha parecer tocável: o leitor de tela lê só o nome do app. */
+.pg-lista a::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 2px;
+  border: solid var(--texto);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.pg-mapas {
+  display: flex;
+  gap: 24px;
+}
+.pg-mapas a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* O fundo do toque passa 8 px do texto, que continua alinhado à coluna. */
+.pg-lista a,
+.pg-mapas a {
+  margin-inline: -8px;
+  padding-inline: 8px;
+  border-radius: 8px;
+}
+.pg-botao:active,
+.pg-lista a:active,
+.pg-mapas a:active {
+  background-color: color-mix(in srgb, var(--texto) 12%, transparent);
+}
+/* Só com mouse: no toque, o hover ficava preso no último botão tocado.
+   Vem depois do :active para o clique manter o botão preenchido. */
+@media (hover: hover) {
+  .pg-botao:hover {
+    background: var(--primaria);
+    color: var(--sobre-primaria);
+  }
+  .pg-lista a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+/* Quem pede menos movimento vê os mesmos estados, sem transição. */
+@media (prefers-reduced-motion: no-preference) {
+  .pg-whatsapp,
+  .pg-botao {
+    transition:
+      transform 150ms ease-out,
+      box-shadow 150ms ease-out;
+  }
+}
+.pg-horario {
+  width: 100%;
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.pg-horario caption {
+  padding-bottom: 4px;
+  font-weight: 700;
+  text-align: left;
+}
+.pg-horario th {
+  padding: 4px 0;
+  font-weight: 400;
+  text-align: left;
+}
+.pg-horario td {
+  text-align: right;
+}
+/* Com pausa, a linha quebra entre os períodos. Um que não caiba, com o zoom em 200%, ainda quebra dentro dele. */
+.pg-horario td span {
+  display: inline-block;
+}
+.pg-rodape {
+  margin-top: 40px;
+  padding-bottom: 32px;
+  font-size: 14px;
+}

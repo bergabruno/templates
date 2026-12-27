@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Horário (protótipo)</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="pagina.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<div class="painel" data-tela="horario" data-previa>
+  <main class="tela" id="conteudo">
+    <div class="coluna">
+      <h1 class="titulo" id="titulo" tabindex="-1">Horário</h1>
+      <p class="apoio">Os dias e as horas em que você atende.</p>
+      <p class="so-leitor" role="status" id="recado"></p>
+
+      <!-- Vazio: um toque abre a segunda-feira já com "usar também de terça a sexta" marcado. -->
+      <div class="vazio" id="vazio" hidden>
+        <strong>Sua página ainda não mostra horário.</strong>
+        <p>Sem ele, o cliente não sabe se você está aberto.</p>
+        <button type="button" class="botao-principal" id="cadastrar">Cadastrar horário</button>
+      </div>
+
+      <div id="semana">
+        <!-- O selo que o cliente vê neste momento: o dono confere se o horário está certo sem abrir a página. -->
+        <p class="agora">Agora a página mostra <span class="selo" id="agora"></span></p>
+        <!-- De segunda a domingo, como na tabela da página. Tocar no dia abre a folha dele. -->
+        <ul class="linhas linhas-fechadas" id="lista"></ul>
+        <p class="miudo" style="margin-top:12px">Toque em um dia para mudar.</p>
+      </div>
+    </div>
+  </main>
+
+  <aside class="ao-lado" aria-label="Sua página agora">
+    <p class="miudo">Sua página agora</p>
+    <div class="vitrine"><div class="miniatura" id="previa" data-mostrar="fim"></div></div>
+  </aside>
+</div>
+
+<!-- A folha de um dia. -->
+<dialog class="folha" id="folha" aria-labelledby="folha-titulo">
+  <form novalidate id="form">
+    <div class="folha-topo">
+      <h2 id="folha-titulo" tabindex="-1"></h2>
+      <button type="button" class="elo" data-fechar>Fechar</button>
+    </div>
+    <div class="folha-miolo">
+      <fieldset class="grupo">
+        <legend class="so-leitor">Como é esse dia</legend>
+        <label class="opcao"><input type="radio" name="tipo" value="aberto"><span>Aberto<small>Com hora de abrir e de fechar.</small></span></label>
+        <!-- Os horários só aparecem com "Aberto" marcado. O segundo horário é a volta da pausa. -->
+        <div class="periodos" id="periodos" hidden></div>
+        <!-- "Aberto 24 horas": o dono não digita hora nenhuma. -->
+        <label class="opcao"><input type="radio" name="tipo" value="24h"><span>Aberto 24 horas<small>O dia inteiro, sem fechar.</small></span></label>
+        <label class="opcao"><input type="radio" name="tipo" value="fechado"><span>Fechado</span></label>
+      </fieldset>
+
+      <!-- Poupa repetir o mesmo horário dia por dia. -->
+      <fieldset class="grupo">
+        <legend>Repetir em outros dias</legend>
+        <div class="dias" id="copias"></div>
+      </fieldset>
+    </div>
+    <!-- Erro de horário (hora faltando, horas iguais, horários que se cruzam) aparece aqui, no lugar fixo do recado. -->
+    <div class="barra-salvar" id="folha-barra">
+      <p class="recado" role="status"></p>
+      <button class="botao-principal" type="submit">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="painel.js"></script>
+<script>
+  var d = Painel.montar(), DIAS = Painel.DIAS;
+  var $ = function (id) { return document.getElementById(id); };
+  var folha = $("folha"), b = Painel.barra($("folha-barra")), recado = $("recado");
+  var radios = [].slice.call(document.querySelectorAll('input[name="tipo"]'));
+  var dia = 1, rasc = null, pronto = null, inicial = "", vez = 0, foco = "";
+  var copia = function (x) { return JSON.parse(JSON.stringify(x)); };
+
+  function desenhar() {
+    $("vazio").hidden = !!d.horario;
+    $("semana").hidden = !d.horario;
+    if (d.horario) {
+      var agora = Painel.agoraNaPagina(d.horario, new Date());
+      $("agora").textContent = agora.texto;
+      $("agora").className = "selo " + (agora.aberto ? "selo-certo" : "selo-apagado");
+      $("lista").innerHTML = Painel.SEMANA.map(function (i) {
+        var h = Painel.horas(d.horario[i]);
+        var partes = (h || "Fechado").split(/(?<=,) | (?=e )/).map(function (p) { return "<span>" + p + "</span>"; }).join(" ");
+        return '<li><button type="button" class="linha linha-dia" data-dia="' + i + '"' + (h ? "" : " data-fechado") + ">" +
+          '<span class="linha-nome">' + DIAS[i] + '</span><span class="linha-valor">' + partes + '</span><span class="linha-fim"></span></button></li>';
+      }).join("");
+    }
+    Painel.previa($("previa"), d);
+  }
+
+  function desenharPeriodos() {
+    $("periodos").hidden = rasc.tipo !== "aberto";
+    $("periodos").innerHTML = rasc.periodos.map(function (p, i) {
+      return '<div class="periodo">' +
+        '<div class="campo"><label for="abre-' + i + '">' + (i ? "Reabre às" : "Abre às") + '</label><input type="time" id="abre-' + i + '" data-i="' + i + '" data-lado="abre" value="' + p.abre + '"></div>' +
+        '<div class="campo"><label for="fecha-' + i + '">Fecha às</label><input type="time" id="fecha-' + i + '" data-i="' + i + '" data-lado="fecha" value="' + p.fecha + '"></div>' +
+        '<p class="dica" id="aviso-' + i + '"></p>' +
+        (i ? '<button type="button" class="elo elo-perigo" data-tirar="' + i + '">Tirar este horário</button>' : "") +
+        "</div>";
+    }).join("") + '<button type="button" class="elo" id="mais">' + (rasc.periodos.length > 1 ? "Adicionar outro horário" : "Tem pausa? Adicionar outro horário") + "</button>";
+    avisos();
+  }
+  // Fecha antes de abrir quer dizer que vira a noite: o painel diz isso, em vez de recusar.
+  function avisos() {
+    rasc.periodos.forEach(function (p, i) {
+      $("aviso-" + i).textContent = p.abre && p.fecha && p.fecha < p.abre ? "Fecha às " + Painel.hora(p.fecha) + " do dia seguinte." : "";
+    });
+  }
+  function marcados() {
+    return [].slice.call(document.querySelectorAll("#copias input:checked")).map(function (c) { return +c.value; });
+  }
+  function retrato() {
+    return JSON.stringify([rasc.tipo, rasc.tipo === "aberto" ? rasc.periodos : 0, marcados()]);
+  }
+  function pintarBarra() {
+    var mudou = folha.mudou();
+    b.estado(mudou ? "mudou" : "limpo", mudou ? "Falta salvar." : "");
+  }
+  function limparErros() {
+    [].forEach.call(document.querySelectorAll("#periodos [data-erro]"), function (c) { delete c.dataset.erro; });
+  }
+  function errar(i) {
+    var campos = document.querySelectorAll("#periodos .periodo")[i].querySelectorAll(".campo");
+    [].forEach.call(campos, function (c) { c.dataset.erro = ""; });
+    campos[0].querySelector("input").focus();
+  }
+
+  function abrir(qual, copiarPara) {
+    dia = qual;
+    vez += 1;
+    rasc = d.horario ? copia(d.horario[dia]) : { tipo: "aberto", periodos: [] };
+    // Ponto de partida para quem marca "Aberto": o horário comercial mais comum. O dono confere e muda.
+    if (!rasc.periodos.length) rasc.periodos = [{ abre: "08:00", fecha: "18:00" }];
+    $("folha-titulo").textContent = DIAS[dia];
+    radios.forEach(function (r) { r.checked = r.value === rasc.tipo; });
+    desenharPeriodos();
+    $("copias").innerHTML = Painel.SEMANA.filter(function (i) { return i !== dia; }).map(function (i) {
+      return '<label><input type="checkbox" value="' + i + '"' + (copiarPara.indexOf(i) >= 0 ? " checked" : "") + '><span aria-hidden="true">' +
+        Painel.CURTOS[i] + '</span><span class="so-leitor">' + DIAS[i] + "</span></label>";
+    }).join("");
+    // Sem horário cadastrado, a folha já nasce com algo para salvar.
+    inicial = d.horario ? retrato() : "";
+    pintarBarra();
+    Painel.abrir(folha);
+    $("folha-titulo").focus();
+  }
+
+  function conferir() {
+    limparErros();
+    if (rasc.tipo === "aberto") {
+      for (var i = 0; i < rasc.periodos.length; i++) {
+        var p = rasc.periodos[i];
+        if (!p.abre || !p.fecha) {
+          errar(i);
+          return "Falta a hora. Preencha quando abre e quando fecha.";
+        }
+        if (p.abre === p.fecha) {
+          errar(i);
+          return "Abre e fecha na mesma hora. Acerte ou marque Aberto 24 horas.";
+        }
+      }
+    }
+    var valor = { tipo: rasc.tipo, periodos: rasc.tipo === "aberto" ? copia(rasc.periodos).sort(function (x, y) { return x.abre < y.abre ? -1 : 1; }) : [] };
+    var novo = d.horario ? copia(d.horario) : DIAS.map(function () { return { tipo: "fechado", periodos: [] }; });
+    [dia].concat(marcados()).forEach(function (i) { novo[i] = copia(valor); });
+    var cruza = Painel.cruzamento(novo);
+    if (cruza) {
+      if (rasc.tipo === "aberto") errar(rasc.periodos.length - 1);
+      return cruza;
+    }
+    pronto = novo;
+    return "";
+  }
+
+  folha.mudou = function () { return retrato() !== inicial; };
+  folha.salvar = function () {
+    var minhaVez = vez;
+    return Painel.enviar(b, conferir, function (dd) { dd.horario = pronto; }).then(function (novo) {
+      d = novo;
+      inicial = retrato();
+      foco = String(dia);
+      desenhar();
+      Painel.refrescar();
+      recado.textContent = "Horário salvo. Já aparece na sua página.";
+      setTimeout(function () { if (minhaVez === vez && folha.open) folha.close(); }, 700);
+    });
+  };
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    folha.salvar().catch(function () {});
+  });
+  $("form").addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.name === "tipo") {
+      rasc.tipo = t.value;
+      $("periodos").hidden = rasc.tipo !== "aberto";
+    }
+    if (t.dataset.lado) {
+      rasc.periodos[+t.dataset.i][t.dataset.lado] = t.value;
+      avisos();
+    }
+    limparErros();
+    pintarBarra();
+  });
+  $("form").addEventListener("click", function (e) {
+    if (e.target.id === "mais") {
+      rasc.periodos.push({ abre: "", fecha: "" });
+      desenharPeriodos();
+      $("abre-" + (rasc.periodos.length - 1)).focus();
+      pintarBarra();
+    }
+    if (e.target.dataset.tirar) {
+      rasc.periodos.splice(+e.target.dataset.tirar, 1);
+      desenharPeriodos();
+      $("mais").focus();
+      pintarBarra();
+    }
+  });
+
+  folha.addEventListener("close", function () {
+    if (!foco) return;
+    var alvo = document.querySelector('.linha[data-dia="' + foco + '"]') || $("titulo");
+    foco = "";
+    alvo.focus();
+  });
+  document.addEventListener("click", function (e) {
+    var linha = e.target.closest("[data-dia]");
+    if (linha) abrir(+linha.dataset.dia, []);
+  });
+  // Primeiro cadastro: segunda, já valendo para terça a sexta. Sábado e domingo ficam "Fechado" até o dono mudar.
+  $("cadastrar").addEventListener("click", function () { abrir(1, [2, 3, 4, 5]); });
+
+  desenhar();
+</script>
+</body>
+</html>

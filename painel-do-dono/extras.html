@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Extras (protótipo)</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<!-- "Extras" é o nome que o dono lê para os plugins. Ele vê quais tem; não liga nem desliga. -->
+<div class="painel" data-tela="extras">
+  <main class="tela" id="conteudo">
+    <div class="coluna">
+      <h1 class="titulo">Extras</h1>
+      <p class="apoio">Recursos a mais que a equipe da Vitrine Digital liga na sua página.</p>
+
+      <!-- Vazio: diz por que está vazio e o que acontece depois. Não há ação: quem liga é a equipe. -->
+      <div class="vazio" id="vazio" hidden>
+        <strong>Nenhum extra ligado.</strong>
+        <p>Sua página funciona completa sem eles. Quando a equipe ligar um, ele aparece aqui.</p>
+      </div>
+
+      <!-- Só os ligados aparecem. Linha parada: sem seta e sem resposta ao toque, porque não abre nada. -->
+      <div id="tem" hidden>
+        <ul class="linhas linhas-fechadas" id="lista" style="margin-top:20px"></ul>
+        <p class="nota">Quem liga e desliga os extras é a equipe. Aqui você só confere o que tem.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="painel.js"></script>
+<script>
+  var d = Painel.montar(), MODULOS = Painel.MODULOS;
+  var ligados = d.modulos.filter(function (m) { return MODULOS[m]; });
+  document.getElementById("vazio").hidden = ligados.length > 0;
+  document.getElementById("tem").hidden = !ligados.length;
+  document.getElementById("lista").innerHTML = ligados.map(function (m) {
+    return '<li><div class="linha linha-parada"><span><span class="linha-nome">' + MODULOS[m].nome + '</span><span class="linha-valor">' + MODULOS[m].texto + "</span></span>" +
+      '<span class="linha-fim"><span class="selo selo-certo">Ligado</span></span></div></li>';
+  }).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aparência (protótipo)</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="pagina.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<div class="painel" data-tela="aparencia" data-previa>
+  <main class="tela" id="conteudo">
+    <form novalidate id="form">
+      <div class="coluna">
+        <h1 class="titulo">Aparência</h1>
+        <p class="apoio">As cores, a letra e as fotos da sua página.</p>
+
+        <!-- Celular: a prévia acompanha a rolagem, para o dono ver o efeito de cada toque. No computador largo ela vai para o lado. -->
+        <div class="previa-fixa">
+          <div class="vitrine"><div class="miniatura" id="mini" style="--escala:0.3;--altura:132px"></div></div>
+          <div>
+            <p class="miudo">Sua página, com o que você escolher aqui.</p>
+            <button type="button" class="botao botao-menor" id="ver-maior">Ver maior</button>
+          </div>
+        </div>
+
+        <!-- Cores: primeiro as combinações prontas (um toque). Cor por cor fica guardado para quem quiser. -->
+        <h2 id="cores-titulo">Cores</h2>
+        <fieldset>
+          <legend class="so-leitor">Combinações prontas</legend>
+          <div class="combinacoes" id="combinacoes"></div>
+        </fieldset>
+        <details class="cores" id="cada-cor">
+          <summary>Escolher cada cor</summary>
+          <label class="cor"><input type="color" data-cor="primaria"><b>Cor principal</b><small>Fundo do letreiro e do botão do WhatsApp.</small></label>
+          <label class="cor"><input type="color" data-cor="destaque"><b>Cor de destaque</b><small>A faixa do letreiro e o selo de aberto.</small></label>
+          <label class="cor"><input type="color" data-cor="fundo"><b>Cor do fundo</b><small>O fundo da página.</small></label>
+          <!-- Contraste do texto com o fundo abaixo de 4,5: avisa aqui na hora e não deixa salvar. -->
+          <label class="cor" id="cor-texto"><input type="color" data-cor="texto" aria-describedby="cor-texto-dica"><b>Cor do texto</b><small id="cor-texto-dica">As letras e as linhas da página.</small></label>
+        </details>
+
+        <!-- Letra: lista fechada de cinco. O dono escolhe pelo jeito, vendo o nome dele escrito. -->
+        <h2>Letra</h2>
+        <fieldset>
+          <legend class="so-leitor">Letra do nome e dos títulos</legend>
+          <div class="letras" id="titulos"></div>
+        </fieldset>
+        <details class="mais">
+          <summary>Mudar também a letra dos textos</summary>
+          <fieldset>
+            <legend class="so-leitor">Letra dos textos</legend>
+            <div class="letras" id="corpo"></div>
+          </fieldset>
+        </details>
+
+        <!-- Fotos: o painel reduz a foto no aparelho antes de enviar. Só formato errado é recusado, com o motivo. -->
+        <h2>Fotos</h2>
+        <div class="foto-campo" id="foto-logo">
+          <span class="foto-amostra" data-tipo="logo"></span>
+          <div class="foto-acoes">
+            <label class="botao botao-menor"><input type="file" class="so-leitor" accept="image/png,image/jpeg,image/webp" data-foto="logo"><span></span></label>
+            <button type="button" class="elo" data-tirar="logo">Tirar</button>
+          </div>
+          <p class="dica" role="status"></p>
+        </div>
+        <div class="foto-campo" id="foto-capa">
+          <span class="foto-amostra" data-tipo="capa"></span>
+          <div class="foto-acoes">
+            <label class="botao botao-menor"><input type="file" class="so-leitor" accept="image/png,image/jpeg,image/webp" data-foto="capa"><span></span></label>
+            <button type="button" class="elo" data-tirar="capa">Tirar</button>
+          </div>
+          <p class="dica" role="status"></p>
+        </div>
+        <p class="miudo" style="margin-top:16px">Vale foto PNG, JPEG ou WebP. Se ela for grande, o painel reduz sozinho.</p>
+      </div>
+
+      <div class="barra-salvar" id="barra">
+        <div class="coluna">
+          <p class="recado" role="status"></p>
+          <button class="botao-principal" type="submit">Salvar</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <aside class="ao-lado" aria-label="Como vai ficar">
+    <p class="miudo">Como vai ficar</p>
+    <div class="vitrine"><div class="miniatura" id="lado"></div></div>
+  </aside>
+</div>
+
+<!-- "Ver maior": a mesma prévia, do tamanho da tela do celular. -->
+<dialog class="folha folha-previa" id="maior" aria-labelledby="maior-titulo">
+  <div class="folha-forma">
+    <div class="folha-topo">
+      <h2 id="maior-titulo" tabindex="-1">Como vai ficar</h2>
+      <button type="button" class="elo" data-fechar>Fechar</button>
+    </div>
+    <div class="folha-miolo">
+      <p class="miudo" id="maior-nota" style="margin-top:12px"></p>
+      <div class="vitrine"><div class="miniatura" id="grande" style="--escala:0.85"></div></div>
+    </div>
+  </div>
+</dialog>
+
+<script src="painel.js"></script>
+<script>
+  var d = Painel.montar(), esc = Painel.esc, FONTES = Painel.FONTES, COMBINACOES = Painel.COMBINACOES;
+  var $ = function (id) { return document.getElementById(id); };
+  var todos = function (seletor) { return [].slice.call(document.querySelectorAll(seletor)); };
+  var b = Painel.barra($("barra"));
+  var CORES = ["primaria", "destaque", "fundo", "texto"];
+  // O rascunho: o que o dono escolheu e ainda não salvou.
+  var r = { tema: JSON.parse(JSON.stringify(d.tema)), logo: d.logo, capa: d.capa };
+
+  $("combinacoes").innerHTML = COMBINACOES.map(function (c, i) {
+    var v = Painel.varsDoTema(Object.assign({}, d.tema, c));
+    return '<label class="amostra"><input type="radio" name="combinacao" value="' + i + '">' +
+      '<span class="amostra-letreiro" style="background:' + c.fundo + ";color:" + c.texto + '">' +
+      '<b style="background:' + c.primaria + ";color:" + v["--sobre-primaria"] + ";border-color:" + c.destaque + '">' + esc(d.nome) + "</b><i>Texto da página</i></span>" +
+      '<span class="amostra-nome">' + c.nome + "</span></label>";
+  }).join("");
+  function letras(grupo, lista, texto, classe) {
+    $(grupo).innerHTML = lista.map(function (f) {
+      return '<label class="amostra"><input type="radio" name="' + grupo + '" value="' + f + '">' +
+        '<span class="amostra-letra ' + classe + '" style="font-family:\'' + f + "', system-ui, sans-serif;font-weight:" + (classe ? 400 : FONTES[f].peso) + '">' + esc(texto) + "</span>" +
+        '<span class="amostra-nome">' + FONTES[f].jeito + "</span></label>";
+    }).join("");
+  }
+  letras("titulos", Object.keys(FONTES), d.nome, "");
+  // A letra "Forte" é só de título: em texto corrido ela cansa, então não entra nesta lista.
+  letras("corpo", Object.keys(FONTES).filter(function (f) { return !FONTES[f].soTitulo; }), "Aberto até as 19h.", "amostra-texto");
+
+  function mudou() {
+    return JSON.stringify(r) !== JSON.stringify({ tema: d.tema, logo: d.logo, capa: d.capa });
+  }
+  function fraco() {
+    return Painel.contraste(r.tema.texto, r.tema.fundo) < 4.5;
+  }
+  function pintar() {
+    var comRascunho = Object.assign({}, d, r);
+    [$("mini"), $("lado"), $("grande")].forEach(function (el) { Painel.previa(el, comRascunho); });
+
+    var qual = -1;
+    COMBINACOES.forEach(function (c, i) {
+      if (CORES.every(function (k) { return c[k] === r.tema[k]; })) qual = i;
+    });
+    todos('input[name="combinacao"]').forEach(function (x, i) { x.checked = i === qual; });
+    todos("[data-cor]").forEach(function (x) { x.value = r.tema[x.dataset.cor]; });
+    todos('input[name="titulos"]').forEach(function (x) { x.checked = x.value === r.tema.titulos; });
+    todos('input[name="corpo"]').forEach(function (x) { x.checked = x.value === r.tema.corpo; });
+
+    var ruim = fraco(), claro = Painel.contraste(r.tema.fundo, "#000000") > Painel.contraste(r.tema.fundo, "#ffffff");
+    $("cor-texto").toggleAttribute("data-erro", ruim);
+    $("cor-texto-dica").textContent = ruim ? "Difícil de ler nesse fundo. Escolha um texto mais " + (claro ? "escuro." : "claro.") : "As letras e as linhas da página.";
+
+    ["logo", "capa"].forEach(function (tipo) {
+      var campo = $("foto-" + tipo), amostra = campo.querySelector(".foto-amostra"), tem = !!r[tipo];
+      amostra.innerHTML = tem ? '<img src="' + esc(r[tipo]) + '" alt="">' : "Sem " + tipo;
+      amostra.toggleAttribute("data-vazia", !tem);
+      campo.querySelector("label span").textContent = (tem ? "Trocar " : "Enviar ") + tipo;
+      campo.querySelector("[data-tirar]").hidden = !tem;
+    });
+  }
+  function mexeu() {
+    pintar();
+    b.estado(mudou() ? "mudou" : "limpo");
+  }
+
+  $("form").addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.name === "combinacao") CORES.forEach(function (k) { r.tema[k] = COMBINACOES[+t.value][k]; });
+    else if (t.dataset.cor) r.tema[t.dataset.cor] = t.value;
+    else if (t.name === "titulos" || t.name === "corpo") r.tema[t.name] = t.value;
+    else return;
+    mexeu();
+  });
+
+  document.addEventListener("change", function (e) {
+    var tipo = e.target.dataset.foto, arquivo = tipo && e.target.files[0];
+    if (!arquivo) return;
+    var dica = $("foto-" + tipo).querySelector(".dica");
+    delete dica.dataset.erro;
+    dica.textContent = "Preparando a foto…";
+    Painel.foto(arquivo, tipo).then(function (f) {
+      r[tipo] = f.url;
+      dica.textContent = f.reduzida ? "O painel reduziu a foto. Falta salvar." : "Foto pronta. Falta salvar.";
+      mexeu();
+    }, function (motivo) {
+      dica.dataset.erro = "";
+      dica.textContent = motivo;
+    });
+    e.target.value = "";
+  });
+  document.addEventListener("click", function (e) {
+    var tipo = e.target.dataset.tirar;
+    if (!tipo) return;
+    r[tipo] = null;
+    var dica = $("foto-" + tipo).querySelector(".dica");
+    delete dica.dataset.erro;
+    dica.textContent = d[tipo] ? "Vai sair da página. Falta salvar." : "";
+    mexeu();
+    $("foto-" + tipo).querySelector("input").focus();
+  });
+
+  Painel.mudou = mudou;
+  Painel.salvar = function () {
+    if (!mudou() && b.agora() !== "erro") {
+      b.estado("limpo", "Nada para salvar: você não mudou nada.");
+      return Promise.resolve();
+    }
+    return Painel.enviar(b, function () {
+      if (!fraco()) return "";
+      $("cada-cor").open = true;
+      document.querySelector('[data-cor="texto"]').focus();
+      return "O texto fica difícil de ler nesse fundo. Troque uma das duas cores.";
+    }, function (dd) {
+      dd.tema = JSON.parse(JSON.stringify(r.tema));
+      dd.logo = r.logo;
+      dd.capa = r.capa;
+    }).then(function (novo) {
+      d = novo;
+      // Salvou: a fachada e o botão principal do painel passam a vestir as cores novas.
+      Painel.refrescar();
+      todos(".foto-campo .dica").forEach(function (x) { x.textContent = ""; });
+    });
+  };
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    Painel.salvar().catch(function () {});
+  });
+
+  $("ver-maior").addEventListener("click", function () {
+    $("maior-nota").textContent = mudou() ? "Com o que você escolheu. Ainda não está salvo." : "É assim que sua página está hoje.";
+    Painel.abrir($("maior"));
+    // A prévia usa a largura que sobra na tela: 32 de respiro e 8 da moldura. Nunca passa do tamanho real.
+    var cabe = ($("grande").closest(".folha-miolo").clientWidth - 40) / 360;
+    $("grande").style.setProperty("--escala", Math.min(1, Math.max(0.6, cabe)).toFixed(3));
+    $("maior-titulo").focus();
+  });
+
+  // Quem chega com cores escolhidas à mão já encontra o "cor por cor" aberto.
+  pintar();
+  if (!document.querySelector('input[name="combinacao"]:checked')) $("cada-cor").open = true;
+</script>
+</body>
+</html>

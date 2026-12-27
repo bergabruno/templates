@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Links (protótipo)</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="pagina.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<div class="painel" data-tela="links" data-previa>
+  <main class="tela" id="conteudo">
+    <div class="coluna">
+      <h1 class="titulo" id="titulo" tabindex="-1">Links</h1>
+      <p class="apoio">Os botões que levam o cliente até você.</p>
+      <p class="so-leitor" role="status" id="recado"></p>
+
+      <!-- Vazio: diz o que falta e dá o primeiro passo. -->
+      <div class="vazio" id="vazio" hidden>
+        <strong>Sua página ainda não tem links.</strong>
+        <p>Comece pelo WhatsApp: ele vira o botão principal da página.</p>
+        <button type="button" class="botao-principal" data-abrir="whatsapp">Pôr meu WhatsApp</button>
+      </div>
+
+      <!-- 1. O que já está na página, na ordem em que o cliente vê. Tocar abre a folha de edição. -->
+      <section id="tem" aria-labelledby="tem-titulo">
+        <h2 id="tem-titulo">Na sua página</h2>
+        <p class="miudo">Na ordem em que o cliente vê. Toque em um para mudar.</p>
+        <ul class="linhas linhas-fechadas" id="lista"></ul>
+      </section>
+
+      <!-- 2. O que ainda dá para pôr. Cada tipo aparece aqui só enquanto não está na página. -->
+      <section aria-labelledby="mais-titulo">
+        <h2 id="mais-titulo">Adicionar</h2>
+        <ul class="linhas" id="adicionar"></ul>
+        <!-- Limite de 4 links com nome: a linha "Outro link" dá lugar à explicação, em vez de sumir. -->
+        <div class="nota" id="limite" hidden>
+          <strong>Outro link: você já usa os 4.</strong>
+          Seus links com nome são <span id="limite-nomes"></span>. Os desligados também contam. Para pôr outro, remova um deles.
+          <p class="miudo">São só 4 porque botões demais empurram o horário e o endereço para o fim da página.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="ao-lado" aria-label="Sua página agora">
+    <p class="miudo">Sua página agora</p>
+    <div class="vitrine"><div class="miniatura" id="previa"></div></div>
+  </aside>
+</div>
+
+<!-- A folha: edita um link só. Tela cheia no celular, caixa no computador. O "voltar" do celular fecha. -->
+<dialog class="folha" id="folha" aria-labelledby="folha-titulo">
+  <form novalidate id="form">
+    <div class="folha-topo">
+      <h2 id="folha-titulo" tabindex="-1"></h2>
+      <button type="button" class="elo" data-fechar>Fechar</button>
+    </div>
+    <div class="folha-miolo">
+      <div class="campo" id="campo-numero">
+        <label for="numero">Número do WhatsApp, com DDD</label>
+        <input id="numero" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="numero-dica">
+        <p class="dica dica-dupla" id="numero-dica"><span data-texto>É para esse número que o cliente manda mensagem.</span></p>
+      </div>
+      <div class="campo" id="campo-nome">
+        <label for="nome">Nome do botão</label>
+        <input id="nome" autocomplete="off" aria-describedby="nome-dica">
+        <p class="dica" id="nome-dica"><span data-texto>É o que o cliente lê. Ex.: Cardápio</span><span class="conta" id="nome-conta">0/30</span></p>
+      </div>
+      <div class="campo" id="campo-endereco">
+        <label for="endereco" id="endereco-rotulo">Endereço</label>
+        <input id="endereco" type="url" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="endereco-dica">
+        <p class="dica dica-dupla" id="endereco-dica"><span data-texto></span></p>
+      </div>
+      <fieldset class="grupo" id="campo-ligado">
+        <legend class="so-leitor">Mostrar ou esconder</legend>
+        <label class="opcao"><input type="checkbox" id="ligado"><span>Aparece na página<small>Desmarque para esconder sem apagar.</small></span></label>
+      </fieldset>
+      <p class="nota" id="nota-whatsapp">O texto do botão (Pedir, Agendar ou Chamar) você escolhe em Dados da página.</p>
+
+      <!-- Remover fica longe do Salvar e pede um segundo toque. -->
+      <div class="remover" id="remover">
+        <button type="button" class="elo elo-perigo" id="remover-1">Remover da página</button>
+        <div id="remover-2" hidden>
+          <p>Remover mesmo? O botão some da página na hora.</p>
+          <div class="dupla">
+            <button type="button" class="botao" id="remover-nao">Não, deixar</button>
+            <button type="button" class="botao botao-perigo" id="remover-sim">Sim, remover</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="barra-salvar" id="folha-barra">
+      <p class="recado" role="status"></p>
+      <button class="botao-principal" type="submit">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="painel.js"></script>
+<script>
+  var d = Painel.montar(), esc = Painel.esc, FIXOS = Painel.FIXOS, LIMITE = Painel.LIMITE;
+  var $ = function (id) { return document.getElementById(id); };
+  var folha = $("folha"), b = Painel.barra($("folha-barra")), recado = $("recado");
+  var numero = $("numero"), nome = $("nome"), endereco = $("endereco"), ligado = $("ligado");
+  var atual = null, inicial = "", vez = 0, foco = "";
+
+  function desenhar() {
+    var l = Painel.links(d);
+    $("vazio").hidden = l.length > 0;
+    $("tem").hidden = !l.length;
+    $("lista").innerHTML = l.map(function (x) {
+      var desligado = x.ligado === false;
+      return '<li><button type="button" class="linha"' + (desligado ? " data-apagada" : "") + ' data-abrir="' + x.chave + '">' +
+        '<span><span class="linha-nome">' + esc(x.nome) + '</span><span class="linha-valor corta">' + esc(x.principal ? "Botão principal: " + x.valor : x.valor) + "</span></span>" +
+        '<span class="linha-fim">' + (desligado ? '<span class="selo selo-apagado">Desligado</span>' : "") + "</span></button></li>";
+    }).join("");
+
+    var faltam = [];
+    if (!d.whatsapp && l.length) faltam.push({ chave: "whatsapp", nome: "WhatsApp", valor: "Vira o botão principal da página." });
+    FIXOS.forEach(function (f) { if (!d.fixos[f.chave]) faltam.push({ chave: f.chave, nome: f.nome }); });
+    var cheio = d.outros.length >= LIMITE;
+    if (!cheio) {
+      faltam.push({ chave: "novo", nome: "Outro link", valor: "Com o nome que você quiser. " +
+        (d.outros.length ? "Você já usa " + d.outros.length + " de " + LIMITE + "." : "Cabem até " + LIMITE + ".") });
+    }
+    $("adicionar").innerHTML = faltam.map(function (x) {
+      return '<li><button type="button" class="linha linha-mais" data-abrir="' + x.chave + '"><span><span class="linha-nome">' + x.nome + "</span>" +
+        (x.valor ? '<span class="linha-valor">' + x.valor + "</span>" : "") + '</span><span class="linha-fim"></span></button></li>';
+    }).join("");
+    $("limite").hidden = !cheio;
+    if (cheio) $("limite-nomes").textContent = Painel.juntar(d.outros.map(function (o) { return o.nome; }));
+
+    Painel.previa($("previa"), d);
+  }
+
+  // Troca a dica do campo e apaga o erro que estivesse nele.
+  function dica(campo, texto) {
+    campo.querySelector("[data-texto]").dataset.dica = texto;
+    Painel.marcar(campo, "");
+  }
+  function retrato() {
+    return [numero.value, nome.value, endereco.value, ligado.checked].join("\n");
+  }
+  function contar() {
+    var n = nome.value.trim().length;
+    $("nome-conta").textContent = n + "/30";
+    if (n > 30) Painel.marcar($("campo-nome"), "Passou de 30 letras. Encurte o nome.");
+  }
+
+  function abrir(chave) {
+    var fixo = FIXOS.filter(function (f) { return f.chave === chave; })[0];
+    var outro = d.outros.filter(function (o) { return "outro-" + o.id === chave; })[0];
+    var tipo = chave === "whatsapp" ? "whatsapp" : fixo ? "fixo" : "nome";
+    var novo = tipo === "whatsapp" ? !d.whatsapp : fixo ? !d.fixos[chave] : !outro;
+    if (tipo === "nome" && novo && d.outros.length >= LIMITE) return;
+    atual = { chave: chave, tipo: tipo, fixo: fixo, outro: outro, novo: novo };
+    vez += 1;
+
+    $("folha-titulo").textContent = tipo === "nome" ? (novo ? "Outro link" : outro.nome) : (novo ? "Adicionar " : "") + (fixo ? fixo.nome : "WhatsApp");
+    $("campo-numero").hidden = $("nota-whatsapp").hidden = tipo !== "whatsapp";
+    $("campo-nome").hidden = $("campo-ligado").hidden = tipo !== "nome";
+    $("campo-endereco").hidden = tipo === "whatsapp";
+    numero.value = tipo === "whatsapp" && d.whatsapp ? Painel.telefone(d.whatsapp) : "";
+    nome.value = outro ? outro.nome : "";
+    endereco.value = fixo ? d.fixos[chave] || "" : outro ? outro.endereco : "";
+    ligado.checked = outro ? outro.ligado : true;
+    $("endereco-rotulo").textContent = !fixo ? "Endereço" : (fixo.tipo === "rede" ? "Endereço do seu perfil no " : "Endereço do seu negócio no ") + fixo.nome;
+    dica($("campo-endereco"), fixo ? "Copie o endereço e cole aqui. Ex.: " + fixo.modelo : "Cole o endereço completo. Começa com https://");
+    dica($("campo-numero"), "É para esse número que o cliente manda mensagem.");
+    dica($("campo-nome"), "É o que o cliente lê. Ex.: Cardápio");
+    contar();
+    $("remover").hidden = novo;
+    $("remover-1").hidden = false;
+    $("remover-2").hidden = true;
+
+    inicial = retrato();
+    b.estado("limpo", "");
+    Painel.abrir(folha);
+    // Para adicionar, o teclado já sobe no campo. Para mudar, não: o dono primeiro lê o que está lá.
+    (novo ? (tipo === "whatsapp" ? numero : tipo === "nome" ? nome : endereco) : $("folha-titulo")).focus();
+  }
+
+  // Confere tudo de uma vez. O erro entra no lugar da dica do campo; o primeiro campo errado ganha o foco.
+  function conferir() {
+    var pronto = {}, ruim = null, r;
+    if (atual.tipo === "whatsapp") {
+      r = Painel.conferirWhatsapp(numero.value);
+      Painel.marcar($("campo-numero"), r.erro || "");
+      if (r.erro) ruim = ruim || numero;
+      else pronto.numero = r.valor;
+    }
+    if (atual.tipo === "nome") {
+      var n = nome.value.trim().replace(/\s+/g, " ");
+      var erro = !/[^\s\u200B-\u200D\uFEFF]/.test(n) ? "Escreva o nome do botão." : n.length > 30 ? "Passou de 30 letras. Encurte o nome." : "";
+      Painel.marcar($("campo-nome"), erro);
+      if (erro) ruim = ruim || nome;
+      else pronto.nome = n;
+      pronto.ligado = ligado.checked;
+    }
+    if (atual.tipo !== "whatsapp") {
+      r = Painel.conferirEndereco(endereco.value, atual.fixo, d, atual.chave);
+      Painel.marcar($("campo-endereco"), r.erro || "");
+      if (r.erro) ruim = ruim || endereco;
+      else pronto.endereco = r.valor;
+    }
+    if (ruim) {
+      ruim.focus();
+      return true;
+    }
+    atual.pronto = pronto;
+    return "";
+  }
+  function alterar(dd) {
+    var p = atual.pronto;
+    if (atual.tipo === "whatsapp") dd.whatsapp = p.numero;
+    else if (atual.fixo) dd.fixos[atual.chave] = p.endereco;
+    else if (atual.outro) {
+      dd.outros.forEach(function (o) {
+        if (o.id !== atual.outro.id) return;
+        o.nome = p.nome;
+        o.endereco = p.endereco;
+        o.ligado = p.ligado;
+      });
+    } else {
+      var id = dd.outros.reduce(function (m, o) { return Math.max(m, o.id); }, 0) + 1;
+      dd.outros.push({ id: id, nome: p.nome, endereco: p.endereco, ligado: p.ligado });
+      atual.chave = "outro-" + id;
+    }
+  }
+
+  folha.mudou = function () { return retrato() !== inicial; };
+  folha.salvar = function () {
+    var minhaVez = vez;
+    return Painel.enviar(b, conferir, alterar).then(function (novo) {
+      d = novo;
+      inicial = retrato();
+      foco = atual.chave;
+      desenhar();
+      Painel.refrescar();
+      recado.textContent = "Link salvo. Já aparece na sua página.";
+      // O "Salvo" fica um instante à vista, no lugar onde o dono está olhando, e a folha fecha sozinha.
+      setTimeout(function () { if (minhaVez === vez && folha.open) folha.close(); }, 700);
+    });
+  };
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    folha.salvar().catch(function () {});
+  });
+  $("form").addEventListener("input", function (e) {
+    var campo = e.target.closest(".campo");
+    if (campo) Painel.marcar(campo, "");
+    contar();
+    var mudou = folha.mudou();
+    b.estado(mudou ? "mudou" : "limpo", mudou ? "Falta salvar." : "");
+  });
+
+  $("remover-1").addEventListener("click", function () {
+    $("remover-1").hidden = true;
+    $("remover-2").hidden = false;
+    $("remover-nao").focus();
+  });
+  $("remover-nao").addEventListener("click", function () {
+    $("remover-2").hidden = true;
+    $("remover-1").hidden = false;
+    $("remover-1").focus();
+  });
+  $("remover-sim").addEventListener("click", function () {
+    if (b.agora() === "salvando") return;
+    b.estado("salvando", "Removendo…");
+    Painel.gravar(function (dd) {
+      if (atual.tipo === "whatsapp") dd.whatsapp = "";
+      else if (atual.fixo) delete dd.fixos[atual.chave];
+      else dd.outros = dd.outros.filter(function (o) { return o.id !== atual.outro.id; });
+    }).then(function (novo) {
+      d = novo;
+      inicial = retrato();
+      foco = "titulo";
+      desenhar();
+      Painel.refrescar();
+      recado.textContent = $("folha-titulo").textContent + " saiu da página.";
+      folha.close();
+    }, function () {
+      b.estado("erro", "Não removeu. Confira a internet e tente de novo.");
+    });
+  });
+
+  // A lista foi redesenhada: o foco volta para a linha que mudou (ou para o título, se ela saiu).
+  folha.addEventListener("close", function () {
+    if (!foco) return;
+    var alvo = document.querySelector('.linha[data-abrir="' + foco + '"]') || $("titulo");
+    foco = "";
+    alvo.focus();
+  });
+
+  document.addEventListener("click", function (e) {
+    var alvo = e.target.closest("[data-abrir]");
+    if (alvo) abrir(alvo.dataset.abrir);
+  });
+
+  desenhar();
+  // Vindo do "Pôr meu WhatsApp" do Início, a folha já abre.
+  var pedido = new URLSearchParams(location.search).get("abrir");
+  if (pedido) {
+    // O pedido sai do endereço: recarregar a tela não abre a folha de novo.
+    try {
+      history.replaceState(null, "", location.pathname);
+    } catch (e) {}
+    abrir(pedido);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Início do painel (protótipo)</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="pagina.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<!-- A casca (barra do topo no celular, trilho com a fachada no computador) é montada pelo painel.js: função montar(). -->
+<div class="painel" data-tela="inicio" data-previa>
+  <main class="tela" id="conteudo">
+    <div class="coluna">
+
+      <!-- 1. Como a página está e o endereço dela. -->
+      <h1 class="situacao"><span class="pingo" id="pingo"></span><span id="situacao">Sua página está no ar</span></h1>
+      <div class="endereco-da-pagina">
+        <span id="endereco"></span>
+        <button type="button" class="botao botao-menor" id="copiar">
+          <!-- Os dois rótulos ocupam o mesmo lugar: o botão não muda de tamanho ao confirmar. -->
+          <span class="troca"><span data-quando="antes">Copiar</span><span data-quando="depois">Copiado</span></span>
+        </button>
+      </div>
+      <p class="so-leitor" role="status" id="copiar-recado"></p>
+      <div class="dupla">
+        <a class="botao" href="pagina.html">Ver a página</a>
+        <a class="botao" href="qr-code.html">QR Code</a>
+      </div>
+
+      <!-- 2. Página vazia: diz o que falta e dá o primeiro passo. Some quando há dados. -->
+      <div class="vazio" id="vazio" hidden>
+        <strong>Sua página ainda está vazia.</strong>
+        <p>Comece pelo WhatsApp: é por ele que o cliente fala com você.</p>
+        <a class="botao-principal" href="links.html?abrir=whatsapp">Pôr meu WhatsApp</a>
+      </div>
+
+      <!-- 3. Os atalhos. Cada linha mostra o que está valendo agora, para conferir sem abrir. -->
+      <h2>Mudar a página</h2>
+      <ul class="linhas" id="atalhos"></ul>
+    </div>
+  </main>
+
+  <!-- Só no computador largo: a página como está agora, na moldura de vitrine. -->
+  <aside class="ao-lado" aria-label="Sua página agora">
+    <p class="miudo">Sua página agora</p>
+    <div class="vitrine"><div class="miniatura" id="previa"></div></div>
+  </aside>
+</div>
+
+<script src="painel.js"></script>
+<script>
+  var d = Painel.montar(), esc = Painel.esc;
+  var lista = Painel.links(d).filter(function (x) { return x.ligado !== false; }).map(function (x) { return x.nome; });
+  var semNada = !d.whatsapp && !lista.length && !d.horario && !d.frase && !d.endereco;
+
+  // O endereço quebra depois da barra, e não no meio do nome.
+  document.getElementById("endereco").innerHTML = esc(Painel.enderecoDaPagina(d)).replace("/", "/<wbr>");
+  document.getElementById("vazio").hidden = !semNada;
+  if (semNada) document.getElementById("situacao").textContent = "Sua página está no ar, mas vazia";
+
+  var hoje = d.horario ? Painel.horas(d.horario[new Date().getDay()]) : "";
+  var t = d.tema;
+  var atalhos = [
+    { tela: "horario.html", nome: "Horário", valor: d.horario ? "Hoje: " + (hoje || "fechado") : "Ainda não cadastrado", falta: !d.horario },
+    { tela: "links.html", nome: "Links", valor: lista.length ? (lista.length > 4 ? lista.slice(0, 3).join(", ") + " e mais " + (lista.length - 3) : Painel.juntar(lista)) : "Nenhum link ainda", falta: !lista.length },
+    { tela: "dados.html", nome: "Dados da página", valor: d.frase || d.endereco || "Sem frase e sem endereço", falta: !d.frase && !d.endereco },
+    { tela: "aparencia.html", nome: "Aparência", valor: "Letra " + Painel.FONTES[t.titulos].jeito.toLowerCase(),
+      pontos: [t.primaria, t.destaque, t.fundo] },
+    { tela: "extras.html", nome: "Extras", valor: d.modulos.length ? Painel.juntar(d.modulos.map(function (m) { return Painel.MODULOS[m].nome; })) : "Nenhum extra ligado" }
+  ];
+  document.getElementById("atalhos").innerHTML = atalhos.map(function (a) {
+    var pontos = a.pontos ? '<span class="pontos" aria-hidden="true">' + a.pontos.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + "</span>" : "";
+    return '<li><a class="linha" href="' + a.tela + '"><span><span class="linha-nome">' + a.nome + '</span><span class="linha-valor corta">' + pontos + esc(a.valor) + "</span></span>" +
+      '<span class="linha-fim">' + (a.falta ? '<span class="selo selo-falta">Falta</span>' : "") + "</span></a></li>";
+  }).join("");
+
+  Painel.previa(document.getElementById("previa"), d);
+
+  var copiar = document.getElementById("copiar"), recado = document.getElementById("copiar-recado");
+  copiar.addEventListener("click", function () {
+    Painel.copiar("https://" + Painel.enderecoDaPagina(d)).then(function () {
+      copiar.firstElementChild.dataset.feito = "";
+      recado.textContent = "Link copiado.";
+      setTimeout(function () {
+        delete copiar.firstElementChild.dataset.feito;
+        recado.textContent = "";
+      }, 2400);
+    }, function () {
+      recado.textContent = "Não deu para copiar. Segure o dedo no endereço e copie.";
+    });
+  });
+</script>
+</body>
+</html>

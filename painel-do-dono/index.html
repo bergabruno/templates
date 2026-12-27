@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel do dono: mapa do protótipo</title>
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<main class="coluna mapa">
+  <p class="marca" style="margin-top:24px">Vitrine Digital</p>
+  <h1 class="titulo" style="margin-top:16px">Painel do dono: protótipo</h1>
+  <p class="apoio">Os dados são de exemplo: a Padaria Aurora não existe. Nada aqui grava de verdade, fica só neste navegador.</p>
+
+  <h2>Telas</h2>
+  <ul class="linhas linhas-fechadas">
+    <li><a class="linha" href="entrar.html"><span><span class="linha-nome">Entrar</span><span class="linha-valor">E-mail, senha e “Esqueci a senha”.</span></span><span class="linha-fim"></span></a></li>
+    <li><a class="linha" href="inicio.html?cenario=normal"><span><span class="linha-nome">Início</span><span class="linha-valor">Estado da página, endereço para copiar e atalhos.</span></span><span class="linha-fim"></span></a></li>
+    <li><a class="linha" href="links.html"><span><span class="linha-nome">Links</span><span class="linha-valor">WhatsApp, redes, apps de entrega e até 4 links com nome.</span></span><span class="linha-fim"></span></a></li>
+    <li><a class="linha" href="horario.html"><span><span class="linha-nome">Horário</span><span class="linha-valor">Por dia: aberto (com pausa), aberto 24 horas ou fechado.</span></span><span class="linha-fim"></span></a></li>
+    <li><a class="linha" href="dados.html"><span><span class="linha-nome">Dados da página</span><span class="linha-valor">Frase, serviços, endereço e texto do botão do WhatsApp.</span></span><span class="linha-fim"></span></a></li>
+    <li><a class="linha" href="aparencia.html"><span><span class="linha-nome">Aparência</span><span class="linha-valor">Cores, letra, logo e capa, com a prévia da página.</span></span><span class="linha-fim"></span></a></li>
+    <li><a class="linha" href="qr-code.html"><span><span class="linha-nome">QR Code</span><span class="linha-valor">Cartaz para baixar e imprimir.</span></span><span class="linha-fim"></span></a></li>
+    <li><a class="linha" href="extras.html"><span><span class="linha-nome">Extras</span><span class="linha-valor">Os plugins ligados, só para ver.</span></span><span class="linha-fim"></span></a></li>
+  </ul>
+
+  <h2>Estados para conferir</h2>
+  <p>A faixa amarela no alto de cada tela troca o cenário. Trocar de cenário recomeça com os dados dele.</p>
+  <ul class="linhas linhas-fechadas">
+    <li><a class="linha" href="inicio.html?cenario=vazio"><span><span class="linha-nome">Vazio</span><span class="linha-valor">Página recém-criada: sem links, sem horário, sem fotos e sem extras. Cada tela diz o que falta e dá o primeiro passo.</span></span><span class="linha-fim"></span></a></li>
+    <li><a class="linha" href="dados.html?cenario=normal"><span><span class="linha-nome">Salvando e salvo</span><span class="linha-valor">Mude a frase e toque em Salvar. O recado aparece ao lado do botão, sem empurrar nada.</span></span><span class="linha-fim"></span></a></li>
+    <li><a class="linha" href="dados.html?cenario=erro"><span><span class="linha-nome">Erro ao salvar</span><span class="linha-valor">A primeira tentativa falha e a segunda passa. Vale em todas as telas e também ao gerar o QR Code.</span></span><span class="linha-fim"></span></a></li>
+    <li><a class="linha" href="links.html?cenario=limite"><span><span class="linha-nome">Limite de 4 links</span><span class="linha-valor">A linha “Outro link” dá lugar à explicação do limite.</span></span><span class="linha-fim"></span></a></li>
+  </ul>
+  <p class="miudo" style="margin-top:12px">Outros erros para provocar: na entrada, a senha <b>errada</b>. Em Links, um endereço sem https:// ou de outro site. Em Horário, abrir e fechar na mesma hora, ou dois horários que se cruzam. Em Aparência, texto claro em fundo claro, ou um arquivo que não é foto.</p>
+
+  <h2>De onde veio</h2>
+  <ul class="pontos-de-lista">
+    <li>Foto da capa: Александр Трубицын, no Pexels, licença Pexels (crédito não é obrigatório). <a class="elo" style="display:inline;margin:0;padding:0;min-height:0" href="https://www.pexels.com/photo/a-slice-of-chocolate-cake-on-a-ceramic-plate-9082474/">Ver a foto</a></li>
+    <li>Letras: as cinco da lista fechada do produto (Playfair Display, Inter, Poppins, Anton e Nunito), licença SIL Open Font.</li>
+    <li>QR Code: biblioteca qrcode-generator 2.0.4, licença MIT, em <code>vendor/</code>.</li>
+  </ul>
+</main>
+
+</body>
+</html>

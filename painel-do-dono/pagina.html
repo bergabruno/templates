@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Página do cliente (protótipo)</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="pagina.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<!-- Esta tela não existe no produto: "Ver a página" abre a página pública de verdade, na mesma aba,
+     e o voltar do celular traz o dono de volta ao painel. Aqui ela é montada com os dados do protótipo. -->
+<div class="volta">
+  <div class="coluna">
+    <span>Protótipo: no produto, aqui abre a página de verdade. Os botões dela não funcionam aqui.</span>
+    <a class="elo" href="inicio.html">Voltar ao painel</a>
+  </div>
+</div>
+<div id="pagina"></div>
+
+<script src="painel.js"></script>
+<script>
+  var lugar = document.getElementById("pagina");
+  lugar.innerHTML = Painel.pagina(Painel.ler());
+  lugar.firstElementChild.inert = true;
+</script>
+</body>
+</html>

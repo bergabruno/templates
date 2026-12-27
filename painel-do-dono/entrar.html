@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entrar no painel (protótipo)</title>
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<!-- Antes de entrar ainda não se sabe de quem é a página: a tela usa a tinta do produto, não as cores de um dono. -->
+<header class="letreiro-produto">
+  <div class="coluna"><span class="marca">Vitrine Digital</span></div>
+</header>
+
+<main class="coluna entrada" id="conteudo">
+
+  <!-- Vista 1: entrar. Só e-mail e senha. Não existe "criar conta": o acesso nasce do convite da equipe. -->
+  <section id="vista-entrar" aria-labelledby="titulo-entrar">
+    <h1 class="titulo" id="titulo-entrar" tabindex="-1">Entrar no painel</h1>
+    <p class="apoio">Aqui você muda o que aparece na sua página.</p>
+
+    <form id="form-entrar" novalidate data-estado="parado">
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" aria-describedby="email-dica">
+        <p class="dica" id="email-dica"></p>
+      </div>
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <div class="senha">
+          <input id="senha" name="senha" type="password" autocomplete="current-password" aria-describedby="senha-dica">
+          <button type="button" id="mostrar" aria-pressed="false">Mostrar</button>
+        </div>
+        <p class="dica" id="senha-dica"></p>
+      </div>
+      <button class="botao-principal botao-largo" type="submit">Entrar</button>
+      <!-- Lugar fixo do recado: "Entrando…" e o erro aparecem aqui, sem empurrar o resto. -->
+      <p class="recado" role="status" aria-live="polite"></p>
+    </form>
+
+    <button type="button" class="elo" id="ir-esqueci">Esqueci a senha</button>
+    <p class="miudo">O acesso é criado pela equipe da Vitrine Digital.</p>
+    <p class="nota nota-atencao">Protótipo: qualquer e-mail e senha entram. Para ver o erro, use a senha <strong style="display:inline">errada</strong>.</p>
+  </section>
+
+  <!-- Vista 2: esqueci a senha. A resposta é a mesma com ou sem cadastro, para não revelar quem tem conta. -->
+  <section id="vista-esqueci" aria-labelledby="titulo-esqueci" hidden>
+    <h1 class="titulo" id="titulo-esqueci" tabindex="-1">Esqueci a senha</h1>
+    <p class="apoio">Digite seu e-mail. A gente manda um link para você criar uma senha nova.</p>
+
+    <form id="form-esqueci" novalidate data-estado="parado">
+      <div class="campo">
+        <label for="email-esqueci">E-mail</label>
+        <input id="email-esqueci" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" aria-describedby="email-esqueci-dica">
+        <p class="dica" id="email-esqueci-dica"></p>
+      </div>
+      <button class="botao-principal botao-largo" type="submit">Enviar link</button>
+      <p class="recado" role="status" aria-live="polite"></p>
+    </form>
+
+    <button type="button" class="elo" id="ir-entrar">Voltar para entrar</button>
+  </section>
+</main>
+
+<script src="painel.js"></script>
+<script>
+  Painel.montar();
+
+  var vistaEntrar = document.getElementById("vista-entrar"), vistaEsqueci = document.getElementById("vista-esqueci");
+  var email = document.getElementById("email"), senha = document.getElementById("senha"), mostrar = document.getElementById("mostrar");
+  var emailEsqueci = document.getElementById("email-esqueci");
+  var temEmail = function (v) { return /^\S+@\S+\.\S+$/.test(v.trim()); };
+
+  function trocar(sai, entra) {
+    sai.hidden = true;
+    entra.hidden = false;
+    entra.querySelector("h1").focus();
+  }
+  document.getElementById("ir-esqueci").addEventListener("click", function () {
+    emailEsqueci.value = email.value;
+    trocar(vistaEntrar, vistaEsqueci);
+  });
+  document.getElementById("ir-entrar").addEventListener("click", function () { trocar(vistaEsqueci, vistaEntrar); });
+
+  mostrar.addEventListener("click", function () {
+    var ver = senha.type === "password";
+    senha.type = ver ? "text" : "password";
+    mostrar.textContent = ver ? "Esconder" : "Mostrar";
+    mostrar.setAttribute("aria-pressed", String(ver));
+  });
+
+  // Envia o formulário de mentira: espera um instante e responde.
+  function enviar(form, conferir, responder) {
+    var recado = form.querySelector(".recado"), botao = form.querySelector(".botao-principal");
+    form.addEventListener("input", function (e) { Painel.marcar(e.target.closest(".campo"), ""); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (form.dataset.estado === "salvando") return;
+      conferir();
+      var errado = form.querySelector("[data-erro] input");
+      form.dataset.estado = "parado";
+      recado.textContent = "";
+      if (errado) return errado.focus();
+      form.dataset.estado = "salvando";
+      recado.textContent = form.id === "form-entrar" ? "Entrando…" : "Enviando…";
+      botao.setAttribute("aria-disabled", "true");
+      setTimeout(function () {
+        botao.setAttribute("aria-disabled", "false");
+        responder(function (estado, texto) {
+          form.dataset.estado = estado;
+          recado.textContent = texto;
+        });
+      }, 900);
+    });
+  }
+
+  enviar(document.getElementById("form-entrar"), function () {
+    Painel.marcar(email.closest(".campo"), temEmail(email.value) ? "" : "Digite seu e-mail completo.");
+    Painel.marcar(senha.closest(".campo"), senha.value ? "" : "Digite sua senha.");
+  }, function (dizer) {
+    if (senha.value !== "errada") return (location.href = "inicio.html");
+    dizer("erro", "E-mail ou senha não conferem. Confira e tente de novo.");
+    senha.focus();
+    senha.select();
+  });
+
+  enviar(document.getElementById("form-esqueci"), function () {
+    Painel.marcar(emailEsqueci.closest(".campo"), temEmail(emailEsqueci.value) ? "" : "Digite seu e-mail completo.");
+  }, function (dizer) {
+    dizer("salvo", "Se esse e-mail tiver cadastro, o link chega em alguns minutos. Olhe também a caixa de spam.");
+  });
+</script>
+</body>
+</html>

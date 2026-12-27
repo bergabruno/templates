@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR Code (protótipo)</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<div class="painel" data-tela="qr">
+  <main class="tela" id="conteudo">
+    <div class="coluna">
+      <h1 class="titulo">QR Code</h1>
+      <p class="apoio">Imprima e deixe no balcão. O cliente aponta a câmera e abre a sua página.</p>
+
+      <!-- O cartaz é o que vai para o arquivo: QR Code, nome e endereço da página. -->
+      <div class="vitrine cartaz">
+        <p class="espera" id="espera" role="status">Gerando…</p>
+        <canvas id="qr" role="img" hidden></canvas>
+        <strong id="nome"></strong>
+        <span id="endereco"></span>
+      </div>
+
+      <!-- Uma ação só. Se o QR Code não gerar, o mesmo botão vira "Tentar de novo". -->
+      <button type="button" class="botao-principal cartaz-baixar" id="baixar">Baixar QR Code</button>
+      <p class="miudo cartaz-recado" role="status" id="recado"></p>
+
+      <p class="nota">Este QR Code não muda quando você edita a página. Pode imprimir uma vez só.</p>
+    </div>
+  </main>
+</div>
+
+<script src="vendor/qrcode-generator.js"></script>
+<script src="painel.js"></script>
+<script>
+  var d = Painel.montar();
+  var $ = function (id) { return document.getElementById(id); };
+  var qr = $("qr"), espera = $("espera"), baixar = $("baixar"), recado = $("recado");
+  var curto = Painel.enderecoDaPagina(d), completo = "https://" + curto;
+  var estado = "gerando", tentativas = 0, querBaixar = false;
+
+  $("nome").textContent = d.nome;
+  $("endereco").textContent = curto;
+  qr.setAttribute("aria-label", "QR Code que abre " + curto);
+
+  // Desenha o QR Code com cada quadradinho em pixels inteiros, para sair nítido na tela e no papel.
+  function desenhar(tela, lado, margem) {
+    var codigo = qrcode(0, "M");
+    codigo.addData(completo);
+    codigo.make();
+    var n = codigo.getModuleCount(), passo = Math.max(1, Math.floor(lado / (n + margem * 2)));
+    tela.width = tela.height = passo * (n + margem * 2);
+    var c = tela.getContext("2d");
+    c.fillStyle = "#fff";
+    c.fillRect(0, 0, tela.width, tela.height);
+    c.fillStyle = "#000";
+    for (var l = 0; l < n; l++) {
+      for (var k = 0; k < n; k++) {
+        if (codigo.isDark(l, k)) c.fillRect((k + margem) * passo, (l + margem) * passo, passo, passo);
+      }
+    }
+    return tela;
+  }
+
+  function gerar() {
+    estado = "gerando";
+    tentativas += 1;
+    delete espera.dataset.erro;
+    espera.textContent = "Gerando…";
+    espera.hidden = false;
+    qr.hidden = true;
+    baixar.textContent = "Baixar QR Code";
+    recado.textContent = "";
+    // Simulação: a espera é de mentira e, no cenário "erro", a primeira tentativa falha.
+    setTimeout(function () {
+      if (Painel.cenario === "erro" && tentativas === 1) {
+        estado = "erro";
+        querBaixar = false;
+        espera.dataset.erro = "";
+        espera.textContent = "Não deu para gerar o QR Code. Confira a internet.";
+        baixar.textContent = "Tentar de novo";
+        return;
+      }
+      desenhar(qr, 432, 0);
+      espera.hidden = true;
+      qr.hidden = false;
+      estado = "pronto";
+      if (querBaixar) arquivo();
+    }, 700);
+  }
+
+  function quebrar(c, texto, largura) {
+    var linhas = [], atual = "";
+    texto.split(" ").forEach(function (palavra) {
+      var tenta = atual ? atual + " " + palavra : palavra;
+      if (atual && c.measureText(tenta).width > largura) {
+        linhas.push(atual);
+        atual = palavra;
+      } else atual = tenta;
+    });
+    linhas.push(atual);
+    return linhas;
+  }
+  // O arquivo que o dono leva para imprimir: fundo branco, QR Code com margem, nome e endereço. Preto no branco, para a câmera ler sempre.
+  function cartaz() {
+    var v = Painel.varsDoTema(d.tema), titulo = v["--peso-dos-titulos"] + " 76px " + v["--fonte-titulos"];
+    var largura = 1200, borda = 90, codigo = desenhar(document.createElement("canvas"), 1020, 4);
+    var tela = document.createElement("canvas"), c = tela.getContext("2d");
+    c.font = titulo;
+    var linhas = quebrar(c, d.nome, largura - borda * 2);
+    tela.width = largura;
+    tela.height = borda + codigo.height + 36 + linhas.length * 92 + 80 + borda;
+    c = tela.getContext("2d");
+    c.fillStyle = "#fff";
+    c.fillRect(0, 0, tela.width, tela.height);
+    c.drawImage(codigo, (largura - codigo.width) / 2, borda);
+    c.fillStyle = "#000";
+    c.textAlign = "center";
+    c.textBaseline = "top";
+    c.font = titulo;
+    var y = borda + codigo.height + 36;
+    linhas.forEach(function (linha) {
+      c.fillText(linha, largura / 2, y);
+      y += 92;
+    });
+    var corpo = 52;
+    do {
+      c.font = corpo + "px system-ui, sans-serif";
+      corpo -= 2;
+    } while (c.measureText(curto).width > largura - borda * 2 && corpo > 22);
+    c.fillText(curto, largura / 2, y + 10);
+    return tela;
+  }
+  function arquivo() {
+    querBaixar = false;
+    var nome = "qr-code-" + d.slug + ".png";
+    var v = Painel.varsDoTema(d.tema);
+    // A letra do nome precisa estar carregada antes de ir para o desenho.
+    document.fonts.load(v["--peso-dos-titulos"] + " 76px " + v["--fonte-titulos"]).catch(function () {}).then(function () {
+      cartaz().toBlob(function (blob) {
+        if (!blob) {
+          recado.textContent = "Não deu para baixar. Tente de novo.";
+          return;
+        }
+        var caminho = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = caminho;
+        a.download = nome;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(caminho); }, 4000);
+        recado.textContent = "Baixado. Procure por " + nome + " nos downloads do aparelho.";
+      }, "image/png");
+    });
+  }
+
+  baixar.addEventListener("click", function () {
+    if (estado === "erro") gerar();
+    else if (estado === "pronto") arquivo();
+    else {
+      // Tocou antes de ficar pronto: o arquivo sai assim que o QR Code aparecer.
+      querBaixar = true;
+      recado.textContent = "Já vai: o arquivo sai assim que o QR Code ficar pronto.";
+    }
+  });
+
+  gerar();
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dados da página (protótipo)</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="pagina.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<div class="painel" data-tela="dados" data-previa>
+  <main class="tela" id="conteudo">
+    <form novalidate id="form">
+      <div class="coluna">
+        <h1 class="titulo">Dados da página</h1>
+        <p class="apoio">O que o cliente lê assim que abre.</p>
+
+        <div class="campo" id="campo-frase">
+          <label for="frase">Frase da capa</label>
+          <textarea id="frase" rows="2" aria-describedby="frase-dica"></textarea>
+          <p class="dica" id="frase-dica"><span data-texto>Fica logo abaixo do nome. Diga em uma linha o que você faz.</span></p>
+        </div>
+
+        <!-- Até 60 letras. O contador avisa antes; passar do limite vira erro no lugar da dica. -->
+        <div class="campo" id="campo-servicos">
+          <label for="servicos">Serviços</label>
+          <input id="servicos" autocomplete="off" aria-describedby="servicos-dica">
+          <p class="dica" id="servicos-dica"><span data-texto>Uma linha curta com o que você oferece.</span><span class="conta" id="servicos-conta">0/60</span></p>
+          <!-- O ponto do meio não existe no teclado do celular: este botão põe um onde o cursor está. -->
+          <button type="button" class="elo" id="ponto">Separar com ·</button>
+        </div>
+
+        <div class="campo" id="campo-endereco">
+          <label for="endereco">Endereço</label>
+          <textarea id="endereco" rows="2" autocomplete="street-address" aria-describedby="endereco-dica"></textarea>
+          <p class="dica dica-dupla" id="endereco-dica"><span data-texto>Com ele, a página ganha o botão “Como chegar”. Se você não recebe cliente no local, deixe vazio.</span></p>
+        </div>
+
+        <!-- As três opções. Cada uma muda também a mensagem que o cliente manda. -->
+        <fieldset class="grupo">
+          <legend>Texto do botão do WhatsApp</legend>
+          <p class="miudo">A mensagem do cliente já chega escrita, e muda com a sua escolha.</p>
+          <label class="opcao"><input type="radio" name="botao" value="pedir"><span>Pedir pelo WhatsApp<small>Para quem vende. O cliente chega dizendo “quero fazer um pedido”.</small></span></label>
+          <label class="opcao"><input type="radio" name="botao" value="agendar"><span>Agendar pelo WhatsApp<small>Para quem atende com hora marcada: “quero agendar um horário”.</small></span></label>
+          <label class="opcao"><input type="radio" name="botao" value="chamar"><span>Chamar no WhatsApp<small>Para os outros casos: “quero mais informações”.</small></span></label>
+          <div class="nota" id="sem-whatsapp" hidden>
+            Sua página ainda não tem WhatsApp. O botão só aparece depois que você puser o número.
+            <a class="elo" href="links.html?abrir=whatsapp" data-ir="links.html?abrir=whatsapp">Pôr meu WhatsApp</a>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- Salvar fica sempre no pé da tela. O recado tem lugar fixo: salvando, salvo e erro aparecem aqui, sem empurrar nada. -->
+      <div class="barra-salvar" id="barra">
+        <div class="coluna">
+          <p class="recado" role="status"></p>
+          <button class="botao-principal" type="submit">Salvar</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- Só no computador largo: a página muda enquanto o dono digita. -->
+  <aside class="ao-lado" aria-label="Como vai ficar">
+    <p class="miudo">Como vai ficar</p>
+    <div class="vitrine"><div class="miniatura" id="previa"></div></div>
+  </aside>
+</div>
+
+<script src="painel.js"></script>
+<script>
+  var d = Painel.montar();
+  var $ = function (id) { return document.getElementById(id); };
+  var b = Painel.barra($("barra"));
+  var frase = $("frase"), servicos = $("servicos"), endereco = $("endereco");
+  var radios = [].slice.call(document.querySelectorAll('input[name="botao"]'));
+  var enxuto = function (v) { return v.replace(/\s+/g, " ").trim(); };
+
+  frase.value = d.frase;
+  servicos.value = d.servicos;
+  endereco.value = d.endereco;
+  radios.forEach(function (r) { r.checked = r.value === d.botao; });
+  $("sem-whatsapp").hidden = !!d.whatsapp;
+
+  function rascunho() {
+    return {
+      frase: enxuto(frase.value),
+      servicos: enxuto(servicos.value),
+      endereco: enxuto(endereco.value),
+      botao: radios.filter(function (r) { return r.checked; })[0].value
+    };
+  }
+  function mudou() {
+    var r = rascunho();
+    return r.frase !== d.frase || r.servicos !== d.servicos || r.endereco !== d.endereco || r.botao !== d.botao;
+  }
+  function pintar() {
+    var r = rascunho(), n = r.servicos.length;
+    $("servicos-conta").textContent = n + "/60";
+    Painel.marcar($("campo-servicos"), n > 60 ? "Passou de 60 letras. Encurte a linha." : "");
+    Painel.previa($("previa"), Object.assign({}, d, r));
+  }
+
+  Painel.mudou = mudou;
+  Painel.salvar = function () {
+    if (!mudou() && b.agora() !== "erro") {
+      b.estado("limpo", "Nada para salvar: você não mudou nada.");
+      return Promise.resolve();
+    }
+    var r = rascunho();
+    return Painel.enviar(b, function () {
+      if (r.servicos.length <= 60) return "";
+      servicos.focus();
+      return true;
+    }, function (dd) {
+      dd.frase = r.frase;
+      dd.servicos = r.servicos;
+      dd.endereco = r.endereco;
+      dd.botao = r.botao;
+    }).then(function (novo) { d = novo; });
+  };
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    Painel.salvar().catch(function () {});
+  });
+  $("form").addEventListener("input", function () {
+    pintar();
+    b.estado(mudou() ? "mudou" : "limpo");
+  });
+  $("ponto").addEventListener("click", function () {
+    var i = servicos.selectionStart == null ? servicos.value.length : servicos.selectionStart;
+    var antes = servicos.value.slice(0, i).replace(/\s+$/, ""), depois = servicos.value.slice(servicos.selectionEnd == null ? i : servicos.selectionEnd).replace(/^\s+/, "");
+    var comPonto = antes + (antes ? " · " : "");
+    servicos.value = comPonto + depois;
+    servicos.focus();
+    servicos.setSelectionRange(comPonto.length, comPonto.length);
+    pintar();
+    b.estado(mudou() ? "mudou" : "limpo");
+  });
+
+  pintar();
+</script>
+</body>
+</html>

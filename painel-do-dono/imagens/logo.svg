@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <title>Logo de exemplo da Padaria Aurora (negócio fictício)</title>
+  <path d="M48 12v10M19.5 24.5l7 7M76.5 24.5l-7 7M8 52h10M78 52h10" fill="none" stroke="#e07a1f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M24 60a24 24 0 0 1 48 0z" fill="#e07a1f"/>
+  <path d="M10 70h76M26 83h44" fill="none" stroke="#1f4e79" stroke-width="6" stroke-linecap="round"/>
+</svg>

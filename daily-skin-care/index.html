@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Skin Care · Telas v1 · Início e quiz</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { bg:'#191214', surface:'#231A1C', line:'#45363A', ink:'#F3EDEE', muted:'#B6A5A9', accent:'#D897A8', warn:'#F3C068', err:'#FF9E8F' },
+  fontFamily: { serif:['Fraunces','Georgia','serif'], sans:['"DM Sans"','system-ui','sans-serif'] }
+}}};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0F0B0D] font-sans text-ink p-8">
+<header class="mb-8 max-w-3xl">
+  <h1 class="font-serif text-3xl mt-1">Início e quiz (6 passos + estados)</h1>
+</header>
+
+<main class="flex flex-wrap gap-10">
+
+<!-- 01 INÍCIO -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">01 · Início (entrada)</figcaption>
+  <div class="w-full max-w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 flex items-center gap-2"><span class="inline-block size-7 rounded-full bg-accent/80"></span><span class="font-serif text-lg">Daily Skin Care</span></div>
+    <div class="px-5 pt-10 flex-1">
+      <h2 class="font-serif text-[32px] leading-tight">Sua rotina, um passo além</h2>
+      <p class="mt-3 text-muted text-base">Você já lava, hidrata e passa protetor. Vamos montar o resto.</p>
+      <p class="mt-3 text-muted text-base">Conte como é a sua pele, quanto tempo você tem e até onde quer ir. A gente organiza os passos na ordem certa.</p>
+      <a href="#" class="mt-8 flex min-h-[56px] items-center justify-center rounded-2xl bg-accent px-5 text-bg font-bold">Quero começar minha rotina</a>
+      <p class="mt-2 text-center text-sm text-muted">Quiz de 2 minutos e uma rotina sob medida</p>
+
+      <div class="mt-8 rounded-2xl border border-warn/60 bg-surface p-4 text-sm">
+        <p class="font-bold text-warn">Antes de começar</p>
+        <p class="mt-1 text-ink">Isto não é orientação médica. Se tiver dúvida, reação ou condição de pele, procure um dermatologista.</p>
+        <p class="mt-1 text-ink">Teste produtos novos numa pequena área da pele antes de usar.</p>
+      </div>
+
+      <div class="mt-6 text-sm text-muted">
+        <p class="font-bold text-ink mb-2">A ordem que costuma funcionar</p>
+        <ol class="space-y-1 list-decimal pl-5">
+          <li>Óleo de limpeza</li><li>Limpeza</li><li>Tônico</li><li>Sérum / ácido</li><li>Olhos</li><li>Hidratante</li><li>Protetor (manhã)</li>
+        </ol>
+        <p class="mt-2">Do mais leve para o mais denso. A sua rotina ajusta isso ao seu tempo e à sua pele.</p>
+      </div>
+    </div>
+    <nav class="grid grid-cols-3 border-t border-line text-xs text-muted">
+      <a href="#" class="flex min-h-[56px] flex-col items-center justify-center gap-1 text-accent">Início</a>
+      <a href="#" class="flex min-h-[56px] flex-col items-center justify-center gap-1">Rotina</a>
+      <a href="#" class="flex min-h-[56px] flex-col items-center justify-center gap-1">Perfil</a>
+    </nav>
+  </div>
+</figure>
+
+<!-- 02 QUIZ PASSO 1 -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">02 · Quiz, passo 1 de 6 (tipo de pele, escolha única)</figcaption>
+  <div class="w-full max-w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 flex items-center justify-between"><span class="font-serif text-lg">Daily Skin Care</span><a href="#" class="min-h-[44px] inline-flex items-center rounded-xl border border-line px-3 text-sm text-accent">Recomeçar</a></div>
+    <div class="px-5 pt-5 flex-1 flex flex-col">
+      <p class="text-xs font-bold tracking-wide text-accent uppercase">Passo 1 de 6</p>
+      <div class="mt-2 h-1 rounded bg-line"><div class="h-1 w-[17%] rounded bg-accent"></div></div>
+      <h2 class="mt-6 font-serif text-2xl">Qual é o seu tipo de pele?</h2>
+      <p class="mt-1 text-muted text-sm">Escolha o que mais parece com você. Dá para mudar depois.</p>
+      <div class="mt-5 space-y-3" role="radiogroup" aria-label="Tipo de pele">
+        <button class="w-full min-h-[64px] rounded-2xl border border-line bg-surface p-4 text-left"><span class="block font-bold">Seca</span><span class="block text-sm text-muted">Repuxa, descama, pede hidratação</span></button>
+        <button class="w-full min-h-[64px] rounded-2xl border border-line bg-surface p-4 text-left"><span class="block font-bold">Oleosa</span><span class="block text-sm text-muted">Brilho no rosto todo ao longo do dia</span></button>
+        <button class="w-full min-h-[64px] rounded-2xl border border-line bg-surface p-4 text-left"><span class="block font-bold">Mista</span><span class="block text-sm text-muted">Oleosa na zona T, normal ou seca nas bochechas</span></button>
+        <button aria-pressed="true" class="w-full min-h-[64px] rounded-2xl border-2 border-accent bg-accent/15 p-4 text-left"><span class="block font-bold">Normal</span><span class="block text-sm text-muted">Equilibrada, sem grandes incômodos</span></button>
+      </div>
+    </div>
+    <div class="px-5 pb-6 pt-4 grid grid-cols-2 gap-3">
+      <button disabled class="min-h-[52px] rounded-2xl border border-line text-accent opacity-50">Voltar</button>
+      <button class="min-h-[52px] rounded-2xl bg-accent text-bg font-bold">Continuar</button>
+    </div>
+  </div>
+</figure>
+
+<!-- 03 QUIZ PASSO 2 -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">03 · Quiz, passo 2 de 6 (preocupações, várias)</figcaption>
+  <div class="w-full max-w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 flex items-center justify-between"><span class="font-serif text-lg">Daily Skin Care</span><a href="#" class="min-h-[44px] inline-flex items-center rounded-xl border border-line px-3 text-sm text-accent">Recomeçar</a></div>
+    <div class="px-5 pt-5 flex-1 flex flex-col">
+      <p class="text-xs font-bold tracking-wide text-accent uppercase">Passo 2 de 6</p>
+      <div class="mt-2 h-1 rounded bg-line"><div class="h-1 w-[33%] rounded bg-accent"></div></div>
+      <h2 class="mt-6 font-serif text-2xl">O que você quer cuidar?</h2>
+      <p class="mt-1 text-muted text-sm">Marque tudo o que se aplica.</p>
+      <div class="mt-5 grid grid-cols-2 gap-3" role="group" aria-label="Preocupações">
+        <button aria-pressed="true" class="min-h-[52px] rounded-2xl border-2 border-accent bg-accent text-bg font-bold">Acne</button>
+        <button class="min-h-[52px] rounded-2xl border border-line bg-surface">Manchas</button>
+        <button class="min-h-[52px] rounded-2xl border border-line bg-surface">Linhas finas</button>
+        <button class="min-h-[52px] rounded-2xl border border-line bg-surface">Poros</button>
+        <button aria-pressed="true" class="min-h-[52px] rounded-2xl border-2 border-accent bg-accent text-bg font-bold">Oleosidade</button>
+        <button class="min-h-[52px] rounded-2xl border border-line bg-surface">Sensibilidade</button>
+        <button class="min-h-[52px] rounded-2xl border border-line bg-surface">Vermelhidão</button>
+        <button class="min-h-[52px] rounded-2xl border border-line bg-surface">Pele madura</button>
+        <button class="min-h-[52px] rounded-2xl border border-line bg-surface col-span-2">Opacidade</button>
+      </div>
+    </div>
+    <div class="px-5 pb-6 pt-4 grid grid-cols-2 gap-3">
+      <button class="min-h-[52px] rounded-2xl border border-line text-accent">Voltar</button>
+      <button class="min-h-[52px] rounded-2xl bg-accent text-bg font-bold">Continuar</button>
+    </div>
+  </div>
+</figure>
+
+<!-- 04 QUIZ PASSO 3 -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">04 · Quiz, passo 3 de 6 (produtos que já usa, várias; "Nada ainda" exclui os outros)</figcaption>
+  <div class="w-full max-w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 flex items-center justify-between"><span class="font-serif text-lg">Daily Skin Care</span><a href="#" class="min-h-[44px] inline-flex items-center rounded-xl border border-line px-3 text-sm text-accent">Recomeçar</a></div>
+    <div class="px-5 pt-5 flex-1 flex flex-col">
+      <p class="text-xs font-bold tracking-wide text-accent uppercase">Passo 3 de 6</p>
+      <div class="mt-2 h-1 rounded bg-line"><div class="h-1 w-[50%] rounded bg-accent"></div></div>
+      <h2 class="mt-6 font-serif text-2xl">O que você já usa hoje?</h2>
+      <p class="mt-1 text-muted text-sm">Assim a rotina parte do que você tem. Se não usa nada, tudo bem.</p>
+      <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Produtos que usa">
+        <button aria-pressed="true" class="min-h-[44px] rounded-full border-2 border-accent bg-accent px-4 text-bg font-bold">Sabonete facial</button>
+        <button class="min-h-[44px] rounded-full border border-line bg-surface px-4">Hidratante</button>
+        <button aria-pressed="true" class="min-h-[44px] rounded-full border-2 border-accent bg-accent px-4 text-bg font-bold">Protetor solar</button>
+        <button class="min-h-[44px] rounded-full border border-line bg-surface px-4">Vitamina C</button>
+        <button class="min-h-[44px] rounded-full border border-line bg-surface px-4">Niacinamida</button>
+        <button class="min-h-[44px] rounded-full border border-line bg-surface px-4">Ácido salicílico</button>
+        <button class="min-h-[44px] rounded-full border border-line bg-surface px-4">Retinol</button>
+        <button class="min-h-[44px] rounded-full border border-line bg-surface px-4">Óleo de limpeza</button>
+        <button class="min-h-[44px] rounded-full border border-line bg-surface px-4">Tônico</button>
+        <button class="min-h-[44px] rounded-full border border-line bg-surface px-4">Nada ainda</button>
+      </div>
+      <p class="mt-4 text-sm text-muted">Não encontrou o seu? Dá para adicionar depois.</p>
+    </div>
+    <div class="px-5 pb-6 pt-4 grid grid-cols-2 gap-3">
+      <button class="min-h-[52px] rounded-2xl border border-line text-accent">Voltar</button>
+      <button class="min-h-[52px] rounded-2xl bg-accent text-bg font-bold">Continuar</button>
+    </div>
+  </div>
+</figure>
+
+<!-- 05 QUIZ PASSO 4 -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">05 · Quiz, passo 4 de 6 (períodos, várias; tempo por dia, escolha única)</figcaption>
+  <div class="w-full max-w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 flex items-center justify-between"><span class="font-serif text-lg">Daily Skin Care</span><a href="#" class="min-h-[44px] inline-flex items-center rounded-xl border border-line px-3 text-sm text-accent">Recomeçar</a></div>
+    <div class="px-5 pt-5 flex-1 flex flex-col">
+      <p class="text-xs font-bold tracking-wide text-accent uppercase">Passo 4 de 6</p>
+      <div class="mt-2 h-1 rounded bg-line"><div class="h-1 w-[67%] rounded bg-accent"></div></div>
+      <h2 class="mt-6 font-serif text-2xl">Quanto tempo você tem?</h2>
+      <p class="mt-1 text-muted text-sm">Uma rotina que cabe no seu dia é a que você vai manter.</p>
+      <p class="mt-5 text-sm font-bold">Em quais períodos?</p>
+      <div class="mt-2 flex gap-2" role="group" aria-label="Períodos">
+        <button aria-pressed="true" class="min-h-[44px] flex-1 rounded-full border-2 border-accent bg-accent font-bold text-bg">Manhã</button>
+        <button class="min-h-[44px] flex-1 rounded-full border border-line bg-surface">Tarde</button>
+        <button aria-pressed="true" class="min-h-[44px] flex-1 rounded-full border-2 border-accent bg-accent font-bold text-bg">Noite</button>
+      </div>
+      <p class="mt-5 text-sm font-bold">Tempo máximo por dia, somando tudo</p>
+      <div class="mt-2 grid grid-cols-5 gap-2" role="radiogroup" aria-label="Tempo por dia">
+        <button class="min-h-[44px] rounded-xl border border-line bg-surface text-sm">3 min</button>
+        <button aria-checked="true" class="min-h-[44px] rounded-xl border-2 border-accent bg-accent text-sm font-bold text-bg">10 min</button>
+        <button class="min-h-[44px] rounded-xl border border-line bg-surface text-sm">15 min</button>
+        <button class="min-h-[44px] rounded-xl border border-line bg-surface text-sm">30 min</button>
+        <button class="min-h-[44px] rounded-xl border border-line bg-surface text-sm">1 hora</button>
+      </div>
+    </div>
+    <div class="px-5 pb-6 pt-4 grid grid-cols-2 gap-3">
+      <button class="min-h-[52px] rounded-2xl border border-line text-accent">Voltar</button>
+      <button class="min-h-[52px] rounded-2xl bg-accent text-bg font-bold">Continuar</button>
+    </div>
+  </div>
+</figure>
+
+<!-- 06 QUIZ PASSO 5 -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">06 · Quiz, passo 5 de 6 (nível, escolha única)</figcaption>
+  <div class="w-full max-w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 flex items-center justify-between"><span class="font-serif text-lg">Daily Skin Care</span><a href="#" class="min-h-[44px] inline-flex items-center rounded-xl border border-line px-3 text-sm text-accent">Recomeçar</a></div>
+    <div class="px-5 pt-5 flex-1 flex flex-col">
+      <p class="text-xs font-bold tracking-wide text-accent uppercase">Passo 5 de 6</p>
+      <div class="mt-2 h-1 rounded bg-line"><div class="h-1 w-[83%] rounded bg-accent"></div></div>
+      <h2 class="mt-6 font-serif text-2xl">Até onde você quer ir agora?</h2>
+      <p class="mt-1 text-muted text-sm">Comece pequeno e suba de nível quando quiser.</p>
+      <div class="mt-5 space-y-3" role="radiogroup" aria-label="Nível">
+        <button class="w-full min-h-[64px] rounded-2xl border border-line bg-surface p-4 text-left"><span class="block font-bold">Essencial</span><span class="block text-sm text-muted">Limpeza, hidratante e protetor bem escolhidos · 3 produtos</span></button>
+        <button aria-checked="true" class="w-full min-h-[64px] rounded-2xl border-2 border-accent bg-accent/15 p-4 text-left"><span class="block font-bold">Intermediária</span><span class="block text-sm text-muted">O essencial mais 1 a 2 ativos para o seu objetivo · 4 a 6 produtos</span></button>
+        <button class="w-full min-h-[64px] rounded-2xl border border-line bg-surface p-4 text-left"><span class="block font-bold">Completa</span><span class="block text-sm text-muted">Óleo de limpeza, tônico, ativos e área dos olhos · 7 ou mais produtos</span></button>
+      </div>
+    </div>
+    <div class="px-5 pb-6 pt-4 grid grid-cols-2 gap-3">
+      <button class="min-h-[52px] rounded-2xl border border-line text-accent">Voltar</button>
+      <button class="min-h-[52px] rounded-2xl bg-accent text-bg font-bold">Continuar</button>
+    </div>
+  </div>
+</figure>
+
+<!-- 07 QUIZ PASSO 6 -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">07 · Quiz, passo 6 de 6 (restrições e alergias; "Alergias" abre a lista de ativos da base v1, sem texto livre; exemplo com Retinol marcado)</figcaption>
+  <div class="w-full max-w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 flex items-center justify-between"><span class="font-serif text-lg">Daily Skin Care</span><a href="#" class="min-h-[44px] inline-flex items-center rounded-xl border border-line px-3 text-sm text-accent">Recomeçar</a></div>
+    <div class="px-5 pt-5 flex-1 flex flex-col">
+      <p class="text-xs font-bold tracking-wide text-accent uppercase">Passo 6 de 6</p>
+      <div class="mt-2 h-1 rounded bg-line"><div class="h-1 w-[100%] rounded bg-accent"></div></div>
+      <h2 class="mt-6 font-serif text-2xl">Alguma restrição?</h2>
+      <p class="mt-1 text-muted text-sm">Isso ajuda a deixar de fora os ativos que não combinam com você.</p>
+      <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Restrições">
+        <button class="min-h-[44px] rounded-full border border-line bg-surface px-4">Gravidez</button>
+        <button class="min-h-[44px] rounded-full border border-line bg-surface px-4">Amamentação</button>
+        <button class="min-h-[44px] rounded-full border border-line bg-surface px-4">Uso de isotretinoína</button>
+        <button aria-pressed="true" class="min-h-[44px] rounded-full border-2 border-accent bg-accent px-4 font-bold text-bg">Alergias conhecidas</button>
+        <button class="min-h-[44px] rounded-full border border-line bg-surface px-4">Nenhuma</button>
+      </div>
+      <div class="mt-5 rounded-2xl border border-line bg-surface p-4">
+        <p id="alergias-titulo" class="block text-sm font-bold">Quais ativos você evita?</p>
+        <p class="text-sm text-muted mt-1">Toque nos que você evita. Se não evita nenhum, toque em Nenhuma.</p>
+        <div class="mt-3 flex flex-wrap gap-2" role="group" aria-labelledby="alergias-titulo">
+          <button aria-pressed="false" class="min-h-[44px] rounded-full border border-line bg-bg px-4 text-sm">Glicerina / pantenol</button>
+          <button aria-pressed="false" class="min-h-[44px] rounded-full border border-line bg-bg px-4 text-sm">Vitamina C</button>
+          <button aria-pressed="false" class="min-h-[44px] rounded-full border border-line bg-bg px-4 text-sm">Niacinamida</button>
+          <button aria-pressed="false" class="min-h-[44px] rounded-full border border-line bg-bg px-4 text-sm">BHA 2%</button>
+          <button aria-pressed="false" class="min-h-[44px] rounded-full border border-line bg-bg px-4 text-sm">AHA</button>
+          <button aria-pressed="false" class="min-h-[44px] rounded-full border border-line bg-bg px-4 text-sm">Ácido azelaico</button>
+          <button aria-pressed="true" class="min-h-[44px] rounded-full border-2 border-accent bg-accent px-4 text-sm font-bold text-bg">Retinol 0,3%</button>
+          <button aria-pressed="false" class="min-h-[44px] rounded-full border border-line bg-bg px-4 text-sm">Bakuchiol</button>
+          <button aria-pressed="false" class="min-h-[44px] rounded-full border border-line bg-bg px-4 text-sm">Peptídeos / cafeína</button>
+          <button aria-pressed="false" class="min-h-[44px] rounded-full border border-line bg-bg px-4 text-sm">Nenhuma</button>
+        </div>
+        <p class="mt-3 text-sm text-warn">Se já teve reação forte, fale com um dermatologista antes de usar ativos.</p>
+      </div>
+      <p class="mt-4 text-sm text-muted">Gravidez, amamentação e isotretinoína: a rotina não inclui ativos que não são indicados nesses casos.</p>
+    </div>
+    <div class="px-5 pb-6 pt-4 grid grid-cols-2 gap-3">
+      <button class="min-h-[52px] rounded-2xl border border-line text-accent">Voltar</button>
+      <button class="min-h-[52px] rounded-2xl bg-accent text-bg font-bold">Ver minha rotina</button>
+    </div>
+  </div>
+</figure>
+
+<!-- 08 QUIZ CARREGANDO -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">08 · Estado: montando a rotina (carregando)</figcaption>
+  <div class="w-full max-w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 font-serif text-lg">Daily Skin Care</div>
+    <div class="px-5 pt-10 flex-1 flex flex-col items-center text-center">
+      <span class="inline-block size-12 animate-pulse rounded-full bg-accent/70" role="status" aria-label="Carregando"></span>
+      <h2 class="mt-6 font-serif text-2xl">Montando sua rotina…</h2>
+      <p class="mt-2 text-muted text-sm">Estamos encaixando os passos no seu tempo e no que você já usa. Leva alguns segundos.</p>
+      <div class="mt-8 w-full space-y-3" aria-hidden="true">
+        <div class="h-16 rounded-2xl bg-surface animate-pulse"></div>
+        <div class="h-16 rounded-2xl bg-surface animate-pulse"></div>
+        <div class="h-16 rounded-2xl bg-surface animate-pulse"></div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- 09 QUIZ ERRO -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">09 · Estado: erro ao montar a rotina</figcaption>
+  <div class="w-full max-w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 font-serif text-lg">Daily Skin Care</div>
+    <div class="px-5 pt-10 flex-1 flex flex-col">
+      <div role="alert" class="rounded-2xl border border-err/70 bg-surface p-4">
+        <p class="font-bold text-err">Não conseguimos montar sua rotina agora.</p>
+        <p class="mt-1 text-sm text-ink">Suas respostas continuam salvas neste celular. Tente de novo em instantes.</p>
+      </div>
+      <button class="mt-6 min-h-[52px] rounded-2xl bg-accent font-bold text-bg">Tentar de novo</button>
+      <button class="mt-3 min-h-[52px] rounded-2xl border border-line text-accent">Voltar às respostas</button>
+    </div>
+  </div>
+</figure>
+
+</main>
+</body>
+</html>

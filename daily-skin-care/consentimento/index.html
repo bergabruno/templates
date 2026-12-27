@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Skin Care · Consentimento e apagar meus dados</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { bg:'#191214', surface:'#231A1C', line:'#45363A', ink:'#F3EDEE', muted:'#B6A5A9', accent:'#D897A8', warn:'#F3C068', err:'#FF9E8F' },
+  fontFamily: { serif:['Fraunces','Georgia','serif'], sans:['"DM Sans"','system-ui','sans-serif'] }
+}}};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#0F0B0D] font-sans text-ink p-8">
+<header class="mb-8 max-w-3xl">
+  <h1 class="font-serif text-3xl mt-1">Consentimento para dados de saúde e "Apagar meus dados"</h1>
+</header>
+
+<main class="flex flex-wrap gap-10">
+
+<!-- 01 CONSENTIMENTO, NÃO MARCADO -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">01 · Consentimento antes de salvar (sem marcação prévia). Aparece ao tocar "Ver minha rotina" com gravidez, amamentação, isotretinoína ou alergia marcadas</figcaption>
+  <div class="w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 flex items-center justify-between"><span class="font-serif text-lg">Daily Skin Care</span><span class="text-sm text-muted">Passo 6 de 6</span></div>
+    <div class="px-5 pt-5 flex-1 flex flex-col">
+      <h2 class="font-serif text-2xl">Para montar sua rotina, precisamos saber se você está grávida, amamentando, usa isotretinoína (medicamento para acne) ou tem alergia a algum ingrediente.</h2>
+      <div class="mt-4 space-y-3 text-sm text-ink">
+        <p>Essas informações são <strong>dados de saúde</strong>. Na versão 1 do app, elas ficam só no seu aparelho. Não são enviadas a nenhum servidor e não são compartilhadas com lojas ou parceiros.</p>
+        <p>Usamos essas informações só para deixar de fora os produtos que não são indicados no seu caso.</p>
+        <p>Você pode apagar tudo ou revogar este consentimento a qualquer momento, em <strong>Perfil</strong>.</p>
+        <p class="text-muted">Os dados somem depois de 12 meses sem uso.</p>
+      </div>
+      <label class="mt-5 flex min-h-[56px] cursor-pointer items-start gap-3 rounded-2xl border border-line bg-surface p-4">
+        <input type="checkbox" class="mt-0.5 size-6 shrink-0 accent-[#D897A8]">
+        <span class="text-sm font-bold">Concordo que o app use essas informações para montar minha rotina.</span>
+      </label>
+      <p class="mt-4 text-sm text-muted">Você vê o que salvou no Perfil, e pode apagar quando quiser.</p>
+    </div>
+    <div class="px-5 pb-6 pt-4 space-y-3">
+      <button disabled class="min-h-[52px] w-full rounded-2xl bg-accent font-bold text-bg opacity-50">Concordo e salvar</button>
+      <button class="min-h-[52px] w-full rounded-2xl border border-line font-bold text-accent">Seguir sem salvar</button>
+      <p class="text-sm text-warn">Se seguir sem salvar, o app não conhece essas restrições e pode sugerir produtos que não são indicados para você.</p>
+    </div>
+  </div>
+</figure>
+
+<!-- 02 CONSENTIMENTO, MARCADO -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">02 · Consentimento marcado pela própria pessoa: botão de salvar ativo</figcaption>
+  <div class="w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 flex items-center justify-between"><span class="font-serif text-lg">Daily Skin Care</span><span class="text-sm text-muted">Passo 6 de 6</span></div>
+    <div class="px-5 pt-5 flex-1 flex flex-col">
+      <h2 class="font-serif text-2xl">Para montar sua rotina, precisamos saber se você está grávida, amamentando, usa isotretinoína (medicamento para acne) ou tem alergia a algum ingrediente.</h2>
+      <div class="mt-4 space-y-3 text-sm text-ink">
+        <p>Essas informações são <strong>dados de saúde</strong>. Na versão 1 do app, elas ficam só no seu aparelho. Não são enviadas a nenhum servidor e não são compartilhadas com lojas ou parceiros.</p>
+        <p>Usamos essas informações só para deixar de fora os produtos que não são indicados no seu caso.</p>
+        <p>Você pode apagar tudo ou revogar este consentimento a qualquer momento, em <strong>Perfil</strong>.</p>
+        <p class="text-muted">Os dados somem depois de 12 meses sem uso.</p>
+      </div>
+      <label class="mt-5 flex min-h-[56px] cursor-pointer items-start gap-3 rounded-2xl border-2 border-accent bg-accent/15 p-4">
+        <input type="checkbox" checked class="mt-0.5 size-6 shrink-0 accent-[#D897A8]">
+        <span class="text-sm font-bold">Concordo que o app use essas informações para montar minha rotina.</span>
+      </label>
+      <div class="mt-4 rounded-2xl border border-line bg-surface p-4 text-sm">
+        <p class="font-bold">O que vai ser salvo</p>
+        <p class="mt-1 text-muted">Alergia a Retinol 0,3%</p>
+      </div>
+    </div>
+    <div class="px-5 pb-6 pt-4 space-y-3">
+      <button class="min-h-[52px] w-full rounded-2xl bg-accent font-bold text-bg">Concordo e salvar</button>
+      <button class="min-h-[52px] w-full rounded-2xl border border-line font-bold text-accent">Seguir sem salvar</button>
+      <p class="text-sm text-warn">Se seguir sem salvar, o app não conhece essas restrições e pode sugerir produtos que não são indicados para você.</p>
+    </div>
+  </div>
+</figure>
+
+<!-- 03 ROTINA SEM RESTRIÇÕES SALVAS -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">03 · Rotina depois de "Seguir sem salvar": aviso fixo e caminho para voltar</figcaption>
+  <div class="w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 font-serif text-lg">Daily Skin Care</div>
+    <div class="px-5 pt-4 pb-3">
+      <p class="text-xs font-bold tracking-wide text-accent uppercase">Rotina intermediária</p>
+      <h2 class="mt-1 font-serif text-2xl leading-tight">Sua rotina para pele normal</h2>
+      <div role="status" class="mt-3 rounded-2xl border border-warn/60 bg-surface p-4 text-sm">
+        <p class="font-bold text-warn">Sem restrições salvas</p>
+        <p class="mt-1 text-ink">O app não conhece suas restrições de gravidez, amamentação, isotretinoína ou alergias. Ele pode sugerir produtos que não são indicados para você.</p>
+        <button class="mt-3 min-h-[44px] w-full rounded-xl border border-accent font-bold text-accent">Adicionar informações</button>
+      </div>
+    </div>
+    <ol class="px-5 space-y-3 flex-1">
+      <li class="rounded-2xl border border-line bg-surface p-4">
+        <div class="flex items-start justify-between gap-3">
+          <h3 class="font-bold">1 · Limpeza facial</h3>
+          <span class="shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-bold text-bg">✓ Já tenho</span>
+        </div>
+        <dl class="mt-3 grid grid-cols-3 gap-x-3 gap-y-2 text-sm">
+          <div><dt class="text-muted">Quanto</dt><dd>1 avelã</dd></div>
+          <div><dt class="text-muted">Quando</dt><dd>Todo dia</dd></div>
+          <div><dt class="text-muted">Dura</dt><dd>~11 semanas</dd></div>
+        </dl>
+      </li>
+      <li class="rounded-2xl border border-line bg-surface p-4">
+        <div class="flex items-start justify-between gap-3">
+          <h3 class="font-bold">2 · Protetor solar FPS 50</h3>
+          <span class="shrink-0 rounded-full border border-warn px-3 py-1 text-xs font-bold text-warn">○ Preciso comprar</span>
+        </div>
+        <dl class="mt-3 grid grid-cols-3 gap-x-3 gap-y-2 text-sm">
+          <div><dt class="text-muted">Quanto</dt><dd>2 dedos</dd></div>
+          <div><dt class="text-muted">Quando</dt><dd>Todo dia, de manhã</dd></div>
+          <div><dt class="text-muted">Dura</dt><dd>~6 semanas</dd></div>
+        </dl>
+      </li>
+    </ol>
+    <p class="px-5 py-4 text-xs text-muted">Isto é uma sugestão, não uma prescrição. Não é orientação médica.</p>
+    <nav class="grid grid-cols-3 border-t border-line text-xs text-muted">
+      <a href="#" class="flex min-h-[56px] flex-col items-center justify-center gap-1">Início</a>
+      <a href="#" class="flex min-h-[56px] flex-col items-center justify-center gap-1 text-accent">Rotina</a>
+      <a href="#" class="flex min-h-[56px] flex-col items-center justify-center gap-1">Perfil</a>
+    </nav>
+  </div>
+</figure>
+
+<!-- 04 PERFIL -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">04 · Perfil: o que está salvo, revogar e apagar meus dados</figcaption>
+  <div class="w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 font-serif text-lg">Daily Skin Care</div>
+    <div class="px-5 pt-4 flex-1">
+      <h2 class="font-serif text-2xl">Seu perfil</h2>
+      <div class="mt-3 rounded-2xl border border-line bg-surface p-4 text-sm">
+        <p class="font-bold">Dados neste aparelho</p>
+        <p class="mt-1 text-muted">Ficam só aqui. Não são enviados a nenhum servidor. Somem depois de 12 meses sem uso.</p>
+        <dl class="mt-3 space-y-3">
+          <div><dt class="text-muted">Tipo de pele</dt><dd>Normal</dd></div>
+          <div><dt class="text-muted">Preocupações</dt><dd>Acne, oleosidade</dd></div>
+          <div><dt class="text-muted">Tempo por dia e períodos</dt><dd>10 min · manhã e noite</dd></div>
+          <div><dt class="text-muted">Nível</dt><dd>Intermediária</dd></div>
+          <div class="border-t border-line pt-3"><dt class="text-muted">Restrições e alergias</dt><dd>Alergia a Retinol 0,3%</dd><dd class="text-muted text-xs mt-1">Consentimento dado em 19/12/2026</dd></div>
+        </dl>
+      </div>
+      <div class="mt-4 rounded-2xl border border-line p-4 text-sm">
+        <p class="font-bold">Revogar consentimento</p>
+        <p class="mt-1 text-muted">Apaga só as restrições e alergias. O resto do perfil fica.</p>
+        <button class="mt-3 min-h-[44px] w-full rounded-xl border border-accent font-bold text-accent">Revogar consentimento</button>
+      </div>
+      <div class="mt-4 rounded-2xl border border-err/70 p-4 text-sm">
+        <p class="font-bold text-err">Apagar meus dados</p>
+        <p class="mt-1 text-muted">Apaga tudo o que está salvo neste aparelho. Não dá para desfazer.</p>
+        <button class="mt-3 min-h-[52px] w-full rounded-2xl bg-err font-bold text-bg">Apagar meus dados</button>
+      </div>
+    </div>
+    <nav class="grid grid-cols-3 border-t border-line text-xs text-muted">
+      <a href="#" class="flex min-h-[56px] flex-col items-center justify-center gap-1">Início</a>
+      <a href="#" class="flex min-h-[56px] flex-col items-center justify-center gap-1">Rotina</a>
+      <a href="#" class="flex min-h-[56px] flex-col items-center justify-center gap-1 text-accent">Perfil</a>
+    </nav>
+  </div>
+</figure>
+
+<!-- 05 CONFIRMAÇÃO -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">05 · Confirmação antes de apagar (foco inicial em Cancelar)</figcaption>
+  <div class="relative w-[390px] h-[780px] overflow-hidden rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 font-serif text-lg opacity-40">Daily Skin Care</div>
+    <div class="px-5 pt-4 flex-1 opacity-40" aria-hidden="true">
+      <h2 class="font-serif text-2xl">Seu perfil</h2>
+      <div class="mt-3 h-48 rounded-2xl bg-surface"></div>
+      <div class="mt-4 h-40 rounded-2xl bg-surface"></div>
+    </div>
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div role="alertdialog" aria-modal="true" aria-labelledby="apagar-titulo" aria-describedby="apagar-desc" class="absolute inset-x-4 top-1/2 -translate-y-1/2 rounded-3xl border border-line bg-surface p-5">
+      <h2 id="apagar-titulo" class="font-serif text-2xl">Apagar todos os seus dados?</h2>
+      <p id="apagar-desc" class="mt-3 text-sm text-ink">Isto apaga do aparelho o perfil, as restrições, as alergias e o consentimento. Não dá para desfazer.</p>
+      <div class="mt-5 space-y-3">
+        <button autofocus class="min-h-[52px] w-full rounded-2xl border border-accent font-bold text-accent">Cancelar</button>
+        <button class="min-h-[52px] w-full rounded-2xl bg-err font-bold text-bg">Sim, apagar tudo</button>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<!-- 06 APAGANDO -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">06 · Estado: apagando (carregando)</figcaption>
+  <div class="w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 font-serif text-lg">Daily Skin Care</div>
+    <div class="px-5 pt-10 flex-1 flex flex-col items-center text-center" role="status">
+      <span class="inline-block size-12 animate-pulse rounded-full bg-accent/70" aria-label="Apagando"></span>
+      <h2 class="mt-6 font-serif text-2xl">Apagando seus dados…</h2>
+      <p class="mt-2 text-sm text-muted">Isto leva só alguns segundos. Não feche o app.</p>
+    </div>
+  </div>
+</figure>
+
+<!-- 07 APAGADO -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">07 · Estado: dados apagados deste aparelho</figcaption>
+  <div class="w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 font-serif text-lg">Daily Skin Care</div>
+    <div class="px-5 pt-10 flex-1 flex flex-col">
+      <div role="status" class="rounded-2xl border border-accent/70 bg-surface p-4">
+        <p class="font-bold text-accent">Seus dados foram apagados deste aparelho.</p>
+        <p class="mt-1 text-sm text-ink">Não sobrou perfil, restrição, alergia nem consentimento salvo aqui.</p>
+      </div>
+      <button class="mt-6 min-h-[52px] w-full rounded-2xl bg-accent font-bold text-bg">Começar de novo</button>
+    </div>
+    <p class="px-5 pb-4 text-xs text-muted">Isto é uma sugestão, não uma prescrição. Não é orientação médica.</p>
+    <nav class="grid grid-cols-3 border-t border-line text-xs text-muted">
+      <a href="#" class="flex min-h-[56px] flex-col items-center justify-center gap-1">Início</a>
+      <a href="#" class="flex min-h-[56px] flex-col items-center justify-center gap-1">Rotina</a>
+      <a href="#" class="flex min-h-[56px] flex-col items-center justify-center gap-1 text-accent">Perfil</a>
+    </nav>
+  </div>
+</figure>
+
+<!-- 08 ERRO -->
+<figure class="flex flex-col gap-3">
+  <figcaption class="text-sm text-muted">08 · Estado: erro ao apagar. Nada é apagado pela metade</figcaption>
+  <div class="w-[390px] h-[780px] overflow-y-auto rounded-[32px] border border-line bg-bg flex flex-col">
+    <div class="px-5 pt-6 font-serif text-lg">Daily Skin Care</div>
+    <div class="px-5 pt-10 flex-1 flex flex-col">
+      <div role="alert" class="rounded-2xl border border-err/70 bg-surface p-4">
+        <p class="font-bold text-err">Não conseguimos apagar seus dados agora.</p>
+        <p class="mt-1 text-sm text-ink">Seus dados continuam neste aparelho. Tente de novo.</p>
+      </div>
+      <button class="mt-6 min-h-[52px] w-full rounded-2xl bg-err font-bold text-bg">Tentar de novo</button>
+      <button class="mt-3 min-h-[52px] w-full rounded-2xl border border-line font-bold text-accent">Voltar ao perfil</button>
+    </div>
+  </div>
+</figure>
+
+</main>
+</body>
+</html>
